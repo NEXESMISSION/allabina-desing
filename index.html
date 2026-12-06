@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اللّبنة للبناء والإعمار — نحسبوها قبل ما نبنيوها</title>
+<meta name="description" content="اللّبنة للبناء والإعمار: مقاولة بناء. نحسبولك الكلفة قبل ما نبداو، ونتابعو الورشة حتى التسليم.">
+<meta name="theme-color" content="#14171A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2711%27 fill=%27%2314171A%27/%3E%3Cg transform=%27translate(6 6) scale(.75)%27 fill=%27%23EDB84A%27%3E%3Cpath d=%27M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%276.3%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.allabina.site">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Photos are optimized copies in /images (AVIF + WebP, several sizes): rebuild them with  python images/build.py -->
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="images/chantier-hero-640.avif 640w, images/chantier-hero-960.avif 960w, images/chantier-hero-1440.avif 1440w, images/chantier-hero-2000.avif 2000w" imagesizes="(max-width: 640px) 160vw, 100vw">
+<link rel="stylesheet" href="style.css?v=16">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js?v=15" defer></script>
+</head>
+<body>
+
+<!-- ============ Icon + pattern sprite (icons are filled in by icons/build-icons.mjs) ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="bricks-dark" width="72" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 1H72M0 19H72M1 0V18M37 18V36" stroke="rgba(20,23,26,.16)" stroke-width="2" fill="none"/>
+    </pattern>
+  </defs>
+  <!-- Logo mark: gold C ring with a dot (redrawn from the gold emblem) -->
+  <linearGradient id="lg-gold" x1="8" y1="44" x2="42" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7CD5C"/><stop offset=".55" stop-color="#E8B347"/><stop offset="1" stop-color="#C98F2E"/></linearGradient>
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <path d="M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z" fill="url(#lg-gold)"/>
+    <circle cx="24" cy="24" r="6.3" fill="url(#lg-gold)"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z" fill="currentColor"/></symbol>
+  <!-- icons:start -->
+  <symbol id="i-structure" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="3.5" y="12.75" width="17" height="2.75" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M2.5 21h19"/><rect pathLength="1" x="3.5" y="6.5" width="17" height="2.75" rx=".6"/><rect pathLength="1" x="3.5" y="12.75" width="17" height="2.75" rx=".6"/><path pathLength="1" d="M6.5 9.25v3.5M17.5 9.25v3.5M6.5 15.5V21M12 15.5V21M17.5 15.5V21"/><path pathLength="1" d="M6.5 6.5v-3M17.5 6.5v-3"/></g></symbol>
+  <symbol id="i-equipment" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M6 7.5h12V10a6 6 0 0 1-12 0z"/><path pathLength="1" d="M9 3v4.5M15 3v4.5"/><path pathLength="1" d="M6 7.5h12V10a6 6 0 0 1-12 0z"/><path pathLength="1" d="M12 16v2.5a2.5 2.5 0 0 0 2.5 2.5h5"/></g></symbol>
+  <symbol id="i-finish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="13" y="13" width="8" height="8" rx="1.5" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="3" width="8" height="8" rx="1.5"/><rect pathLength="1" x="13" y="3" width="8" height="8" rx="1.5"/><rect pathLength="1" x="3" y="13" width="8" height="8" rx="1.5"/><rect pathLength="1" x="13" y="13" width="8" height="8" rx="1.5"/><path pathLength="1" d="M5.5 8.5l3-3"/></g></symbol>
+  <symbol id="i-foundation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="6" y="15" width="12" height="5" rx="1" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="6" y="15" width="12" height="5" rx="1"/><path pathLength="1" d="M10 15V4M14 15V4"/><path pathLength="1" d="M2.5 11.5H10M14 11.5h7.5"/></g></symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="12.9" y="4.9" width="7.2" height="3.55" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="4" width="18" height="16" rx="1.5"/><path pathLength="1" d="M3 9.33h18M3 14.67h18M12 4v5.33M7.5 9.33v5.34M16.5 9.33v5.34M12 14.67V20"/></g></symbol>
+  <symbol id="i-plaster" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M3.5 20.5 5 13.5l7-4.5 3 3-4.5 7z"/><path pathLength="1" d="M3.5 20.5 5 13.5l7-4.5 3 3-4.5 7z"/><path pathLength="1" d="M13.5 10.5 16 8"/><path pathLength="1" d="M16.5 7.5 19.5 4.5" stroke-width="3.2"/></g></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M5.5 14.75a6.5 6.5 0 0 0 13 0c-1.1-.9-2.15-.9-3.25 0s-2.15.9-3.25 0-2.15-.9-3.25 0-2.15.9-3.25 0z"/><path pathLength="1" d="M12 3s-6.5 7-6.5 11.75a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/></g></symbol>
+  <symbol id="i-electric" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z"/><path pathLength="1" d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z"/></g></symbol>
+  <symbol id="i-floor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><polygon pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" points="12,14.5 19.75,14.5 21.5,20 12,20"/><polygon pathLength="1" points="2.5,20 21.5,20 18,9 6,9"/><path pathLength="1" d="M12 9v11M4.25 14.5h15.5"/></g></symbol>
+  <symbol id="i-paint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="3" y="3" width="14" height="5" rx="1.5" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="3" width="14" height="5" rx="1.5"/><path pathLength="1" d="M17 5.5h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H11a1 1 0 0 0-1 1V13"/><rect pathLength="1" x="8.5" y="13" width="3" height="8" rx="1.2"/></g></symbol>
+  <symbol id="i-carpentry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8" y="6" width="8" height="5" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="5" y="2.5" width="14" height="19" rx="1.5"/><rect pathLength="1" x="8" y="6" width="8" height="5" rx=".8"/><rect pathLength="1" x="8" y="13.5" width="8" height="5" rx=".8"/><path pathLength="1" d="M17.4 12.25h.01" stroke-width="2.2"/></g></symbol>
+  <symbol id="i-sanitary" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M11 8h8l-1.2 2.8h-5.6z"/><path pathLength="1" d="M5 21V7.5A3.5 3.5 0 0 1 8.5 4h3A3.5 3.5 0 0 1 15 7.5V8"/><path pathLength="1" d="M11 8h8l-1.2 2.8h-5.6z"/><path pathLength="1" d="M12.5 14v1M15 14v1M17.5 14v1M13.75 17.5v1M16.25 17.5v1" stroke-width="2"/></g></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8" y="16.25" width="8" height="2.75" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12z"/><path pathLength="1" d="M14 2.5v5h5"/><path pathLength="1" d="M8 11h7.5M8 13.75h4"/></g></symbol>
+  <symbol id="i-contract" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="16.25" cy="17.25" r="2.75" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="4.5" y="2.5" width="15" height="19" rx="2"/><path pathLength="1" d="M8 7h8M8 10.5h8M8 14h4"/><path pathLength="1" d="M7.75 18.25c.7-1.1 1.4-1.1 2 0s1.3 1.1 2 0"/><circle pathLength="1" cx="16.25" cy="17.25" r="2.75"/></g></symbol>
+  <symbol id="i-calculator" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="7.5" y="5.5" width="9" height="4" rx="1" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="4.5" y="2.5" width="15" height="19" rx="2.5"/><rect pathLength="1" x="7.5" y="5.5" width="9" height="4" rx="1"/><path pathLength="1" d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke-width="2.4"/></g></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="2.5" y="15.25" width="19" height="3.75" rx="1.25" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M10 10.5V5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path pathLength="1" d="M14 6.6a6.5 6.5 0 0 1 5.5 6.4v2.25"/><path pathLength="1" d="M4.5 15.25V13A6.5 6.5 0 0 1 10 6.6"/><rect pathLength="1" x="2.5" y="15.25" width="19" height="3.75" rx="1.25"/></g></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="16.5" cy="8.5" r="2.75" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="9" cy="8" r="3.25"/><path pathLength="1" d="M3 20a6 6 0 0 1 12 0"/><circle pathLength="1" cx="16.5" cy="8.5" r="2.75"/><path pathLength="1" d="M16.5 14a5 5 0 0 1 5 5"/></g></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="7.5" cy="11.5" r="1.9" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 3a9 9 0 0 0 0 18c1.2 0 2-.8 2-1.8 0-1.4-1.2-1.8-1.2-3.1 0-1.2 1-2.1 2.2-2.1H18a3 3 0 0 0 3-3C21 6.5 17 3 12 3z"/><circle pathLength="1" cx="7.5" cy="11.5" r="1.9"/><path pathLength="1" d="M9.75 7.1h.01M14.25 6.6h.01M17.4 9.9h.01" stroke-width="2.4"/></g></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12.3 8.5a3 3 0 0 1 3.32-.38l3.88 3.88a1 1 0 0 1 0 2.5l-5.5-.5-2.7-2.25z"/><path pathLength="1" d="m11 17 2 2a1 1 0 1 0 3-3"/><path pathLength="1" d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path pathLength="1" d="m21 3 1 11h-2"/><path pathLength="1" d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path pathLength="1" d="M3 4h8"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 13V8a5 5 0 0 1 5 5z"/><circle pathLength="1" cx="12" cy="13" r="8"/><path pathLength="1" d="M12 9.5V13l2.5 1.5"/><path pathLength="1" d="M10 2.5h4M12 2.5V5M19 5.75l1.5-1.5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 2.75 4.75 5.6v5.9c0 4.45 3.05 8.15 7.25 9.75z"/><path pathLength="1" d="M12 2.75 19.25 5.6v5.9c0 4.45-3.05 8.15-7.25 9.75-4.2-1.6-7.25-5.3-7.25-9.75V5.6z"/><path pathLength="1" d="m9 12 2.2 2.2 4-4.2"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="7.5" y="7.25" width="6" height="2.75" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M6.5 3.5h11A2.5 2.5 0 0 1 20 6v7.5a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><path pathLength="1" d="M7.5 12.75h8"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="8" cy="15.5" r="4.25" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="8" cy="15.5" r="4.25"/><path pathLength="1" d="M11 12.5 19.5 4M15.5 8l2.5 2.5M18 5.5l2 2"/></g></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="10" y="14" width="4" height="7" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M3 10.5 12 3l9 7.5"/><path pathLength="1" d="M5.5 9v12h13V9"/><rect pathLength="1" x="10" y="14" width="4" height="7" rx=".8"/></g></symbol>
+  <symbol id="i-apartment" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="10" y="16.5" width="4" height="5" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="5" y="2.5" width="14" height="19" rx="1.5"/><path pathLength="1" d="M8.5 6.5h2M13.5 6.5h2M8.5 9.75h2M13.5 9.75h2M8.5 13h2M13.5 13h2"/><path pathLength="1" d="M10 21.5v-5h4v5M2.5 21.5h19"/></g></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M3 8.5 4.5 4h15L21 8.5a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0A2.25 2.25 0 0 1 3 8.5z"/><path pathLength="1" d="M3 8.5 4.5 4h15L21 8.5a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0A2.25 2.25 0 0 1 3 8.5z"/><path pathLength="1" d="M4.5 11v10h15V11M10 21v-5h4v5"/></g></symbol>
+  <symbol id="i-blueprint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M14 3h5a2 2 0 0 1 2 2v5h-7z"/><rect pathLength="1" x="3" y="3" width="18" height="18" rx="2"/><path pathLength="1" d="M3 10h7v11M10 14h11M14 3v7h7"/><path pathLength="1" d="M10 17.5a3.5 3.5 0 0 0 3.5-3.5"/></g></symbol>
+  <symbol id="i-architect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="5" r="2.25" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="12" cy="5" r="2.25"/><path pathLength="1" d="M11 7.1 6 20.5M13 7.1l5 13.4"/><path pathLength="1" d="M8 15a10 10 0 0 0 8 0"/></g></symbol>
+  <symbol id="i-bricks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8" y="5.5" width="8" height="5.5" rx="1.2" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="8" y="5.5" width="8" height="5.5" rx="1.2"/><rect pathLength="1" x="3" y="13" width="8" height="5.5" rx="1.2"/><rect pathLength="1" x="13" y="13" width="8" height="5.5" rx="1.2"/></g></symbol>
+  <symbol id="i-methods" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="6" y="9.25" width="4.5" height="5.5" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="6.5" width="18" height="11" rx="1.5"/><rect pathLength="1" x="6" y="9.25" width="4.5" height="5.5" rx=".8"/><rect pathLength="1" x="13.5" y="9.25" width="4.5" height="5.5" rx=".8"/></g></symbol>
+  <symbol id="i-finance" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><ellipse pathLength="1" cx="8" cy="6.5" rx="5" ry="2.25" style="fill:var(--ia,#F6C324);stroke:none"/><ellipse pathLength="1" cx="8" cy="6.5" rx="5" ry="2.25"/><path pathLength="1" d="M3 6.5v5c0 1.25 2.25 2.25 5 2.25s5-1 5-2.25v-5"/><path pathLength="1" d="M3 11.5v5c0 1.25 2.25 2.25 5 2.25s5-1 5-2.25v-5"/><path pathLength="1" d="M18 20.5V8.5M15 11.5l3-3 3 3"/></g></symbol>
+  <symbol id="i-stages" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M16.5 2.75h4.25l-1.25 1.6 1.25 1.6H16.5z"/><path pathLength="1" d="M3 20.5h4.5V16H12v-4.5h4.5V7H21"/><path pathLength="1" d="M16.5 7V2.5"/><path pathLength="1" d="M16.5 2.75h4.25l-1.25 1.6 1.25 1.6H16.5"/></g></symbol>
+  <symbol id="i-prices" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="12" y="8" width="3.25" height="10" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M3.5 3.5v17h17"/><rect pathLength="1" x="7" y="12" width="3.25" height="6" rx=".8"/><rect pathLength="1" x="12" y="8" width="3.25" height="10" rx=".8"/><rect pathLength="1" x="17" y="5" width="3.25" height="13" rx=".8"/></g></symbol>
+  <symbol id="i-directory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M13.5 2.5V9l2.25-1.6L18 9V2.5z"/><path pathLength="1" d="M5 19V5a2.5 2.5 0 0 1 2.5-2.5h12v14h-12A2.5 2.5 0 0 0 5 19a2.5 2.5 0 0 0 2.5 2.5h12v-5"/><path pathLength="1" d="M13.5 2.5V9l2.25-1.6L18 9V2.5"/></g></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M7 3.5h10V9a5 5 0 0 1-10 0z"/><path pathLength="1" d="M7 3.5h10V9a5 5 0 0 1-10 0z"/><path pathLength="1" d="M7 5.5H4.5v1.25A3.25 3.25 0 0 0 7.75 10M17 5.5h2.5v1.25A3.25 3.25 0 0 1 16.25 10"/><path pathLength="1" d="M12 14v3.5"/><rect pathLength="1" x="8" y="17.5" width="8" height="3.5" rx="1"/></g></symbol>
+  <symbol id="i-crane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="14.5" y="11" width="4" height="2.6" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M7.5 21V3.5M3.5 5.5h17M7.5 3.5 19 5.5M4.5 21h6M16.5 5.5V11"/><rect pathLength="1" x="3.5" y="5.5" width="2.5" height="2.5" rx=".5"/><rect pathLength="1" x="14.5" y="11" width="4" height="2.6" rx=".6"/></g></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8.5" y="5.5" width="7" height="9.5" rx="1" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="6" y="2.5" width="12" height="19" rx="2.5"/><path pathLength="1" d="M10.5 18.5h3"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="16.5" cy="16.5" r="4.25" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 21H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2H13l4.5 4.5V10"/><path pathLength="1" d="M13 3v4.5h4.5M8 10.5h5M8 13.5h2.5"/><path pathLength="1" d="M16.5 18.5v-4M14.75 16.25l1.75-1.75 1.75 1.75"/></g></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="3.5" y="12" width="4" height="6" rx="1.5" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M4 13v-1.5a8 8 0 0 1 16 0V13"/><rect pathLength="1" x="3.5" y="12" width="4" height="6" rx="1.5"/><rect pathLength="1" x="16.5" y="12" width="4" height="6" rx="1.5"/><path pathLength="1" d="M18.5 18v.5a3 3 0 0 1-3 3H13"/></g></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M9 13.5 12 11l3 2.5V15H9z"/><rect pathLength="1" x="4.5" y="4.5" width="15" height="10.5" rx="1.5"/><path pathLength="1" d="M2.5 19.5h19l-1.5-4.5H4z"/><path pathLength="1" d="M9 15v-1.5L12 11l3 2.5V15"/></g></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="9" r="5.5" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 21.5V12M12 15l-3-2.5M12 13.5l2.5-2"/><path pathLength="1" d="M8.5 17.6A6.5 6.5 0 1 1 15.5 17.6"/><path pathLength="1" d="M8 21.5h8"/></g></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path pathLength="1" d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path pathLength="1" d="M9.5 19h5M10.5 21.5h3"/></g></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M14.5 5v13l-6-3.5H5a1.5 1.5 0 0 1-1.5-1.5v-3A1.5 1.5 0 0 1 5 8.5h3.5z"/><path pathLength="1" d="M14.5 5v13l-6-3.5H5a1.5 1.5 0 0 1-1.5-1.5v-3A1.5 1.5 0 0 1 5 8.5h3.5z"/><path pathLength="1" d="M8 14.5 9.5 20h2.5l-1-4.4M18 9a3.5 3.5 0 0 1 0 5M20 6.5a7 7 0 0 1 0 10"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="stroke:var(--ia,#F6C324)" d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7.2a2.3 2.3 0 0 1 2.3 2.3"/><path pathLength="1" d="M8.2 3.6H6.4a2 2 0 0 0-2.1 2c.3 7.8 6.3 13.8 14.1 14.1a2 2 0 0 0 2.1-2.1l-.1-2.2a1.5 1.5 0 0 0-1.1-1.4l-2.6-.7a1.5 1.5 0 0 0-1.5.4l-1.4 1.4a11 11 0 0 1-5.3-5.3l1.4-1.4a1.5 1.5 0 0 0 .4-1.5l-.7-2.6a1.5 1.5 0 0 0-1.4-.7z"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M4.2 5.6h15.6l.4 1.6L12 13 3.8 7.2z"/><rect pathLength="1" x="3" y="5" width="18" height="14" rx="2.5"/><path pathLength="1" d="m3.8 7.2 8.2 5.8 8.2-5.8"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="10" r="2.8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 21.5s7-6 7-11.5a7 7 0 0 0-14 0c0 5.5 7 11.5 7 11.5z"/><circle pathLength="1" cx="12" cy="10" r="2.8"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M3 12h18"/><path pathLength="1" d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="8" r="4" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="12" cy="8" r="4"/><path pathLength="1" d="M4.5 21a7.5 7.5 0 0 1 15 0"/></g></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M14 3.5h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-4"/><path pathLength="1" d="M3.5 12H14M10.5 8.5 14 12l-3.5 3.5"/></g></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M15.5 3.5h-2.25A3.75 3.75 0 0 0 9.5 7.25V10H7v3.5h2.5v7H13v-7h2.6l.5-3.5H13V7.6c0-.6.5-1.1 1.1-1.1h1.4z"/></g></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="12" r="3.75" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle pathLength="1" cx="12" cy="12" r="3.75"/><path pathLength="1" d="M17.1 6.9h.01" stroke-width="2.4"/></g></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="10.25" cy="14.75" r="3.25" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M13.5 3.5v11.25a3.25 3.25 0 1 1-3.25-3.25"/><path pathLength="1" d="M13.5 3.5c.4 2.7 2.4 4.6 5 4.8"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M12 19V5M6 11l6-6 6 6"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="m6 9 6 6 6-6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="4" y="10.75" width="3.5" height="2.5" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M4 7h16M10.5 12h9.5M4 17h16"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M18 6 6 18M6 6l12 12"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path pathLength="1" d="M15.5 8.5V6.6a2.6 2.6 0 0 0-2.6-2.6H6.6A2.6 2.6 0 0 0 4 6.6v6.3a2.6 2.6 0 0 0 2.6 2.6h1.9"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="10.5" cy="10.5" r="6.5"/><path pathLength="1" d="m20 20-4.8-4.8"/></g></symbol>
+  <!-- icons:end -->
+</svg>
+
+<a class="skip-link" href="#main">تخطّى للمحتوى</a>
+
+<!-- ============ HEADER: floating glass bar ============ -->
+<header class="site-header" id="top">
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="اللّبنة — الصفحة الرئيسية">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="brand-text"><span class="brand-ar">اللّبنة</span><span class="brand-en">AL LABINA</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a href="partenaires.html">الشركاء</a>
+        <a href="realisations.html">قصص النجاح</a>
+        <a href="comment-ca-marche.html">كيف تشتغل</a>
+        <a href="presentation.html">من نحن</a>
+        <div class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-discover">اكتشف <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="dd-panel" id="dd-discover">
+            <div class="dd-grid">
+            <a class="dd-link" href="modeles.html" style="--k:0"><span class="dd-ic"><img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 35px"></span>نماذج</a>
+            <a class="dd-link" href="architectes.html" style="--k:1"><span class="dd-ic"><img class="ic3d" src="icons/ai/compass.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/compass-64.webp 64w, icons/ai/compass-128.webp 128w, icons/ai/compass-192.webp 192w, icons/ai/compass.webp 256w" sizes="auto, 35px"></span>المعماريون</a>
+            <a class="dd-link" href="methodes.html" style="--k:2"><span class="dd-ic"><img class="ic3d" src="icons/ai/toolbox.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/toolbox-64.webp 64w, icons/ai/toolbox-128.webp 128w, icons/ai/toolbox-192.webp 192w, icons/ai/toolbox.webp 256w" sizes="auto, 35px"></span>طرق البناء</a>
+            <a class="dd-link" href="financement.html" style="--k:3"><span class="dd-ic"><img class="ic3d" src="icons/ai/wallet.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/wallet-64.webp 64w, icons/ai/wallet-128.webp 128w, icons/ai/wallet-192.webp 192w, icons/ai/wallet.webp 256w" sizes="auto, 35px"></span>التمويل</a>
+            <a class="dd-link" href="etapes.html" style="--k:4"><span class="dd-ic"><img class="ic3d" src="icons/ai/roadmap.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/roadmap-64.webp 64w, icons/ai/roadmap-128.webp 128w, icons/ai/roadmap-192.webp 192w, icons/ai/roadmap.webp 256w" sizes="auto, 35px"></span>مراحل البناء</a>
+            <a class="dd-link" href="brique-par-brique.html" style="--k:5"><span class="dd-ic"><img class="ic3d" src="icons/ai/bricks.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bricks-64.webp 64w, icons/ai/bricks-128.webp 128w, icons/ai/bricks-192.webp 192w, icons/ai/bricks.webp 256w" sizes="auto, 35px"></span>لبنة بلبنة</a>
+            <a class="dd-link" href="prix.html" style="--k:6"><span class="dd-ic"><img class="ic3d" src="icons/ai/pricetag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pricetag-64.webp 64w, icons/ai/pricetag-128.webp 128w, icons/ai/pricetag-192.webp 192w, icons/ai/pricetag.webp 256w" sizes="auto, 35px"></span>مرصد الأسعار</a>
+            <a class="dd-link" href="annuaire.html" style="--k:7"><span class="dd-ic"><img class="ic3d" src="icons/ai/addressbook.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/addressbook-64.webp 64w, icons/ai/addressbook-128.webp 128w, icons/ai/addressbook-192.webp 192w, icons/ai/addressbook.webp 256w" sizes="auto, 35px"></span>دليل الشركات</a>
+            </div>
+            <a class="dd-feature" href="brique-par-brique.html#pocket" style="--k:8"><span class="dd-f-ic"><img class="ic3d" src="icons/ai/bricks.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bricks-64.webp 64w, icons/ai/bricks-128.webp 128w, icons/ai/bricks-192.webp 192w, icons/ai/bricks.webp 256w" sizes="auto, 43px"></span><span class="dd-f-k">برنامج «لبنة بلبنة»</span><span class="dd-f-t">ما عادش تستنى 180 مليون باش تبدأ دارك!</span><span class="dd-f-go">جرّب حاسبة «حسب جيبك» <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-util">
+          <a class="nu-item nu-phone" href="tel:+21698124111" aria-label="اتّصل بنا: 98 124 111"><span class="nu-ring"><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" decoding="async" loading="eager" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="22px"></span><span class="nu-num" dir="ltr">98 124 111</span></a>
+          <a class="nu-item nu-lang" href="https://www.allabina.site/fr" lang="fr" hreflang="fr" title="Français">FR</a>
+          <a class="nu-item nu-login" href="connexion.html"><span class="nu-av"><img class="ic3d" src="icons/ai/avatar.webp" alt="" width="256" height="256" decoding="async" loading="eager" srcset="icons/ai/avatar-64.webp 64w, icons/ai/avatar-128.webp 128w, icons/ai/avatar-192.webp 192w, icons/ai/avatar.webp 256w" sizes="22px"></span><span>دخول</span></a>
+        </div>
+        <a class="nav-cta magnetic" href="commencer.html"><span>ابدأ مشروعك</span><span class="arrow-swap" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="حلّ القائمة">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav class="mm-links" aria-label="القائمة">
+    <a href="partenaires.html" style="--k:0"><span class="mm-ic"><img class="ic3d" src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 40px"></span>الشركاء</a>
+    <a href="realisations.html" style="--k:1"><span class="mm-ic"><img class="ic3d" src="icons/ai/trophy.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/trophy-64.webp 64w, icons/ai/trophy-128.webp 128w, icons/ai/trophy-192.webp 192w, icons/ai/trophy.webp 256w" sizes="auto, 40px"></span>قصص النجاح</a>
+    <a href="comment-ca-marche.html" style="--k:2"><span class="mm-ic"><img class="ic3d" src="icons/ai/roadmap.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/roadmap-64.webp 64w, icons/ai/roadmap-128.webp 128w, icons/ai/roadmap-192.webp 192w, icons/ai/roadmap.webp 256w" sizes="auto, 40px"></span>كيف تشتغل</a>
+    <a href="presentation.html" style="--k:3"><span class="mm-ic"><img class="ic3d" src="icons/ai/team.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/team-64.webp 64w, icons/ai/team-128.webp 128w, icons/ai/team-192.webp 192w, icons/ai/team.webp 256w" sizes="auto, 40px"></span>من نحن</a>
+    <a href="modeles.html" style="--k:4"><span class="mm-ic"><img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 40px"></span>نماذج</a>
+    <a href="prix.html" style="--k:5"><span class="mm-ic"><img class="ic3d" src="icons/ai/pricetag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pricetag-64.webp 64w, icons/ai/pricetag-128.webp 128w, icons/ai/pricetag-192.webp 192w, icons/ai/pricetag.webp 256w" sizes="auto, 40px"></span>مرصد الأسعار</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn btn-primary" href="commencer.html">ابدأ مشروعك</a>
+    <a class="btn btn-ghost" href="connexion.html">دخول</a>
+  </div>
+  <div class="mm-meta">
+    <a href="inscription.html"><span class="mm-dot"><img class="ic3d" src="icons/ai/avatar.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/avatar-64.webp 64w, icons/ai/avatar-128.webp 128w, icons/ai/avatar-192.webp 192w, icons/ai/avatar.webp 256w" sizes="auto, 24px"></span>أنشئ حسابك</a>
+    <a href="https://www.allabina.site/fr" lang="fr"><span class="mm-dot"><img class="ic3d" src="icons/ai/globe.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/globe-64.webp 64w, icons/ai/globe-128.webp 128w, icons/ai/globe-192.webp 192w, icons/ai/globe.webp 256w" sizes="auto, 24px"></span>Français</a>
+    <a href="tel:+21698124111"><span class="mm-dot"><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="auto, 24px"></span><span dir="ltr">98 124 111</span></a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="hero-rim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="rim-d" pathLength="1" d="M78.06 0A100 160 0 0 1 100 100"/><path class="rim-m" pathLength="1" d="M0 91.65A125 100 0 0 0 100 91.65"/></svg>
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-parallax">
+      <picture>
+        <source type="image/avif" srcset="images/chantier-hero-640.avif 640w, images/chantier-hero-960.avif 960w, images/chantier-hero-1440.avif 1440w, images/chantier-hero-2000.avif 2000w" sizes="(max-width: 640px) 160vw, 100vw">
+        <img class="hero-img" src="images/chantier-hero-1440.webp" srcset="images/chantier-hero-640.webp 640w, images/chantier-hero-960.webp 960w, images/chantier-hero-1440.webp 1440w, images/chantier-hero-2000.webp 2000w" sizes="(max-width: 640px) 160vw, 100vw" width="2000" height="1125" alt="" fetchpriority="high" loading="eager" decoding="async">
+      </picture>
+      <canvas class="hero-bricks"></canvas>
+    </div>
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-tex" aria-hidden="true">
+    <svg class="hero-ring" viewBox="0 0 48 48"><path d="M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z" fill="currentColor"/><circle cx="24" cy="24" r="6.3" fill="currentColor"/></svg>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-chip"><span class="chip-dot" aria-hidden="true"></span>تحبّ تبني، تكمّل ولا تجدّد؟</p>
+      <h1 class="hero-title" id="hero-title">
+        <span class="line"><span class="w" style="--i:0"><span>نحسبوها</span></span> <span class="w" style="--i:1"><span>قبل ما</span></span></span>
+        <span class="line"><span class="w hl" style="--i:2"><span>نبنيوها</span></span></span>
+      </h1>
+      <p class="hero-lead">العقد مع اللّبنة: نتّفقوا معاك على الأشغال والكلفة، وكي تبدا الورشة مسؤول المشروع من فريقنا يتابع التنفيذ ويعلّمك وين وصلنا حتى التسليم.</p>
+      <div class="hero-ctas">
+        <a class="btn-hero magnetic" href="commencer.html"><span>احكيلنا على مشروعك</span><span class="arrow-swap" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn-glass" href="#team">تعرّف على فريقنا</a>
+      </div>
+
+      <!-- slideshow: photos are the srcsets below (made by images/build.py); data-pos = which part of the photo stays in view -->
+      <div class="hero-slides" role="group" aria-label="صور من الورشة">
+        <p class="hs-count" aria-hidden="true"><b class="hs-now">01</b><span>/ 05</span></p>
+        <div class="hs-bars">
+          <button class="hs-bar is-on" type="button" data-avif="images/chantier-hero-640.avif 640w, images/chantier-hero-960.avif 960w, images/chantier-hero-1440.avif 1440w, images/chantier-hero-2000.avif 2000w" data-webp="images/chantier-hero-640.webp 640w, images/chantier-hero-960.webp 960w, images/chantier-hero-1440.webp 1440w, images/chantier-hero-2000.webp 2000w" data-pos="50% 40%" data-cap="الورشة" aria-label="الصورة 1 من 5: الورشة"><i></i></button>
+          <button class="hs-bar" type="button" data-avif="images/apropos-640.avif 640w, images/apropos-960.avif 960w, images/apropos-1300.avif 1300w" data-webp="images/apropos-640.webp 640w, images/apropos-960.webp 960w, images/apropos-1300.webp 1300w" data-pos="55% 40%" data-cap="المخطّط قبل كلّ شي" aria-label="الصورة 2 من 5: المخطّط"><i></i></button>
+          <button class="hs-bar" type="button" data-avif="images/chantier-3-640.avif 640w, images/chantier-3-1000.avif 1000w" data-webp="images/chantier-3-640.webp 640w, images/chantier-3-1000.webp 1000w" data-pos="50% 50%" data-cap="صبّة السقف" aria-label="الصورة 3 من 5: صبّة السقف"><i></i></button>
+          <button class="hs-bar" type="button" data-avif="images/immeuble-640.avif 640w, images/immeuble-900.avif 900w" data-webp="images/immeuble-640.webp 640w, images/immeuble-900.webp 900w" data-pos="50% 45%" data-cap="عمارة" aria-label="الصورة 4 من 5: عمارة"><i></i></button>
+          <button class="hs-bar" type="button" data-avif="images/maison-640.avif 640w, images/maison-1100.avif 1100w, images/maison-1800.avif 1800w" data-webp="images/maison-640.webp 640w, images/maison-1100.webp 1100w, images/maison-1800.webp 1800w" data-pos="50% 55%" data-cap="دار جاهزة" aria-label="الصورة 5 من 5: دار جاهزة"><i></i></button>
+        </div>
+        <p class="hs-cap"><span>الورشة</span></p>
+      </div>
+    </div>
+
+    <ul class="hero-badges">
+      <li style="--i:0"><span class="hb-ic"><img class="ic3d" src="icons/ai/handshake.webp" alt="" width="256" height="256" decoding="async" loading="lazy" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 64px"></span>شريك تثق فيه</li>
+      <li style="--i:1"><span class="hb-ic"><img class="ic3d" src="icons/ai/stopwatch.webp" alt="" width="256" height="256" decoding="async" loading="lazy" srcset="icons/ai/stopwatch-64.webp 64w, icons/ai/stopwatch-128.webp 128w, icons/ai/stopwatch-192.webp 192w, icons/ai/stopwatch.webp 256w" sizes="auto, 64px"></span>احترام الآجال</li>
+      <li style="--i:2"><span class="hb-ic"><img class="ic3d" src="icons/ai/medal.webp" alt="" width="256" height="256" decoding="async" loading="lazy" srcset="icons/ai/medal-64.webp 64w, icons/ai/medal-128.webp 128w, icons/ai/medal-192.webp 192w, icons/ai/medal.webp 256w" sizes="auto, 64px"></span>جودة مضمونة</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ RIBBONS: two crossing marquees ============ -->
+<div class="ribbons" aria-hidden="true" data-animate>
+  <div class="rb rb--dark">
+    <div class="rb-track" data-dir="-1">
+      <span>هيكل خرساني</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>متابعة يومية</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>تشطيب كامل</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>مسؤول ورشة</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>ديفي واضح</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>احترام الآجال</span><svg class="rb-star"><use href="#i-star"/></svg>
+    </div>
+  </div>
+  <div class="rb rb--yellow">
+    <div class="rb-track" data-dir="1">
+      <span>نحسبوها قبل ما نبنيوها</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>هيكل</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>تجهيز</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>تشطيب</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>تسليم</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>دراسة</span><svg class="rb-star"><use href="#i-star"/></svg>
+      <span>إنجاز</span><svg class="rb-star"><use href="#i-star"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROJECTS: what do you want to do? (bento of photo cards; photos: Unsplash, free licence) ============ -->
+<section class="projects" id="projects" aria-labelledby="projects-title" data-animate>
+  <div class="container">
+    <div class="pj-head">
+      <div>
+        <p class="pj-kicker" data-up><span aria-hidden="true"></span>مشاريعكم</p>
+        <h2 id="projects-title" data-up style="--d:.06s">تحبّ تبني، تكمّل ولا <span class="mark">تجدّد؟<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15C50 6 140 4 197 11"/></svg></span></h2>
+      </div>
+      <span class="pj-seal" aria-hidden="true" data-up style="--d:.16s">
+        <svg class="pj-seal-ring" viewBox="0 0 120 120"><path id="pj-arc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none"/><text><textPath href="#pj-arc" textLength="286" lengthAdjust="spacing">AL LABINA • AL LABINA • AL LABINA •</textPath></text></svg>
+        <svg class="pj-seal-mark"><use href="#i-logo"/></svg>
+      </span>
+    </div>
+
+    <div class="pj-grid">
+      <article class="pj-card pj-card--house" style="--i:0">
+        <picture class="pj-media">
+          <source type="image/avif" srcset="images/proj-house-480.avif 480w, images/proj-house-800.avif 800w, images/proj-house-1200.avif 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 420px">
+          <img class="pj-img" src="images/proj-house-800.webp" srcset="images/proj-house-480.webp 480w, images/proj-house-800.webp 800w, images/proj-house-1200.webp 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 420px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 42% 50%">
+        </picture>
+        <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/house.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 60px"></span>
+        <span class="pj-num" aria-hidden="true">01</span>
+        <div class="pj-body">
+          <h3>بناء دار</h3>
+          <p>دار، فيلا أو دوبلكس: الأشغال الكبرى، نصف جاهز، ثمّ اختياراتك.</p>
+          <a class="pj-go" href="simulateur.html?kind=construction" aria-label="ابدأ من هنا: بناء دار">ابدأ من هنا<span class="pj-go-ic"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </article>
+      <article class="pj-card pj-card--building" style="--i:1">
+        <picture class="pj-media">
+          <source type="image/avif" srcset="images/proj-building-480.avif 480w, images/proj-building-800.avif 800w, images/proj-building-1200.avif 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 780px">
+          <img class="pj-img" src="images/proj-building-800.webp" srcset="images/proj-building-480.webp 480w, images/proj-building-800.webp 800w, images/proj-building-1200.webp 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 780px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 50% 42%">
+        </picture>
+        <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/blueprint.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 60px"></span>
+        <span class="pj-num" aria-hidden="true">02</span>
+        <div class="pj-body">
+          <h3>عمارة</h3>
+          <p>عمارة سكنية ولا مختلطة: تبعثلنا البلان ونعطيوك ديفي.</p>
+          <a class="pj-go" href="devis.html?type=immeuble" aria-label="ابدأ من هنا: عمارة">ابدأ من هنا<span class="pj-go-ic"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </article>
+      <article class="pj-card pj-card--shop" style="--i:2">
+        <picture class="pj-media">
+          <source type="image/avif" srcset="images/proj-shop-480.avif 480w, images/proj-shop-800.avif 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 390px">
+          <img class="pj-img" src="images/proj-shop-800.webp" srcset="images/proj-shop-480.webp 480w, images/proj-shop-800.webp 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 390px" width="800" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 62%">
+        </picture>
+        <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/shop.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/shop-64.webp 64w, icons/ai/shop-128.webp 128w, icons/ai/shop-192.webp 192w, icons/ai/shop.webp 256w" sizes="auto, 60px"></span>
+        <span class="pj-num" aria-hidden="true">03</span>
+        <div class="pj-body">
+          <h3>تهيئة محلّ</h3>
+          <p>مقهى، صالون شاي، محلّ، معرض أو مكتب: بلا أشغال كبرى، مباشرة إلى الاختيارات والمعماري الداخلي.</p>
+          <a class="pj-go" href="simulateur.html?kind=amenagement" aria-label="ابدأ من هنا: تهيئة محلّ">ابدأ من هنا<span class="pj-go-ic"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </article>
+      <article class="pj-card pj-card--all" style="--i:3">
+        <picture class="pj-media">
+          <source type="image/avif" srcset="images/proj-extension-480.avif 480w, images/proj-extension-800.avif 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 100vw, 390px">
+          <img class="pj-img" src="images/proj-extension-800.webp" srcset="images/proj-extension-480.webp 480w, images/proj-extension-800.webp 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 100vw, 390px" width="800" height="665" alt="" loading="lazy" decoding="async" style="--pos: 50% 40%">
+        </picture>
+        <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/paint.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/paint-64.webp 64w, icons/ai/paint-128.webp 128w, icons/ai/paint-192.webp 192w, icons/ai/paint.webp 256w" sizes="auto, 60px"></span>
+        <span class="pj-num" aria-hidden="true">04</span>
+        <div class="pj-body">
+          <h3><a class="pj-all-link" href="commencer.html">كلّ أنواع المشاريع</a><span class="pj-all-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></h3>
+          <p>سور، مصنع، توسعة، ولا بناء موجود تكمّلو ولا تجدّدو.</p>
+        </div>
+        <div class="pj-tags" aria-hidden="true"><div class="pj-tags-track" data-loop="34" data-dir="1"><span>سور</span><svg class="pj-star"><use href="#i-star"/></svg><span>مصنع</span><svg class="pj-star"><use href="#i-star"/></svg><span>توسعة</span><svg class="pj-star"><use href="#i-star"/></svg><span>تكميل</span><svg class="pj-star"><use href="#i-star"/></svg><span>تجديد</span><svg class="pj-star"><use href="#i-star"/></svg></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ «لبنة بلبنة» 1/2: you don't need 180 million to start (house photo + progress card) ============ -->
+<section class="lb lb-intro" id="method" aria-labelledby="method-title" data-animate>
+  <svg class="lb-shape lb-shape--a" viewBox="0 0 600 520" aria-hidden="true"><path d="M0 40C120 10 300 0 420 40C520 74 572 150 548 236C522 330 420 352 360 410C300 468 250 520 150 512C80 506 30 470 0 430Z"/></svg>
+  <!-- this blob straddles the border with «كيفاش يعمل البرنامج؟»: the same drawing sits in both sections, each shows its half -->
+  <svg class="lb-shape lb-seam" viewBox="0 0 300 400" aria-hidden="true"><path d="M300 0C246 8 214 52 196 104C176 160 112 168 96 226C80 288 140 330 196 352C236 368 262 392 300 400Z"/></svg>
+  <div class="container lb-intro-grid">
+    <div class="lb-copy">
+      <p class="lb-pill" data-up><span class="lb-pill-ic"><img class="ic3d" src="icons/ai/bricks.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bricks-64.webp 64w, icons/ai/bricks-128.webp 128w, icons/ai/bricks-192.webp 192w, icons/ai/bricks.webp 256w" sizes="auto, 30px"></span>برنامج «لبنة بلبنة»</p>
+      <h2 class="lb-title" id="method-title" data-up style="--d:.08s"><span class="lb-l1">ما عادش لازمك<span class="lb-spark" aria-hidden="true"><i></i><i></i><i></i></span></span> <span class="lb-brush">180 مليون</span> <span class="lb-l3">باش تبدأ دارك!</span></h2>
+      <p class="lb-lead" data-up style="--d:.16s">مع برنامج «لبنة بلبنة»، مشروع بناء دارك يتقسّم إلى <b>20 مرحلة واضحة</b>.</p>
+      <a class="lb-cta magnetic" data-up style="--d:.24s" href="brique-par-brique.html#pocket"><span>جرّب حاسبتنا</span><span class="arrow-swap" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+    </div>
+
+    <div class="lb-visual">
+      <figure class="lb-photo" data-reveal>
+        <picture>
+          <source type="image/avif" srcset="images/maison-640.avif 640w, images/maison-1100.avif 1100w, images/maison-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 680px">
+          <img src="images/maison-1100.webp" srcset="images/maison-640.webp 640w, images/maison-1100.webp 1100w, images/maison-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 680px" width="1800" height="771" alt="" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <div class="lb-card" data-reveal style="--delay:.15s" role="img" aria-label="مثال: بـ 24 000 دينار تكمّل 4 مراحل من 20، والمشروع فيه 7 محطات توقف آمنة">
+        <div class="lb-card-top" aria-hidden="true">
+          <div class="lb-stat">
+            <span class="lb-stat-ic lb-stat-ic--coins"><img class="ic3d" src="icons/ai/coins.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/coins-64.webp 64w, icons/ai/coins-128.webp 128w, icons/ai/coins-192.webp 192w, icons/ai/coins.webp 256w" sizes="auto, 48px"></span>
+            <span class="lb-stat-txt"><b class="lb-num"><span data-count="24000">24&#8239;000</span> <small>د.ت</small></b><span>ميزانيتك اليوم</span></span>
+          </div>
+          <i class="lb-sep"></i>
+          <div class="lb-stat">
+            <span class="lb-stat-ic lb-stat-ic--house"><img class="ic3d" src="icons/ai/house.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 48px"></span>
+            <span class="lb-stat-txt"><b class="lb-num" dir="ltr"><span data-count="4">4</span> / 20</b><span>مراحل مكتملة</span></span>
+          </div>
+        </div>
+        <div class="lb-bar" aria-hidden="true"><i></i></div>
+        <ol class="lb-steps" aria-hidden="true">
+          <li class="is-done" style="--i:0"><span>1</span><i class="lb-tick"><svg class="i"><use href="#i-check"/></svg></i></li>
+          <li class="is-done is-stop" style="--i:1"><span>2</span><i class="lb-tick"><svg class="i"><use href="#i-check"/></svg></i><i class="lb-flag"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></i></li>
+          <li class="is-done" style="--i:2"><span>3</span><i class="lb-tick"><svg class="i"><use href="#i-check"/></svg></i></li>
+          <li class="is-done" style="--i:3"><span>4</span><i class="lb-tick"><svg class="i"><use href="#i-check"/></svg></i></li>
+          <li class="is-next is-stop" style="--i:4"><span>5</span><i class="lb-flag"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></i></li>
+          <li style="--i:5"><span>6</span></li>
+          <li style="--i:6"><span>7</span></li>
+          <li class="is-stop" style="--i:7"><span>8</span><i class="lb-flag"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></i></li>
+          <li style="--i:8"><span>9</span></li>
+          <li class="is-stop" style="--i:9"><span>10</span><i class="lb-flag"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></i></li>
+          <li style="--i:10"><span>11</span></li>
+          <li style="--i:11"><span>12</span></li>
+          <li style="--i:12"><span>13</span></li>
+          <li class="is-stop" style="--i:13"><span>14</span><i class="lb-flag"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></i></li>
+          <li class="is-stop" style="--i:14"><span>15</span><i class="lb-flag"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></i></li>
+          <li style="--i:15"><span>16</span></li>
+          <li style="--i:16"><span>17</span></li>
+          <li style="--i:17"><span>18</span></li>
+          <li style="--i:18"><span>19</span></li>
+          <li class="is-stop" style="--i:19"><span>20</span><i class="lb-flag"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></i></li>
+        </ol>
+        <p class="lb-legend" aria-hidden="true"><span class="lb-legend-ic"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 24px"></span>7 محطات توقف آمنة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ «لبنة بلبنة» 2/2: how it works. The three steps drive one live example on a small dark screen:
+     a 100 m² house with the same numbers as the card above (24 000 د.ت → 4 of 20 stages paid, stage 05 at 88 %).
+     main.js plays the steps on their own while the section is on screen, and stops for good once you pick one. ============ -->
+<section class="lb lb-how" aria-labelledby="lb-how-title" data-animate>
+  <svg class="lb-shape lb-seam" viewBox="0 0 300 400" aria-hidden="true"><path d="M300 0C246 8 214 52 196 104C176 160 112 168 96 226C80 288 140 330 196 352C236 368 262 392 300 400Z"/></svg>
+  <svg class="lb-shape lb-shape--c" viewBox="0 0 520 620" aria-hidden="true"><path d="M0 30C110 0 250 10 330 80C420 160 430 250 360 330C300 400 330 470 300 540C276 596 160 624 0 600Z"/></svg>
+  <span class="lb-dots" aria-hidden="true"></span>
+  <!-- yellow ring + dark core: its top half here, its bottom half at the top of «كيفاش نخدموا» -->
+  <svg class="lb-sun" viewBox="0 0 150 300" aria-hidden="true"><circle class="lb-d1" cx="150" cy="150" r="150"/><circle class="lb-d2" cx="150" cy="150" r="88"/></svg>
+  <div class="container">
+    <header class="lb-head">
+      <p class="lb-pill lb-pill--q" data-up>كيفاش يعمل البرنامج؟</p>
+      <h2 class="lb-h2" id="lb-how-title" data-up style="--d:.08s">دارك تتبنى <span class="lb-swoosh">مرحلة<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 17C60 5 140 3 196 12"/></svg></span> بمرحلة.</h2>
+    </header>
+
+    <div class="hw" data-hw>
+      <div class="hw-side">
+        <div class="hw-tabs" role="tablist" aria-label="ثلاث خطوات">
+          <button class="hw-tab is-on" type="button" role="tab" id="hw-tab-0" aria-selected="true" aria-controls="hw-screen" data-hw-tab="0" style="--i:0; --dur:5.5s">
+            <span class="hw-ic"><img class="ic3d" src="icons/ai/roadmap.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/roadmap-64.webp 64w, icons/ai/roadmap-128.webp 128w, icons/ai/roadmap-192.webp 192w, icons/ai/roadmap.webp 256w" sizes="auto, 46px"><svg class="hw-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="hw-ring-t" cx="32" cy="32" r="30"/><circle class="hw-ring-p" cx="32" cy="32" r="30" pathLength="1"/></svg></span>
+            <span class="hw-txt"><small>01</small><b>اختار المرحلة</b><span class="hw-p"><span>شوف مراحل البناء بالترتيب، واعرف شنوّة يلزم في كل مرحلة.</span></span></span>
+          </button>
+          <button class="hw-tab" type="button" role="tab" id="hw-tab-1" aria-selected="false" aria-controls="hw-screen" tabindex="-1" data-hw-tab="1" style="--i:1; --dur:6s">
+            <span class="hw-ic"><img class="ic3d" src="icons/ai/coins.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/coins-64.webp 64w, icons/ai/coins-128.webp 128w, icons/ai/coins-192.webp 192w, icons/ai/coins.webp 256w" sizes="auto, 46px"><svg class="hw-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="hw-ring-t" cx="32" cy="32" r="30"/><circle class="hw-ring-p" cx="32" cy="32" r="30" pathLength="1"/></svg></span>
+            <span class="hw-txt"><small>02</small><b>اعرف التكلفة</b><span class="hw-p"><span>شوف قدّاش تكلّفك كل مرحلة والمواد اللازمة ليها.</span></span></span>
+          </button>
+          <button class="hw-tab" type="button" role="tab" id="hw-tab-2" aria-selected="false" aria-controls="hw-screen" tabindex="-1" data-hw-tab="2" style="--i:2; --dur:7.5s">
+            <span class="hw-ic"><img class="ic3d" src="icons/ai/house.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 46px"><svg class="hw-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="hw-ring-t" cx="32" cy="32" r="30"/><circle class="hw-ring-p" cx="32" cy="32" r="30" pathLength="1"/></svg></span>
+            <span class="hw-txt"><small>03</small><b>كمّل على قد إمكانياتك</b><span class="hw-p"><span>كل ما توفّر الميزانية، تنجم تتقدّم للمرحلة اللي بعدها.</span></span></span>
+          </button>
+        </div>
+        <!-- phones: the chosen step's sentence, under the three tabs -->
+        <p class="hw-say" data-hw-say>شوف مراحل البناء بالترتيب، واعرف شنوّة يلزم في كل مرحلة.</p>
+
+        <ul class="hw-trust">
+          <li><span class="hw-trust-ic"><img class="ic3d" src="icons/ai/shield.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/shield-64.webp 64w, icons/ai/shield-128.webp 128w, icons/ai/shield-192.webp 192w, icons/ai/shield.webp 256w" sizes="auto, 36px"></span>محطات توقف آمنة</li>
+          <li><span class="hw-trust-ic"><img class="ic3d" src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 36px"></span>شركاء موثوقين</li>
+          <li><span class="hw-trust-ic"><img class="ic3d" src="icons/ai/house.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 36px"></span>مشروع يناسب ميزانيتك</li>
+        </ul>
+      </div>
+
+      <div class="hw-screen" id="hw-screen" role="tabpanel" aria-labelledby="hw-tab-0" data-hw-screen data-step="0">
+        <div class="hw-top">
+          <p class="hw-house"><span class="hw-ex">مثال</span>دار 100 م²</p>
+          <p class="hw-done"><b dir="ltr"><span data-hw-done>4</span> / 20</b> مراحل مكتملة</p>
+        </div>
+        <ol class="hw-bricks" aria-hidden="true">
+          <li class="is-done"></li><li class="is-done is-stop"></li><li class="is-done"></li><li class="is-done"></li><li class="is-half is-stop"></li>
+          <li></li><li></li><li class="is-stop"></li><li></li><li class="is-stop"></li>
+          <li></li><li></li><li></li><li class="is-stop"></li><li class="is-stop"></li>
+          <li></li><li></li><li></li><li></li><li class="is-stop"></li>
+        </ol>
+        <p class="hw-scale" aria-hidden="true"><span>01</span><span class="hw-legend"><i></i>محطة توقف آمنة</span><span>20</span></p>
+
+        <div class="hw-views">
+          <!-- 1 · pick the stage -->
+          <div class="hw-view hw-pick is-on" data-hw-view="0">
+            <p class="hw-label">المراحل بالترتيب</p>
+            <ul class="hw-list">
+              <li class="is-done" style="--k:0"><span class="hw-n">03</span><span class="hw-nm">الحفر وخرسانة النظافة</span><i class="hw-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i></li>
+              <li class="is-done" style="--k:1"><span class="hw-n">04</span><span class="hw-nm">القواعد والأساسات</span><i class="hw-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i></li>
+              <li class="is-pick" style="--k:2"><span class="hw-n">05</span><span class="hw-nm">الميدة والفرشة الأرضية</span><span class="hw-stop"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 20px">محطة آمنة</span></li>
+              <li style="--k:3"><span class="hw-n">06</span><span class="hw-nm">الأعمدة الخرسانية</span></li>
+              <li style="--k:4"><span class="hw-n">07</span><span class="hw-nm">الجدران وتقسيم الغرف</span></li>
+            </ul>
+          </div>
+
+          <!-- 2 · what it costs -->
+          <div class="hw-view hw-cost" data-hw-view="1">
+            <div class="hw-stage">
+              <span class="hw-disc"><img class="ic3d" src="icons/ai/shield.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/shield-64.webp 64w, icons/ai/shield-128.webp 128w, icons/ai/shield-192.webp 192w, icons/ai/shield.webp 256w" sizes="auto, 36px"></span>
+              <p><small>المرحلة 05</small><b>الميدة والفرشة الأرضية</b></p>
+            </div>
+            <div class="hw-price">
+              <p class="hw-price-n"><b data-hw-cost>6&#8239;900</b> <small>د.ت</small></p>
+              <p class="hw-price-x">5% من كلفة الدار · حوالي 7 أيّام خدمة</p>
+            </div>
+            <p class="hw-label">شنوّة يلزمها</p>
+            <ul class="hw-mats">
+              <li style="--k:0"><i class="hw-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i>ميدة خرسانية مسلّحة</li>
+              <li style="--k:1"><i class="hw-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i>توفة مدكوكة وفلم بلاستيكي</li>
+              <li style="--k:2"><i class="hw-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></i>شبكة حديد ملحومة</li>
+            </ul>
+          </div>
+
+          <!-- 3 · go on as your money allows -->
+          <div class="hw-view hw-go" data-hw-view="2">
+            <div class="hw-wallet">
+              <span class="hw-disc hw-disc--y"><img class="ic3d" src="icons/ai/wallet.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/wallet-64.webp 64w, icons/ai/wallet-128.webp 128w, icons/ai/wallet-192.webp 192w, icons/ai/wallet.webp 256w" sizes="auto, 36px"></span>
+              <p><small>ميزانيتك اليوم</small><b>24&#8239;000 <small>د.ت</small></b></p>
+              <span class="hw-paid"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>المراحل 01–04 خالصة</span>
+            </div>
+            <div class="hw-fill">
+              <p class="hw-fill-top"><span>المرحلة 05</span><b><bdi dir="ltr"><span data-hw-left>6&#8239;060</span> / 6&#8239;900</bdi> <small>د.ت</small></b></p>
+              <div class="hw-meter"><i></i><span class="hw-plus"><bdi dir="ltr">+840</bdi> د.ت</span></div>
+              <div class="hw-after">
+                <p class="hw-note">ناقصك <b>840 د.ت</b> باش تكمّلها. كي توفّرهم، تتقدّم.</p>
+                <p class="hw-safe"><span class="hw-disc hw-disc--y"><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 36px"></span><span><b>وصلت لمحطة توقف آمنة.</b> الساس مقفول ومحمي: ترتاح، وتكمّل وقت ما تحبّ.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="hw-more" href="brique-par-brique.html">شوف المراحل الـ20 كاملة <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHASES: expanding cards ============ -->
+<section class="phases" id="phases" aria-labelledby="phases-title" data-animate>
+  <svg class="lb-sun lb-sun--low" viewBox="0 0 150 300" aria-hidden="true"><circle class="lb-d1" cx="150" cy="150" r="150"/><circle class="lb-d2" cx="150" cy="150" r="88"/></svg>
+  <span class="ph-blob" aria-hidden="true"></span>
+  <div class="container ph-grid">
+    <div class="ph-head">
+      <p class="ph-kicker" data-up><span aria-hidden="true"></span>كيفاش نخدموا</p>
+      <h2 id="phases-title" data-up style="--d:.06s">مراحل <br>الأشغال</h2>
+      <p class="ph-lead" data-up style="--d:.12s">من أوّل حجرة في الأساس لآخر مفتاح. ثلاث مراحل واضحة، وفريق واحد يتابعكم من البداية للتسليم.</p>
+      <div class="ph-nav" data-up style="--d:.18s">
+        <p class="ph-count" aria-hidden="true"><span class="ph-now"><b>01</b></span><span class="ph-total">/ 03</span></p>
+        <div class="ph-arrows">
+          <button class="ph-arrow ph-prev" type="button" aria-label="المرحلة اللي قبل"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="ph-arrow ph-next" type="button" aria-label="المرحلة اللي بعد"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <a class="btn-outline magnetic" data-up style="--d:.24s" href="methodes.html">تعرّفوا على خدماتنا <svg class="i i-move" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="ph-cards">
+      <article class="phx is-active" style="--i:0">
+        <picture>
+          <source type="image/avif" srcset="images/phase-structure-520.avif 520w, images/phase-structure-800.avif 800w, images/phase-structure-1200.avif 1200w" sizes="(max-width: 760px) 100vw, 720px">
+          <img class="phx-img" src="images/phase-structure-800.webp" srcset="images/phase-structure-520.webp 520w, images/phase-structure-800.webp 800w, images/phase-structure-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 42% 50%">
+        </picture>
+        <span class="phx-shade" aria-hidden="true"></span>
+        <span class="phx-num" aria-hidden="true">01</span>
+        <div class="phx-body">
+          <p>الأساسات، الهيكل الخرساني، الجدران والسقف: القاعدة اللي تقوم عليها الدار.</p>
+          <ul class="phx-tags"><li>أساسات</li><li>هيكل خرساني</li><li>بني وسقف</li></ul>
+        </div>
+        <span class="phx-pill"><span class="pc-icon"><img class="ic3d" src="icons/ai/wall.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/wall-64.webp 64w, icons/ai/wall-128.webp 128w, icons/ai/wall-192.webp 192w, icons/ai/wall.webp 256w" sizes="auto, 35px"></span><span class="pc-name">الهيكل</span></span>
+        <span class="phx-progress" aria-hidden="true"></span>
+        <button class="phx-hit" type="button" aria-pressed="true" aria-label="المرحلة 01: الهيكل"></button>
+      </article>
+
+      <article class="phx" style="--i:1">
+        <picture>
+          <source type="image/avif" srcset="images/phase-equip-520.avif 520w, images/phase-equip-800.avif 800w, images/phase-equip-1200.avif 1200w" sizes="(max-width: 760px) 100vw, 720px">
+          <img class="phx-img" src="images/phase-equip-800.webp" srcset="images/phase-equip-520.webp 520w, images/phase-equip-800.webp 800w, images/phase-equip-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 50% 50%">
+        </picture>
+        <span class="phx-shade" aria-hidden="true"></span>
+        <span class="phx-num" aria-hidden="true">02</span>
+        <div class="phx-body">
+          <p>اللّيقة، الماء والكهرباء: كلّ شي يتعدّى في الحيوط قبل التشطيب.</p>
+          <ul class="phx-tags"><li>كهرباء</li><li>ماء وقنوات</li><li>لّيقة</li></ul>
+        </div>
+        <span class="phx-pill"><span class="pc-icon"><img class="ic3d" src="icons/ai/faucet.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/faucet-64.webp 64w, icons/ai/faucet-128.webp 128w, icons/ai/faucet-192.webp 192w, icons/ai/faucet.webp 256w" sizes="auto, 35px"></span><span class="pc-name">التجهيز</span></span>
+        <span class="phx-progress" aria-hidden="true"></span>
+        <button class="phx-hit" type="button" aria-pressed="false" aria-label="المرحلة 02: التجهيز"></button>
+      </article>
+
+      <article class="phx" style="--i:2">
+        <picture>
+          <source type="image/avif" srcset="images/phase-finish-520.avif 520w, images/phase-finish-800.avif 800w, images/phase-finish-1200.avif 1200w" sizes="(max-width: 760px) 100vw, 720px">
+          <img class="phx-img" src="images/phase-finish-800.webp" srcset="images/phase-finish-520.webp 520w, images/phase-finish-800.webp 800w, images/phase-finish-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="900" alt="" loading="lazy" decoding="async" style="--pos: 56% 30%">
+        </picture>
+        <span class="phx-shade" aria-hidden="true"></span>
+        <span class="phx-num" aria-hidden="true">03</span>
+        <div class="phx-body">
+          <p>جليز، دهن، نجارة وواجهات. لمسات أخيرة نظيفة، ودار جاهزة للسكنى.</p>
+          <ul class="phx-tags"><li>جليز ورخام</li><li>دهن وديكور</li><li>نجارة</li></ul>
+        </div>
+        <span class="phx-pill"><span class="pc-icon"><img class="ic3d" src="icons/ai/paint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/paint-64.webp 64w, icons/ai/paint-128.webp 128w, icons/ai/paint-192.webp 192w, icons/ai/paint.webp 256w" sizes="auto, 35px"></span><span class="pc-name">التشطيب</span></span>
+        <span class="phx-progress" aria-hidden="true"></span>
+        <button class="phx-hit" type="button" aria-pressed="false" aria-label="المرحلة 03: التشطيب"></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY: 7 steps (text from the live "كيف تشتغل" page) ============ -->
+<section class="journey" id="how" aria-labelledby="journey-title" data-animate>
+  <div class="container">
+    <div class="jr-head">
+      <p class="chip jr-chip" data-up><span class="jr-rule" aria-hidden="true"></span><span class="chip-in">كيفاش تمشي الحكاية</span><span class="jr-rule" aria-hidden="true"></span></p>
+      <h2 id="journey-title" data-up style="--d:.06s">من فكرتك… إلى <span class="mark">دارك<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15C50 6 140 4 197 11"/></svg></span></h2>
+      <p class="jr-lead" data-up style="--d:.12s">7 خطوات واضحة، باش تبني مشروعك مع اللَّبنة بكلّ ساهولة.</p>
+    </div>
+    <div class="jr-box">
+      <ol class="jr-list">
+        <li class="jr-item is-on" style="--i:0">
+          <button class="jr-btn" type="button" aria-expanded="true"><span class="jr-n">01</span><span class="jr-t">اختار مشروعك</span></button>
+          <div class="jr-more"><p>دار، سور، تهيئة محلّ، عمارة، مصنع…</p></div>
+          <span class="jr-bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="jr-item" style="--i:1">
+          <button class="jr-btn" type="button" aria-expanded="false"><span class="jr-n">02</span><span class="jr-t">قلّنا قدّاش عندك</span></button>
+          <div class="jr-more"><p>باش نقترحولك الأشغال اللي تنجم تعملها توّا.</p></div>
+          <span class="jr-bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="jr-item" style="--i:2">
+          <button class="jr-btn" type="button" aria-expanded="false"><span class="jr-n">03</span><span class="jr-t">البلان والمعماري</span></button>
+          <div class="jr-more"><p>تبعثلنا البلان، ولا تختار معماري من اللَّبنة.</p></div>
+          <span class="jr-bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="jr-item" style="--i:3">
+          <button class="jr-btn" type="button" aria-expanded="false"><span class="jr-n">04</span><span class="jr-t">ابعثلنا مشروعك</span></button>
+          <div class="jr-more"><p>تعمل حسابك باسمك وتليفونك وقت ما تبعث.</p></div>
+          <span class="jr-bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="jr-item" style="--i:4">
+          <button class="jr-btn" type="button" aria-expanded="false"><span class="jr-n">05</span><span class="jr-t">ندرسو ونعطيوك عرض واضح</span></button>
+          <div class="jr-more"><p>فريق اللَّبنة يتّصل بيك ويحضّرلك عرض قبل التعاقد.</p></div>
+          <span class="jr-bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="jr-item" style="--i:5">
+          <button class="jr-btn" type="button" aria-expanded="false"><span class="jr-n">06</span><span class="jr-t">تابع ورشتك من حسابك</span></button>
+          <div class="jr-more"><p>وين وصلنا وشنوّة باقي، بالتصاور والتقارير.</p></div>
+          <span class="jr-bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="jr-item" style="--i:6">
+          <button class="jr-btn" type="button" aria-expanded="false"><span class="jr-n">07</span><span class="jr-t">التسليم والضمان</span></button>
+          <div class="jr-more"><p>محضر تسليم في الآخر، وضمان عشر سنين.</p></div>
+          <span class="jr-bar" aria-hidden="true"><i></i></span>
+        </li>
+      </ol>
+      <div class="jr-stage" aria-hidden="true">
+        <span class="jr-orbit"><i></i></span>
+        <span class="jr-big"><b>01</b></span>
+        <span class="jr-disc"></span>
+        <div class="jr-icons">
+          <img class="ic3d is-on" src="icons/ai/house.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 206px">
+          <img class="ic3d" src="icons/ai/calculator.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/calculator-64.webp 64w, icons/ai/calculator-128.webp 128w, icons/ai/calculator-192.webp 192w, icons/ai/calculator.webp 256w" sizes="auto, 206px">
+          <img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 206px">
+          <img class="ic3d" src="icons/ai/upload.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/upload-64.webp 64w, icons/ai/upload-128.webp 128w, icons/ai/upload-192.webp 192w, icons/ai/upload.webp 256w" sizes="auto, 206px">
+          <img class="ic3d" src="icons/ai/headset.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/headset-64.webp 64w, icons/ai/headset-128.webp 128w, icons/ai/headset-192.webp 192w, icons/ai/headset.webp 256w" sizes="auto, 206px">
+          <img class="ic3d" src="icons/ai/laptop.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/laptop-64.webp 64w, icons/ai/laptop-128.webp 128w, icons/ai/laptop-192.webp 192w, icons/ai/laptop.webp 256w" sizes="auto, 206px">
+          <img class="ic3d" src="icons/ai/shield.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/shield-64.webp 64w, icons/ai/shield-128.webp 128w, icons/ai/shield-192.webp 192w, icons/ai/shield.webp 256w" sizes="auto, 206px">
+        </div>
+        <p class="jr-meter"><span>الخطوة <b class="jr-cur">01</b> / 07</span><span class="jr-dots"><i class="is-done"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+      </div>
+    </div>
+    <div class="jr-foot" data-up style="--d:.2s">
+      <a class="btn-hero magnetic" href="commencer.html"><span>ابدأ مشروعك</span><span class="arrow-swap" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      <a class="link-more" href="comment-ca-marche.html">التفاصيل الكلّ <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team" id="team" aria-labelledby="team-title" data-animate>
+  <div class="container">
+    <div class="tm-head">
+      <div>
+        <p class="tm-kicker" data-up><span aria-hidden="true"></span>فريق واحد، من الديفي للتسليم</p>
+        <h2 id="team-title" data-up style="--d:.06s">مع <span class="mark">شكون<svg class="mark-sw" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C70 14 170 7 298 15c-120 1-214 9-290 24Z"/></svg></span> تتعامل؟</h2>
+      </div>
+      <p class="tm-lead" data-up style="--d:.12s">ما تلوّجش على الصنايعية وحدك: عندك فريق يحضّر، ومسؤول يتابع، وشركاء تختار منهم.</p>
+    </div>
+
+    <ol class="tm-steps">
+      <li class="tm-step is-on" style="--i:0">
+        <div class="tm-stage"><span class="tm-dot" aria-hidden="true"></span><span class="tm-label">قبل الورشة</span><span class="tm-line" aria-hidden="true"><i></i></span></div>
+        <article class="tm-card">
+          <span class="tm-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/calculator.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/calculator-64.webp 64w, icons/ai/calculator-128.webp 128w, icons/ai/calculator-192.webp 192w, icons/ai/calculator.webp 256w" sizes="auto, 79px"></span>
+          <span class="tm-num" aria-hidden="true">01</span>
+          <h3>فريق اللّبنة</h3>
+          <p>يحضّرلك الديفي والعقد: الأشغال والكلفة واضحين قبل ما تبدا.</p>
+        </article>
+      </li>
+      <li class="tm-step" style="--i:1">
+        <div class="tm-stage"><span class="tm-dot" aria-hidden="true"></span><span class="tm-label">وقت الأشغال</span><span class="tm-line" aria-hidden="true"><i></i></span></div>
+        <article class="tm-card">
+          <span class="tm-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/headset.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/headset-64.webp 64w, icons/ai/headset-128.webp 128w, icons/ai/headset-192.webp 192w, icons/ai/headset.webp 256w" sizes="auto, 79px"></span>
+          <span class="tm-num" aria-hidden="true">02</span>
+          <h3>مسؤول الورشة</h3>
+          <p>يتابع الأشغال في البلاصة ويجاوبك على أسئلتك، ويعلّمك وين وصلنا.</p>
+        </article>
+      </li>
+      <li class="tm-step" style="--i:2">
+        <div class="tm-stage"><span class="tm-dot" aria-hidden="true"></span><span class="tm-label">في التشطيب</span><span class="tm-line" aria-hidden="true"><i></i></span><span class="tm-end" aria-hidden="true"><span class="tm-key"><img class="ic3d" src="icons/ai/key.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/key-64.webp 64w, icons/ai/key-128.webp 128w, icons/ai/key-192.webp 192w, icons/ai/key.webp 256w" sizes="auto, 24px"></span>التسليم</span></div>
+        <article class="tm-card">
+          <span class="tm-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/floor.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/floor-64.webp 64w, icons/ai/floor-128.webp 128w, icons/ai/floor-192.webp 192w, icons/ai/floor.webp 256w" sizes="auto, 79px"></span>
+          <span class="tm-num" aria-hidden="true">03</span>
+          <h3>شركاء اللّبنة</h3>
+          <p>تختار التشطيبات من الكاتالوج متاعهم: كلّ قطعة بثمنها، والمجموع يتبع اختياراتك.</p>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PARTNERS: spotlight carousel + two endless rows of logos ============ -->
+<section class="partners" id="partners" aria-labelledby="partners-title" data-animate>
+  <span class="pt-sun" aria-hidden="true"></span>
+  <span class="pt-dotgrid" aria-hidden="true"></span>
+  <span class="pt-hands" aria-hidden="true"><img src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 382px"></span>
+  <svg class="pt-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="pt-wave-y" x1="0" x2="1"><stop offset="0" stop-color="#F6C324" stop-opacity="0"/><stop offset=".55" stop-color="#F6C324" stop-opacity=".7"/><stop offset="1" stop-color="#F6C324"/></linearGradient></defs>
+    <path d="M0 140V62C210 18 470 34 690 104c90 26 190 36 270 36Z" fill="#F6C324" fill-opacity=".16"/>
+    <path d="M0 140V90C240 114 520 116 820 84S1270 4 1440 8V140Z" fill="url(#pt-wave-y)"/>
+    <path d="M0 104C240 130 520 132 820 102S1280 26 1440 34V140H0Z" fill="#F7F5EF"/>
+    <path class="pt-wave-line" d="M0 104C240 130 520 132 820 102S1280 26 1440 34"/>
+  </svg>
+
+  <div class="container pt-wrap">
+    <p class="pt-chip" data-up><img class="ic3d" src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 36px">معماريون، مزوّدون وبنوك</p>
+    <h2 id="partners-title" data-up style="--d:.06s">شركاء <span class="pt-gold">اللَّبنة<svg class="pt-swoosh" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C70 14 170 7 298 15c-120 1-214 9-290 24Z"/></svg></span><span class="pt-spark" aria-hidden="true"><i></i><i></i></span></h2>
+    <p class="pt-lead" data-up style="--d:.12s">تصفّح كتالوجاتهم بالأسعار، بلايصهم على الخريطة، واطلب عرض سعر مباشر لمشروعك.</p>
+
+    <!-- logos: images/partners/*.svg are placeholder logos from logoipsum.com (swap in the real ones); FATISKA is the real partner -->
+    <div class="pt-stage" data-up style="--d:.18s">
+      <button class="pt-arrow pt-prev" type="button" aria-label="الشريك اللي قبل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+      <ul class="pt-row" aria-label="شركاء اللَّبنة">
+        <li><a class="pt-card pt-card--word" href="https://www.allabina.site/ar/partenaires/frn-0032"><span class="pt-word" lang="en" dir="ltr">FATISKA<small>design</small></span><span class="pt-cat">شريك مميّز</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-01.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">معماري</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-02.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">مقاول</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-03.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">جليز ورخام</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-04.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">إنارة</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-05.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">نجارة وأبواب</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-06.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">دهن</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-07.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">حدائق ومسابح</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-08.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">صحّي</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-09.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">ألومنيوم وبلّار</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-10.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">حديد</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-11.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">تمويل</span></a></li>
+        <li><a class="pt-card" href="partenaires.html"><img src="images/partners/logo-12.svg" alt="شريك" width="215" height="40" loading="lazy" decoding="async"><span class="pt-cat">خرسانة</span></a></li>
+      </ul>
+      <button class="pt-arrow pt-next" type="button" aria-label="الشريك اللي بعد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    </div>
+    <div class="pt-pager" data-up style="--d:.22s"><span class="pt-rule" aria-hidden="true"></span><div class="pt-dots"><button type="button" aria-label="الشريك 1"></button><button type="button" aria-label="الشريك 2"></button><button type="button" aria-label="الشريك 3"></button><button type="button" aria-label="الشريك 4"></button><button type="button" aria-label="الشريك 5"></button><button type="button" aria-label="الشريك 6"></button><button type="button" aria-label="الشريك 7"></button><button type="button" aria-label="الشريك 8"></button><button type="button" aria-label="الشريك 9"></button><button type="button" aria-label="الشريك 10"></button><button type="button" aria-label="الشريك 11"></button><button type="button" aria-label="الشريك 12"></button><button type="button" aria-label="الشريك 13"></button></div><span class="pt-rule" aria-hidden="true"></span></div>
+  </div>
+
+  <!-- two endless rows: the top one runs left, the bottom one runs right -->
+  <div class="pt-lines" aria-hidden="true">
+    <div class="pt-line pt-line--a"><div class="pt-line-track" data-loop="38" data-dir="1"><a class="pt-pill pt-pill--star" href="https://www.allabina.site/ar/partenaires/frn-0032" tabindex="-1"><b>FATISKA</b><span>شريك مميّز</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-01.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>معماري</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-02.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>مقاول</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-03.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>جليز ورخام</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-04.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>إنارة</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-05.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>نجارة وأبواب</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-06.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>دهن</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-07.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>حدائق ومسابح</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-08.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>صحّي</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-09.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>ألومنيوم وبلّار</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-10.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>حديد</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-11.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>تمويل</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-12.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>خرسانة</span></a></div></div>
+    <div class="pt-line pt-line--b"><div class="pt-line-track" data-loop="32" data-dir="-1"><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-05.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>نجارة وأبواب</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-04.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>إنارة</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-03.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>جليز ورخام</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-02.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>مقاول</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-01.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>معماري</span></a><a class="pt-pill pt-pill--star" href="https://www.allabina.site/ar/partenaires/frn-0032" tabindex="-1"><b>FATISKA</b><span>شريك مميّز</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-12.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>خرسانة</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-11.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>تمويل</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-10.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>حديد</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-09.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>ألومنيوم وبلّار</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-08.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>صحّي</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-07.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>حدائق ومسابح</span></a><a class="pt-pill" href="partenaires.html" tabindex="-1"><img src="images/partners/logo-06.svg" alt="" width="215" height="40" decoding="async" loading="lazy"><span>دهن</span></a></div></div>
+  </div>
+
+  <div class="container pt-foot" data-up style="--d:.1s">
+    <a class="pt-join magnetic" href="https://www.allabina.site/ar/fournisseur/inscription"><span class="pt-join-ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>سجّل شركتك</a>
+    <a class="pt-all" href="partenaires.html">كلّ الشركاء<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ OFFERS «واجهة الشركاء»: the partners' example products by space (from the live site),
+     how an ad looks, and the useful tools. Tabs change by themselves (main.js). ============ -->
+<section class="offers" id="offers" aria-labelledby="offers-title" data-animate>
+  <div class="container">
+    <div class="of-head">
+      <div class="of-copy">
+        <p class="of-kicker" data-up><span class="of-disc"><img class="ic3d" src="icons/ai/palette.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/palette-64.webp 64w, icons/ai/palette-128.webp 128w, icons/ai/palette-192.webp 192w, icons/ai/palette.webp 256w" sizes="auto, 28px"></span>واجهة الشركاء</p>
+        <h2 id="offers-title" data-up style="--d:.06s">أفكار أكثر، وخيارات <span class="mark">أوسع<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15C50 6 140 4 197 11"/></svg></span></h2>
+        <p class="of-lead" data-up style="--d:.12s">منتجات وعروض من شركاء اللَّبنة. اكتشف عروض شركائنا وابدأ مشروعك بأفضل الحلول.</p>
+      </div>
+      <div class="of-tabs" role="tablist" aria-label="واجهة الشركاء" data-up style="--d:.18s">
+        <button class="of-tab is-on" type="button" role="tab" aria-selected="true" aria-controls="of-board" data-k="all"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/pricetag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pricetag-64.webp 64w, icons/ai/pricetag-128.webp 128w, icons/ai/pricetag-192.webp 192w, icons/ai/pricetag.webp 256w" sizes="auto, 28px"></span>الكلّ</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="bath" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/bathtub.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bathtub-64.webp 64w, icons/ai/bathtub-128.webp 128w, icons/ai/bathtub-192.webp 192w, icons/ai/bathtub.webp 256w" sizes="auto, 28px"></span>الصحّي</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="furniture" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/sofa.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/sofa-64.webp 64w, icons/ai/sofa-128.webp 128w, icons/ai/sofa-192.webp 192w, icons/ai/sofa.webp 256w" sizes="auto, 28px"></span>الأثاث</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="kitchen" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/faucet.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/faucet-64.webp 64w, icons/ai/faucet-128.webp 128w, icons/ai/faucet-192.webp 192w, icons/ai/faucet.webp 256w" sizes="auto, 28px"></span>المطبخ</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="light" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/bulb.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bulb-64.webp 64w, icons/ai/bulb-128.webp 128w, icons/ai/bulb-192.webp 192w, icons/ai/bulb.webp 256w" sizes="auto, 28px"></span>الإنارة</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="paint" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/paint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/paint-64.webp 64w, icons/ai/paint-128.webp 128w, icons/ai/paint-192.webp 192w, icons/ai/paint.webp 256w" sizes="auto, 28px"></span>الدهن</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="garden" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/olive.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/olive-64.webp 64w, icons/ai/olive-128.webp 128w, icons/ai/olive-192.webp 192w, icons/ai/olive.webp 256w" sizes="auto, 28px"></span>الحديقة</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="doors" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/door.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/door-64.webp 64w, icons/ai/door-128.webp 128w, icons/ai/door-192.webp 192w, icons/ai/door.webp 256w" sizes="auto, 28px"></span>الأبواب</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="windows" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/house.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 28px"></span>الشبابيك</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="floors" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/floor.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/floor-64.webp 64w, icons/ai/floor-128.webp 128w, icons/ai/floor-192.webp 192w, icons/ai/floor.webp 256w" sizes="auto, 28px"></span>الأرضيات</button>
+        <button class="of-tab" type="button" role="tab" aria-selected="false" aria-controls="of-board" data-k="tiles" tabindex="-1"><span class="of-tab-ic"><img class="ic3d" src="icons/ai/wall.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/wall-64.webp 64w, icons/ai/wall-128.webp 128w, icons/ai/wall-192.webp 192w, icons/ai/wall.webp 256w" sizes="auto, 28px"></span>الفايونس</button>
+      </div>
+    </div>
+
+    <div class="of-body">
+      <div class="of-board" id="of-board" role="tabpanel" aria-label="منتجات وعروض من شركاء اللَّبنة">
+        <ul class="of-grid" data-peek>
+          <li class="of-item" data-k="bath" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0006"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/2ef6de94-e2f2-4967-9dc8-f8bcca8dec37?w=640" srcset="https://www.allabina.site/api/files/partner/2ef6de94-e2f2-4967-9dc8-f8bcca8dec37?w=320 320w, https://www.allabina.site/api/files/partner/2ef6de94-e2f2-4967-9dc8-f8bcca8dec37?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">بلّار الصافي (مثال)</small><b class="of-name">حاجز دوش بلّار بلا إطار</b><span class="of-price"><bdi>690,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="bath">
+            <a class="of-card" href="partenaire.html?id=frn-0007"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/e73ad5b6-fb7d-40bc-b055-852928319a75?w=640" srcset="https://www.allabina.site/api/files/partner/e73ad5b6-fb7d-40bc-b055-852928319a75?w=320 320w, https://www.allabina.site/api/files/partner/e73ad5b6-fb7d-40bc-b055-852928319a75?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">زجاج المرايا (مثال)</small><b class="of-name">كابينة دوش بأبواب منزلقة</b><span class="of-price"><bdi>980,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="bath">
+            <a class="of-card" href="partenaire.html?id=frn-0016"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/37bbd72d-8c0d-4729-aed6-73bc133399f0?w=640" srcset="https://www.allabina.site/api/files/partner/37bbd72d-8c0d-4729-aed6-73bc133399f0?w=320 320w, https://www.allabina.site/api/files/partner/37bbd72d-8c0d-4729-aed6-73bc133399f0?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">صحّي الدار (مثال)</small><b class="of-name">عمود دوش أسود</b><span class="of-price"><bdi>460,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="bath">
+            <a class="of-card" href="partenaire.html?id=frn-0016"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/93624956-f064-4f89-8c09-428adc000b28?w=640" srcset="https://www.allabina.site/api/files/partner/93624956-f064-4f89-8c09-428adc000b28?w=320 320w, https://www.allabina.site/api/files/partner/93624956-f064-4f89-8c09-428adc000b28?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">صحّي الدار (مثال)</small><b class="of-name">بانو حرّ أبيض</b><span class="of-price"><bdi>2 400,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="bath">
+            <a class="of-card" href="partenaire.html?id=frn-0016"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/1483432f-60df-4b32-8baf-fa1b1c6c36bc?w=640" srcset="https://www.allabina.site/api/files/partner/1483432f-60df-4b32-8baf-fa1b1c6c36bc?w=320 320w, https://www.allabina.site/api/files/partner/1483432f-60df-4b32-8baf-fa1b1c6c36bc?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">صحّي الدار (مثال)</small><b class="of-name">لافابو بخزانة خشب ومراية</b><span class="of-price"><bdi>890,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="bath">
+            <a class="of-card" href="partenaire.html?id=frn-0016"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/b7b0c39e-9000-4f46-afbc-1e9eb4d6eb26?w=640" srcset="https://www.allabina.site/api/files/partner/b7b0c39e-9000-4f46-afbc-1e9eb4d6eb26?w=320 320w, https://www.allabina.site/api/files/partner/b7b0c39e-9000-4f46-afbc-1e9eb4d6eb26?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">صحّي الدار (مثال)</small><b class="of-name">كرسي معلّق أبيض</b><span class="of-price"><bdi>520,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="bath">
+            <a class="of-card" href="partenaire.html?id=frn-0017"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/7d5af4a2-5585-4a73-ac7c-e236578b469e?w=640" srcset="https://www.allabina.site/api/files/partner/7d5af4a2-5585-4a73-ac7c-e236578b469e?w=320 320w, https://www.allabina.site/api/files/partner/7d5af4a2-5585-4a73-ac7c-e236578b469e?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">حمّامات العصر (مثال)</small><b class="of-name">خلّاط دوش ترموستاتي</b><span class="of-price"><bdi>390,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="bath">
+            <a class="of-card" href="partenaire.html?id=frn-0017"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/727aa52c-fcfa-4a09-8258-849f3357192f?w=640" srcset="https://www.allabina.site/api/files/partner/727aa52c-fcfa-4a09-8258-849f3357192f?w=320 320w, https://www.allabina.site/api/files/partner/727aa52c-fcfa-4a09-8258-849f3357192f?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">حمّامات العصر (مثال)</small><b class="of-name">صحن دوش أبيض بحاجز بلّار</b><span class="of-price"><bdi>820,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0006"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/1956fa3c-b92b-4997-a7b2-6053604de43f?w=640" srcset="https://www.allabina.site/api/files/partner/1956fa3c-b92b-4997-a7b2-6053604de43f?w=320 320w, https://www.allabina.site/api/files/partner/1956fa3c-b92b-4997-a7b2-6053604de43f?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">بلّار الصافي (مثال)</small><b class="of-name">مراية دائرية بإطار ذهبي</b><span class="of-price"><bdi>240,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture">
+            <a class="of-card" href="partenaire.html?id=frn-0007"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/de5ef427-7a43-41a9-96bd-8c8cdfe7d4c8?w=640" srcset="https://www.allabina.site/api/files/partner/de5ef427-7a43-41a9-96bd-8c8cdfe7d4c8?w=320 320w, https://www.allabina.site/api/files/partner/de5ef427-7a43-41a9-96bd-8c8cdfe7d4c8?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">زجاج المرايا (مثال)</small><b class="of-name">مراية مستطيلة بضوء خلفي</b><span class="of-price"><bdi>320,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture">
+            <a class="of-card" href="partenaire.html?id=frn-0018"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/3decaa30-44e9-4e06-a9c7-4f86bd8a1052?w=640" srcset="https://www.allabina.site/api/files/partner/3decaa30-44e9-4e06-a9c7-4f86bd8a1052?w=320 320w, https://www.allabina.site/api/files/partner/3decaa30-44e9-4e06-a9c7-4f86bd8a1052?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">أثاث الدار (مثال)</small><b class="of-name">خزانة بأبواب منزلقة</b><span class="of-price"><bdi>2 100,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture">
+            <a class="of-card" href="partenaire.html?id=frn-0018"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/0f9bdd76-496d-4e56-a5a7-08e278225075?w=640" srcset="https://www.allabina.site/api/files/partner/0f9bdd76-496d-4e56-a5a7-08e278225075?w=320 320w, https://www.allabina.site/api/files/partner/0f9bdd76-496d-4e56-a5a7-08e278225075?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">أثاث الدار (مثال)</small><b class="of-name">طاولة فطور بستّة كراسي</b><span class="of-price"><bdi>2 300,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture">
+            <a class="of-card" href="partenaire.html?id=frn-0018"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/71b1097e-0c06-41c7-bbde-f444a877d08c?w=640" srcset="https://www.allabina.site/api/files/partner/71b1097e-0c06-41c7-bbde-f444a877d08c?w=320 320w, https://www.allabina.site/api/files/partner/71b1097e-0c06-41c7-bbde-f444a877d08c?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">أثاث الدار (مثال)</small><b class="of-name">فرش بلّوط براس مبطّن</b><span class="of-price"><bdi>1 600,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture">
+            <a class="of-card" href="partenaire.html?id=frn-0018"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/8e92a57c-8674-4293-9b5e-2c9519ca0e35?w=640" srcset="https://www.allabina.site/api/files/partner/8e92a57c-8674-4293-9b5e-2c9519ca0e35?w=320 320w, https://www.allabina.site/api/files/partner/8e92a57c-8674-4293-9b5e-2c9519ca0e35?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">أثاث الدار (مثال)</small><b class="of-name">كنبة بثلاث بلايص</b><span class="of-price"><bdi>1 850,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture">
+            <a class="of-card" href="partenaire.html?id=frn-0019"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/0e049696-97a9-44c2-8235-1a6df87d0968?w=640" srcset="https://www.allabina.site/api/files/partner/0e049696-97a9-44c2-8235-1a6df87d0968?w=320 320w, https://www.allabina.site/api/files/partner/0e049696-97a9-44c2-8235-1a6df87d0968?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">صالونات الراحة (مثال)</small><b class="of-name">طاولة صالون رخام ونحاس</b><span class="of-price"><bdi>560,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="furniture">
+            <a class="of-card" href="partenaire.html?id=frn-0019"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/e1713e27-c93b-4487-90fb-fd51fd87bc9c?w=640" srcset="https://www.allabina.site/api/files/partner/e1713e27-c93b-4487-90fb-fd51fd87bc9c?w=320 320w, https://www.allabina.site/api/files/partner/e1713e27-c93b-4487-90fb-fd51fd87bc9c?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"></span><span class="of-info"><small class="of-shop">صالونات الراحة (مثال)</small><b class="of-name">مكتب برفوف</b><span class="of-price"><bdi>690,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0014"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/eb786361-f75c-4778-8702-c6fdefda7391?w=640" srcset="https://www.allabina.site/api/files/partner/eb786361-f75c-4778-8702-c6fdefda7391?w=320 320w, https://www.allabina.site/api/files/partner/eb786361-f75c-4778-8702-c6fdefda7391?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">مطابخ العصر (مثال)</small><b class="of-name">مطبخ رمادي بجزيرة</b><span class="of-price"><bdi>13 800,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen">
+            <a class="of-card" href="partenaire.html?id=frn-0014"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/1331fda2-694d-43e7-af7f-4ea4637a3ace?w=640" srcset="https://www.allabina.site/api/files/partner/1331fda2-694d-43e7-af7f-4ea4637a3ace?w=320 320w, https://www.allabina.site/api/files/partner/1331fda2-694d-43e7-af7f-4ea4637a3ace?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">مطابخ العصر (مثال)</small><b class="of-name">مطبخ كلاسيكي بلون الكريمة</b><span class="of-price"><bdi>8 900,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen">
+            <a class="of-card" href="partenaire.html?id=frn-0014"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/54676765-b844-475f-867e-8cfd870d21a3?w=640" srcset="https://www.allabina.site/api/files/partner/54676765-b844-475f-867e-8cfd870d21a3?w=320 320w, https://www.allabina.site/api/files/partner/54676765-b844-475f-867e-8cfd870d21a3?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">مطابخ العصر (مثال)</small><b class="of-name">مطبخ بلّوط وأسود مطفي</b><span class="of-price"><bdi>11 500,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen">
+            <a class="of-card" href="partenaire.html?id=frn-0014"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/72c30d88-c2f2-48dd-9658-8c4e7ee9398a?w=640" srcset="https://www.allabina.site/api/files/partner/72c30d88-c2f2-48dd-9658-8c4e7ee9398a?w=320 320w, https://www.allabina.site/api/files/partner/72c30d88-c2f2-48dd-9658-8c4e7ee9398a?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">مطابخ العصر (مثال)</small><b class="of-name">مطبخ أبيض عصري بلا مقابض</b><span class="of-price"><bdi>9 800,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen">
+            <a class="of-card" href="partenaire.html?id=frn-0015"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/753f4837-9b65-400b-bcd2-eddc404404c1?w=640" srcset="https://www.allabina.site/api/files/partner/753f4837-9b65-400b-bcd2-eddc404404c1?w=320 320w, https://www.allabina.site/api/files/partner/753f4837-9b65-400b-bcd2-eddc404404c1?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">كوجينة الدار (مثال)</small><b class="of-name">حائط خزائن بفرنين مدمجين</b><span class="of-price"><bdi>7 800,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen">
+            <a class="of-card" href="partenaire.html?id=frn-0015"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/5c19b3c8-d11b-4305-a947-97b4164ca7c4?w=640" srcset="https://www.allabina.site/api/files/partner/5c19b3c8-d11b-4305-a947-97b4164ca7c4?w=320 320w, https://www.allabina.site/api/files/partner/5c19b3c8-d11b-4305-a947-97b4164ca7c4?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">كوجينة الدار (مثال)</small><b class="of-name">مطبخ مفتوح ببار</b><span class="of-price"><bdi>9 200,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen">
+            <a class="of-card" href="partenaire.html?id=frn-0015"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/e69b5672-d05b-4a65-8190-942832ee437f?w=640" srcset="https://www.allabina.site/api/files/partner/e69b5672-d05b-4a65-8190-942832ee437f?w=320 320w, https://www.allabina.site/api/files/partner/e69b5672-d05b-4a65-8190-942832ee437f?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">كوجينة الدار (مثال)</small><b class="of-name">مطبخ أزرق بمقابض نحاسية</b><span class="of-price"><bdi>10 900,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="kitchen">
+            <a class="of-card" href="partenaire.html?id=frn-0015"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/1c553562-4823-4190-b3cd-602f6d210196?w=640" srcset="https://www.allabina.site/api/files/partner/1c553562-4823-4190-b3cd-602f6d210196?w=320 320w, https://www.allabina.site/api/files/partner/1c553562-4823-4190-b3cd-602f6d210196?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>18</bdi></span></span><span class="of-info"><small class="of-shop">كوجينة الدار (مثال)</small><b class="of-name">مطبخ صغير للشقّة</b><span class="of-price"><bdi>6 400,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0012"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/e9773388-d9f6-4a0f-87b3-2a152ed6fa34?w=640" srcset="https://www.allabina.site/api/files/partner/e9773388-d9f6-4a0f-87b3-2a152ed6fa34?w=320 320w, https://www.allabina.site/api/files/partner/e9773388-d9f6-4a0f-87b3-2a152ed6fa34?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">أضواء الدار (مثال)</small><b class="of-name">لمبة معلّقة سوداء</b><span class="of-price"><bdi>95,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light">
+            <a class="of-card" href="partenaire.html?id=frn-0012"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/861b79ab-e74c-48ef-98bb-343d0f7fdcf0?w=640" srcset="https://www.allabina.site/api/files/partner/861b79ab-e74c-48ef-98bb-343d0f7fdcf0?w=320 320w, https://www.allabina.site/api/files/partner/861b79ab-e74c-48ef-98bb-343d0f7fdcf0?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">أضواء الدار (مثال)</small><b class="of-name">أبليك حائطي نحاسي</b><span class="of-price"><bdi>135,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light">
+            <a class="of-card" href="partenaire.html?id=frn-0012"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/828f0abb-4b2f-429e-a81e-b96ec32c0cb5?w=640" srcset="https://www.allabina.site/api/files/partner/828f0abb-4b2f-429e-a81e-b96ec32c0cb5?w=320 320w, https://www.allabina.site/api/files/partner/828f0abb-4b2f-429e-a81e-b96ec32c0cb5?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">أضواء الدار (مثال)</small><b class="of-name">سبوت مدمج في السقف</b><span class="of-price"><bdi>28,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light">
+            <a class="of-card" href="partenaire.html?id=frn-0012"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/904a8091-a88c-4a8a-b00f-9ef5a3c47170?w=640" srcset="https://www.allabina.site/api/files/partner/904a8091-a88c-4a8a-b00f-9ef5a3c47170?w=320 320w, https://www.allabina.site/api/files/partner/904a8091-a88c-4a8a-b00f-9ef5a3c47170?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">أضواء الدار (مثال)</small><b class="of-name">ثريّا حلقات ذهبية</b><span class="of-price"><bdi>620,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light">
+            <a class="of-card" href="partenaire.html?id=frn-0013"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/d5afee8e-1b60-43f7-bdd7-acb0d6138471?w=640" srcset="https://www.allabina.site/api/files/partner/d5afee8e-1b60-43f7-bdd7-acb0d6138471?w=320 320w, https://www.allabina.site/api/files/partner/d5afee8e-1b60-43f7-bdd7-acb0d6138471?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">فوانيس المدينة (مثال)</small><b class="of-name">فانوس نحاس منقوش</b><span class="of-price"><bdi>380,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light">
+            <a class="of-card" href="partenaire.html?id=frn-0013"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/bb6bd5d4-5fc7-4eff-bc69-a54fa5456aa2?w=640" srcset="https://www.allabina.site/api/files/partner/bb6bd5d4-5fc7-4eff-bc69-a54fa5456aa2?w=320 320w, https://www.allabina.site/api/files/partner/bb6bd5d4-5fc7-4eff-bc69-a54fa5456aa2?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">فوانيس المدينة (مثال)</small><b class="of-name">شريط ضوء مخفي في السقف</b><span class="of-price"><bdi>45,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light">
+            <a class="of-card" href="partenaire.html?id=frn-0013"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/a61c2a4f-4aa9-49ea-8193-6e2540eeebc2?w=640" srcset="https://www.allabina.site/api/files/partner/a61c2a4f-4aa9-49ea-8193-6e2540eeebc2?w=320 320w, https://www.allabina.site/api/files/partner/a61c2a4f-4aa9-49ea-8193-6e2540eeebc2?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">فوانيس المدينة (مثال)</small><b class="of-name">لمبادير مقوّس</b><span class="of-price"><bdi>290,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="light">
+            <a class="of-card" href="partenaire.html?id=frn-0013"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/1691d9de-a254-4ad0-a0c2-898c1b3f2df1?w=640" srcset="https://www.allabina.site/api/files/partner/1691d9de-a254-4ad0-a0c2-898c1b3f2df1?w=320 320w, https://www.allabina.site/api/files/partner/1691d9de-a254-4ad0-a0c2-898c1b3f2df1?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>19</bdi></span></span><span class="of-info"><small class="of-shop">فوانيس المدينة (مثال)</small><b class="of-name">فانوس حائطي للخارج</b><span class="of-price"><bdi>160,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0008"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/af1d8e89-6eff-4022-aa44-14a67c1b81fb?w=640" srcset="https://www.allabina.site/api/files/partner/af1d8e89-6eff-4022-aa44-14a67c1b81fb?w=320 320w, https://www.allabina.site/api/files/partner/af1d8e89-6eff-4022-aa44-14a67c1b81fb?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">ألوان الدار (مثال)</small><b class="of-name">دهن ديكور بلون الرمل</b><span class="of-price"><bdi>24,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint">
+            <a class="of-card" href="partenaire.html?id=frn-0008"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/2e7a82e4-398b-47e0-b82f-5d01bfe3f981?w=640" srcset="https://www.allabina.site/api/files/partner/2e7a82e4-398b-47e0-b82f-5d01bfe3f981?w=320 320w, https://www.allabina.site/api/files/partner/2e7a82e4-398b-47e0-b82f-5d01bfe3f981?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">ألوان الدار (مثال)</small><b class="of-name">دهن واجهات أبيض ناصع</b><span class="of-price"><bdi>11,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint">
+            <a class="of-card" href="partenaire.html?id=frn-0008"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/d51766e4-041d-4317-8605-4d79b71e45d0?w=640" srcset="https://www.allabina.site/api/files/partner/d51766e4-041d-4317-8605-4d79b71e45d0?w=320 320w, https://www.allabina.site/api/files/partner/d51766e4-041d-4317-8605-4d79b71e45d0?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">ألوان الدار (مثال)</small><b class="of-name">دهن أخضر هادئ لبيت النوم</b><span class="of-price"><bdi>9,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint">
+            <a class="of-card" href="partenaire.html?id=frn-0008"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/b3596ab1-520b-4bcc-8105-189a5208928b?w=640" srcset="https://www.allabina.site/api/files/partner/b3596ab1-520b-4bcc-8105-189a5208928b?w=320 320w, https://www.allabina.site/api/files/partner/b3596ab1-520b-4bcc-8105-189a5208928b?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">ألوان الدار (مثال)</small><b class="of-name">دهن داخلي أبيض دافئ مطفي</b><span class="of-price"><bdi>7,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint">
+            <a class="of-card" href="partenaire.html?id=frn-0009"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/ead20339-b045-4f36-96e0-9cb008be938d?w=640" srcset="https://www.allabina.site/api/files/partner/ead20339-b045-4f36-96e0-9cb008be938d?w=320 320w, https://www.allabina.site/api/files/partner/ead20339-b045-4f36-96e0-9cb008be938d?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">دهن الألوان الحيّة (مثال)</small><b class="of-name">دهن واجهات بلون الأوكر</b><span class="of-price"><bdi>12,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint">
+            <a class="of-card" href="partenaire.html?id=frn-0009"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/d23bfb7f-feff-4529-8ef8-86cee61a165d?w=640" srcset="https://www.allabina.site/api/files/partner/d23bfb7f-feff-4529-8ef8-86cee61a165d?w=320 320w, https://www.allabina.site/api/files/partner/d23bfb7f-feff-4529-8ef8-86cee61a165d?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">دهن الألوان الحيّة (مثال)</small><b class="of-name">دهن ساتان رمادي للكوجينة</b><span class="of-price"><bdi>12,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint">
+            <a class="of-card" href="partenaire.html?id=frn-0009"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/ea280d83-cd54-4b86-a642-0780726dd99c?w=640" srcset="https://www.allabina.site/api/files/partner/ea280d83-cd54-4b86-a642-0780726dd99c?w=320 320w, https://www.allabina.site/api/files/partner/ea280d83-cd54-4b86-a642-0780726dd99c?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">دهن الألوان الحيّة (مثال)</small><b class="of-name">دهن أزرق سماوي لبيت الصغار</b><span class="of-price"><bdi>9,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="paint">
+            <a class="of-card" href="partenaire.html?id=frn-0009"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/fb5e301c-fdd2-4781-9e59-3514dff58466?w=640" srcset="https://www.allabina.site/api/files/partner/fb5e301c-fdd2-4781-9e59-3514dff58466?w=320 320w, https://www.allabina.site/api/files/partner/fb5e301c-fdd2-4781-9e59-3514dff58466?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">دهن الألوان الحيّة (مثال)</small><b class="of-name">دهن بلون الطين لبيت الفطور</b><span class="of-price"><bdi>10,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0020"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/c534ce6a-77f2-4f1d-bebd-a603b463a1bd?w=640" srcset="https://www.allabina.site/api/files/partner/c534ce6a-77f2-4f1d-bebd-a603b463a1bd?w=320 320w, https://www.allabina.site/api/files/partner/c534ce6a-77f2-4f1d-bebd-a603b463a1bd?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">حدائق الياسمين (مثال)</small><b class="of-name">نافورة جليز للفناء</b><span class="of-price"><bdi>2 900,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden">
+            <a class="of-card" href="partenaire.html?id=frn-0020"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/d94660d9-1b28-4296-9235-2bc4983cc258?w=640" srcset="https://www.allabina.site/api/files/partner/d94660d9-1b28-4296-9235-2bc4983cc258?w=320 320w, https://www.allabina.site/api/files/partner/d94660d9-1b28-4296-9235-2bc4983cc258?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">حدائق الياسمين (مثال)</small><b class="of-name">ممرّ حجر بالخزامى والزيتون</b><span class="of-price"><bdi>3 800,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden">
+            <a class="of-card" href="partenaire.html?id=frn-0020"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/964b7d49-8b64-4dc0-8292-c3e7b8fc31ce?w=640" srcset="https://www.allabina.site/api/files/partner/964b7d49-8b64-4dc0-8292-c3e7b8fc31ce?w=320 320w, https://www.allabina.site/api/files/partner/964b7d49-8b64-4dc0-8292-c3e7b8fc31ce?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">حدائق الياسمين (مثال)</small><b class="of-name">برقولا خشب بالجهنّمية</b><span class="of-price"><bdi>4 200,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden">
+            <a class="of-card" href="partenaire.html?id=frn-0020"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/55acda22-de0d-4eff-af96-407c37984d6c?w=640" srcset="https://www.allabina.site/api/files/partner/55acda22-de0d-4eff-af96-407c37984d6c?w=320 320w, https://www.allabina.site/api/files/partner/55acda22-de0d-4eff-af96-407c37984d6c?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">حدائق الياسمين (مثال)</small><b class="of-name">جنينة عشب ونخل</b><span class="of-price"><bdi>6 500,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden">
+            <a class="of-card" href="partenaire.html?id=frn-0021"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/9fbd012e-412e-4379-b452-5a67a6bf4f48?w=640" srcset="https://www.allabina.site/api/files/partner/9fbd012e-412e-4379-b452-5a67a6bf4f48?w=320 320w, https://www.allabina.site/api/files/partner/9fbd012e-412e-4379-b452-5a67a6bf4f48?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">جنان الزيتون (مثال)</small><b class="of-name">فناء بزيتونة وحصى أبيض</b><span class="of-price"><bdi>5 200,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden">
+            <a class="of-card" href="partenaire.html?id=frn-0021"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/896114c8-128d-41b2-9fa6-1a86e82336e8?w=640" srcset="https://www.allabina.site/api/files/partner/896114c8-128d-41b2-9fa6-1a86e82336e8?w=320 320w, https://www.allabina.site/api/files/partner/896114c8-128d-41b2-9fa6-1a86e82336e8?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">جنان الزيتون (مثال)</small><b class="of-name">تهيئة حول البيسين</b><span class="of-price"><bdi>8 900,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden">
+            <a class="of-card" href="partenaire.html?id=frn-0021"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/37db44ad-5083-4448-9ced-cb4ba68bc727?w=640" srcset="https://www.allabina.site/api/files/partner/37db44ad-5083-4448-9ced-cb4ba68bc727?w=320 320w, https://www.allabina.site/api/files/partner/37db44ad-5083-4448-9ced-cb4ba68bc727?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">جنان الزيتون (مثال)</small><b class="of-name">حائط أخضر للفناء</b><span class="of-price"><bdi>3 400,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="garden">
+            <a class="of-card" href="partenaire.html?id=frn-0021"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/4ff30692-4d25-42b1-ba41-0969b533348f?w=640" srcset="https://www.allabina.site/api/files/partner/4ff30692-4d25-42b1-ba41-0969b533348f?w=320 320w, https://www.allabina.site/api/files/partner/4ff30692-4d25-42b1-ba41-0969b533348f?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>20</bdi></span></span><span class="of-info"><small class="of-shop">جنان الزيتون (مثال)</small><b class="of-name">تيراس بالقوارص وجرار الفخّار</b><span class="of-price"><bdi>2 600,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="doors" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0002"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/1c1db868-8a69-4098-96af-b46a90e5ec15?w=640" srcset="https://www.allabina.site/api/files/partner/1c1db868-8a69-4098-96af-b46a90e5ec15?w=320 320w, https://www.allabina.site/api/files/partner/1c1db868-8a69-4098-96af-b46a90e5ec15?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">بيت الأبواب (مثال)</small><b class="of-name">باب تونسي تقليدي أزرق</b><span class="of-price"><bdi>3 200,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="doors">
+            <a class="of-card" href="partenaire.html?id=frn-0002"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/cf2f2184-7db3-4c8d-8ca7-e2d0d2c602a2?w=640" srcset="https://www.allabina.site/api/files/partner/cf2f2184-7db3-4c8d-8ca7-e2d0d2c602a2?w=320 320w, https://www.allabina.site/api/files/partner/cf2f2184-7db3-4c8d-8ca7-e2d0d2c602a2?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">بيت الأبواب (مثال)</small><b class="of-name">باب داخلي بلون الجوز</b><span class="of-price"><bdi>680,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="doors">
+            <a class="of-card" href="partenaire.html?id=frn-0002"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/3ed47682-aa3d-483f-8c67-8a6eae4a1790?w=640" srcset="https://www.allabina.site/api/files/partner/3ed47682-aa3d-483f-8c67-8a6eae4a1790?w=320 320w, https://www.allabina.site/api/files/partner/3ed47682-aa3d-483f-8c67-8a6eae4a1790?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">بيت الأبواب (مثال)</small><b class="of-name">باب داخلي أبيض عصري</b><span class="of-price"><bdi>520,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="doors">
+            <a class="of-card" href="partenaire.html?id=frn-0002"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/03f24d4f-45fb-4253-abbd-ba9678718711?w=640" srcset="https://www.allabina.site/api/files/partner/03f24d4f-45fb-4253-abbd-ba9678718711?w=320 320w, https://www.allabina.site/api/files/partner/03f24d4f-45fb-4253-abbd-ba9678718711?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">بيت الأبواب (مثال)</small><b class="of-name">باب دخول بلّوط ماسيف</b><span class="of-price"><bdi>2 400,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="doors">
+            <a class="of-card" href="partenaire.html?id=frn-0005"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/be3a7f6b-5361-4879-bfe4-b99c25cf092a?w=640" srcset="https://www.allabina.site/api/files/partner/be3a7f6b-5361-4879-bfe4-b99c25cf092a?w=320 320w, https://www.allabina.site/api/files/partner/be3a7f6b-5361-4879-bfe4-b99c25cf092a?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">شبابيك الضوء (مثال)</small><b class="of-name">باب دخول ألومنيوم</b><span class="of-price"><bdi>2 600,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="doors">
+            <a class="of-card" href="partenaire.html?id=frn-0006"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/ed8050c2-901a-4873-9c7c-94648c4c1390?w=640" srcset="https://www.allabina.site/api/files/partner/ed8050c2-901a-4873-9c7c-94648c4c1390?w=320 320w, https://www.allabina.site/api/files/partner/ed8050c2-901a-4873-9c7c-94648c4c1390?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">بلّار الصافي (مثال)</small><b class="of-name">حاجز بلّار بإطار أسود وباب</b><span class="of-price"><bdi>2 800,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="doors">
+            <a class="of-card" href="partenaire.html?id=frn-0007"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/879e440a-812a-4343-b9f2-255720b0e641?w=640" srcset="https://www.allabina.site/api/files/partner/879e440a-812a-4343-b9f2-255720b0e641?w=320 320w, https://www.allabina.site/api/files/partner/879e440a-812a-4343-b9f2-255720b0e641?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">زجاج المرايا (مثال)</small><b class="of-name">باب بلّار مغشّى</b><span class="of-price"><bdi>890,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="windows" data-pick="1">
+            <a class="of-card" href="partenaire.html?id=frn-0004"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/65287a85-ec7b-4dbb-92d5-62372a6b123e?w=640" srcset="https://www.allabina.site/api/files/partner/65287a85-ec7b-4dbb-92d5-62372a6b123e?w=320 320w, https://www.allabina.site/api/files/partner/65287a85-ec7b-4dbb-92d5-62372a6b123e?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">ألومنيوم الواجهة (مثال)</small><b class="of-name">شبّاك بستار دوّار</b><span class="of-price"><bdi>780,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="windows">
+            <a class="of-card" href="partenaire.html?id=frn-0004"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/5f6fa0eb-a087-4feb-9815-3b25d05993d1?w=640" srcset="https://www.allabina.site/api/files/partner/5f6fa0eb-a087-4feb-9815-3b25d05993d1?w=320 320w, https://www.allabina.site/api/files/partner/5f6fa0eb-a087-4feb-9815-3b25d05993d1?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">ألومنيوم الواجهة (مثال)</small><b class="of-name">باب تيراس منزلق كبير</b><span class="of-price"><bdi>2 100,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="windows">
+            <a class="of-card" href="partenaire.html?id=frn-0004"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/dd9e5bbf-8626-4ed9-a41a-5c829da0678e?w=640" srcset="https://www.allabina.site/api/files/partner/dd9e5bbf-8626-4ed9-a41a-5c829da0678e?w=320 320w, https://www.allabina.site/api/files/partner/dd9e5bbf-8626-4ed9-a41a-5c829da0678e?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">ألومنيوم الواجهة (مثال)</small><b class="of-name">شبّاك بدرفتين رمادي</b><span class="of-price"><bdi>640,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="windows">
+            <a class="of-card" href="partenaire.html?id=frn-0004"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/54bb3d08-2a90-4619-94a0-c3445352d40a?w=640" srcset="https://www.allabina.site/api/files/partner/54bb3d08-2a90-4619-94a0-c3445352d40a?w=320 320w, https://www.allabina.site/api/files/partner/54bb3d08-2a90-4619-94a0-c3445352d40a?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">ألومنيوم الواجهة (مثال)</small><b class="of-name">شبّاك ألومنيوم منزلق أبيض</b><span class="of-price"><bdi>520,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="windows">
+            <a class="of-card" href="partenaire.html?id=frn-0005"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/82f8c8d7-9d7f-4ed9-8c21-219ac3b720e9?w=640" srcset="https://www.allabina.site/api/files/partner/82f8c8d7-9d7f-4ed9-8c21-219ac3b720e9?w=320 320w, https://www.allabina.site/api/files/partner/82f8c8d7-9d7f-4ed9-8c21-219ac3b720e9?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">شبابيك الضوء (مثال)</small><b class="of-name">باب بلّار يتطوى</b><span class="of-price"><bdi>3 400,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="windows">
+            <a class="of-card" href="partenaire.html?id=frn-0005"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/32bb1719-8a60-41c7-9354-d125c918db65?w=640" srcset="https://www.allabina.site/api/files/partner/32bb1719-8a60-41c7-9354-d125c918db65?w=320 320w, https://www.allabina.site/api/files/partner/32bb1719-8a60-41c7-9354-d125c918db65?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">شبابيك الضوء (مثال)</small><b class="of-name">شبّاك صغير لبيت الاستحمام</b><span class="of-price"><bdi>380,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="windows">
+            <a class="of-card" href="partenaire.html?id=frn-0005"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/1fd6e6d4-ecc0-4359-b2a2-28dc87dd0fd2?w=640" srcset="https://www.allabina.site/api/files/partner/1fd6e6d4-ecc0-4359-b2a2-28dc87dd0fd2?w=320 320w, https://www.allabina.site/api/files/partner/1fd6e6d4-ecc0-4359-b2a2-28dc87dd0fd2?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>15</bdi></span></span><span class="of-info"><small class="of-shop">شبابيك الضوء (مثال)</small><b class="of-name">واجهة بلّار ثابتة بإطار أسود</b><span class="of-price"><bdi>950,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="floors">
+            <a class="of-card" href="partenaire.html?id=frn-0010"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/cefeae25-2c16-4b63-a79c-6f692d8cadb6?w=640" srcset="https://www.allabina.site/api/files/partner/cefeae25-2c16-4b63-a79c-6f692d8cadb6?w=320 320w, https://www.allabina.site/api/files/partner/cefeae25-2c16-4b63-a79c-6f692d8cadb6?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">أرضيات الرخام (مثال)</small><b class="of-name">جليز أرضي أزرق وأبيض</b><span class="of-price"><bdi>44,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="floors">
+            <a class="of-card" href="partenaire.html?id=frn-0010"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/466b0651-1fa3-486f-aa12-090ff5ffc8a5?w=640" srcset="https://www.allabina.site/api/files/partner/466b0651-1fa3-486f-aa12-090ff5ffc8a5?w=320 320w, https://www.allabina.site/api/files/partner/466b0651-1fa3-486f-aa12-090ff5ffc8a5?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">أرضيات الرخام (مثال)</small><b class="of-name">تيرازو رمادي فاتح</b><span class="of-price"><bdi>62,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="floors">
+            <a class="of-card" href="partenaire.html?id=frn-0010"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/47a4894c-0c38-4b14-b6c4-ad3bfa1849de?w=640" srcset="https://www.allabina.site/api/files/partner/47a4894c-0c38-4b14-b6c4-ad3bfa1849de?w=320 320w, https://www.allabina.site/api/files/partner/47a4894c-0c38-4b14-b6c4-ad3bfa1849de?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">أرضيات الرخام (مثال)</small><b class="of-name">بلاط بمظهر خشب البلّوط</b><span class="of-price"><bdi>56,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="floors">
+            <a class="of-card" href="partenaire.html?id=frn-0010"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/8b9a3bb4-0fef-401f-800e-6c8710c83db0?w=640" srcset="https://www.allabina.site/api/files/partner/8b9a3bb4-0fef-401f-800e-6c8710c83db0?w=320 320w, https://www.allabina.site/api/files/partner/8b9a3bb4-0fef-401f-800e-6c8710c83db0?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">أرضيات الرخام (مثال)</small><b class="of-name">بورسلان أبيض بمظهر الرخام</b><span class="of-price"><bdi>48,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="tiles">
+            <a class="of-card" href="partenaire.html?id=frn-0011"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/d78b54a4-fbf1-4e4d-b430-e168ff4b270b?w=640" srcset="https://www.allabina.site/api/files/partner/d78b54a4-fbf1-4e4d-b430-e168ff4b270b?w=320 320w, https://www.allabina.site/api/files/partner/d78b54a4-fbf1-4e4d-b430-e168ff4b270b?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">جليز الحيوط (مثال)</small><b class="of-name">جليز تونسي أزرق وأبيض</b><span class="of-price"><bdi>65,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="tiles">
+            <a class="of-card" href="partenaire.html?id=frn-0011"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/2ef78364-dcda-48c4-ab64-7dfc1050150e?w=640" srcset="https://www.allabina.site/api/files/partner/2ef78364-dcda-48c4-ab64-7dfc1050150e?w=320 320w, https://www.allabina.site/api/files/partner/2ef78364-dcda-48c4-ab64-7dfc1050150e?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">جليز الحيوط (مثال)</small><b class="of-name">فايونس رمادي بقطع كبيرة</b><span class="of-price"><bdi>52,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="tiles">
+            <a class="of-card" href="partenaire.html?id=frn-0011"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/11d9e47a-a401-4672-8df1-c8787c7c5444?w=640" srcset="https://www.allabina.site/api/files/partner/11d9e47a-a401-4672-8df1-c8787c7c5444?w=320 320w, https://www.allabina.site/api/files/partner/11d9e47a-a401-4672-8df1-c8787c7c5444?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">جليز الحيوط (مثال)</small><b class="of-name">زلّيج أخضر للكوجينة</b><span class="of-price"><bdi>78,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+          <li class="of-item" data-k="tiles">
+            <a class="of-card" href="partenaire.html?id=frn-0011"><span class="of-ph"><img src="https://www.allabina.site/api/files/partner/0242b8c0-5c24-41ef-b4e0-7f85ffdcff29?w=640" srcset="https://www.allabina.site/api/files/partner/0242b8c0-5c24-41ef-b4e0-7f85ffdcff29?w=320 320w, https://www.allabina.site/api/files/partner/0242b8c0-5c24-41ef-b4e0-7f85ffdcff29?w=640 640w" sizes="(max-width: 760px) 46vw, 240px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="of-st">المرحلة <bdi>16</bdi></span></span><span class="of-info"><small class="of-shop">جليز الحيوط (مثال)</small><b class="of-name">فايونس أبيض لامع مستطيل</b><span class="of-price"><bdi>34,000</bdi> د.ت</span></span><span class="of-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </li>
+        </ul>
+        <p class="of-foot"><span><b>74</b> قطعة من <b>19</b> شريك، بالأسعار المرجعية</span><a href="partenaires.html">شركاء اللَّبنة <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+
+      <aside class="of-side" data-up style="--d:.2s">
+        <div class="of-ad">
+          <div class="of-ad-card">
+            <span class="of-ad-ph"><img class="ic3d" src="icons/ai/paint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/paint-64.webp 64w, icons/ai/paint-128.webp 128w, icons/ai/paint-192.webp 192w, icons/ai/paint.webp 256w" sizes="auto, 65px"></span>
+            <span class="of-ad-txt"><span class="of-ad-tag">إعلان تجربة</span><b>دهن داخلي أبيض مطفي</b><small>بطاقة تجربة: هكذا يظهر إعلانك</small></span>
+          </div>
+          <div class="of-ad-acts">
+            <a class="btn-hero magnetic" href="publicite.html"><span>أعلن هنا</span><span class="arrow-swap arrow-swap--3d" aria-hidden="true"><img class="ic3d" src="icons/ai/megaphone.webp?v=2" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/megaphone-64.webp 64w, icons/ai/megaphone-128.webp 128w, icons/ai/megaphone-192.webp 192w, icons/ai/megaphone.webp 256w" sizes="auto, 30px"><img class="ic3d" src="icons/ai/megaphone.webp?v=2" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/megaphone-64.webp 64w, icons/ai/megaphone-128.webp 128w, icons/ai/megaphone-192.webp 192w, icons/ai/megaphone.webp 256w" sizes="auto, 30px"></span></a>
+            <a class="of-ad-link" href="https://www.allabina.site/ar/fournisseur/inscription">سجّل شركتك <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <nav class="of-tools" aria-label="اكتشف">
+          <a class="of-tool" href="prix.html"><span class="of-tool-ic"><img class="ic3d" src="icons/ai/pricetag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pricetag-64.webp 64w, icons/ai/pricetag-128.webp 128w, icons/ai/pricetag-192.webp 192w, icons/ai/pricetag.webp 256w" sizes="auto, 38px"></span>مرصد الأسعار</a>
+          <a class="of-tool" href="annuaire.html"><span class="of-tool-ic"><img class="ic3d" src="icons/ai/addressbook.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/addressbook-64.webp 64w, icons/ai/addressbook-128.webp 128w, icons/ai/addressbook-192.webp 192w, icons/ai/addressbook.webp 256w" sizes="auto, 38px"></span>دليل الشركات</a>
+          <a class="of-tool" href="modeles.html"><span class="of-tool-ic"><img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 38px"></span>نماذج</a>
+          <a class="of-tool" href="partenaires.html"><span class="of-tool-ic"><img class="ic3d" src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 38px"></span>الشركاء</a>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta-band" aria-labelledby="cta-title">
+  <svg class="cta-bricks" aria-hidden="true"><rect width="100%" height="100%" fill="url(#bricks-dark)"/></svg>
+  <div class="container cta-grid">
+    <div class="cta-inner" data-reveal>
+      <h2 id="cta-title">عندك مشروع؟ نحسبوه معاك قبل ما تبني.</h2>
+      <p>تبني، تكمّل ولا تجدّد: احكيلنا على مشروعك وفريقنا يرجعلك.</p>
+      <div class="cta-actions">
+        <a class="btn btn-dark btn-lg magnetic" href="simulateur.html?kind=construction">قدّر كلفة مشروعك <svg class="i i-move" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-dark btn-lg btn-call" href="tel:+21698124111"><span class="btn-ic3d"><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="auto, 32px"></span><span dir="ltr">98 124 111</span></a>
+      </div>
+    </div>
+    <div class="cta-stage" aria-hidden="true">
+      <span class="cta-sun"></span>
+      <span class="cta-orbit"></span>
+      <svg class="cta-seal" viewBox="0 0 120 120"><path id="cta-arc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none"/><text><textPath href="#cta-arc" textLength="286" lengthAdjust="spacing">AL LABINA • AL LABINA • AL LABINA •</textPath></text></svg>
+      <img class="cta-hero" src="icons/ai/scene-engineer.webp" srcset="icons/ai/scene-engineer-460.webp 460w, icons/ai/scene-engineer.webp 760w" sizes="(max-width: 900px) 260px, 360px" width="760" height="1013" alt="" loading="lazy" decoding="async">
+      <span class="cta-float cta-float--a"><img class="ic3d" src="icons/ai/coins.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/coins-64.webp 64w, icons/ai/coins-128.webp 128w, icons/ai/coins-192.webp 192w, icons/ai/coins.webp 256w" sizes="auto, 23px"></span>
+      <span class="cta-float cta-float--b"><img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 23px"></span>
+      <span class="cta-float cta-float--c"><img class="ic3d" src="icons/ai/magnifier.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/magnifier-64.webp 64w, icons/ai/magnifier-128.webp 128w, icons/ai/magnifier-192.webp 192w, icons/ai/magnifier.webp 256w" sizes="auto, 23px"></span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="ft-top" data-reveal>
+      <div class="ft-brand">
+        <a class="brand" href="index.html" aria-label="اللّبنة — الصفحة الرئيسية">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+          <span class="brand-text"><span class="brand-ar">اللّبنة</span><span class="brand-en">AL LABINA</span></span>
+        </a>
+        <p>اللّبنة للبناء والإعمار — مقاولة بناء. نحسبوها قبل ما نبنيوها، ونتابعوها حتى التسليم.</p>
+        <div class="ft-social">
+          <a class="ico-draw" href="https://www.facebook.com/profile.php?id=61596999448685" target="_blank" rel="noopener" aria-label="اللّبنة على فيسبوك"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a class="ico-draw" href="https://www.instagram.com/allabina11/" target="_blank" rel="noopener" aria-label="اللّبنة على إنستغرام"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a class="ico-draw" href="https://www.tiktok.com/@allabina11" target="_blank" rel="noopener" aria-label="اللّبنة على تيك توك"><svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+        </div>
+      </div>
+      <div class="ft-contact">
+        <div class="fc fc--call">
+          <div class="fc-top"><span class="fc-ic"><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="auto, 38px"></span><span class="fc-acts"><button class="fc-copy" type="button" data-copy="98 124 111" aria-label="انسخ النّمرة"><svg class="ico fc-copy-a" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico fc-copy-b" aria-hidden="true"><use href="#i-check"/></svg><span aria-live="polite">انسخ</span></button><span class="fc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span></div>
+          <p class="fc-txt"><small>اتّصل بنا</small><a class="fc-link" href="tel:+21698124111" dir="ltr">98 124 111</a></p>
+        </div>
+        <div class="fc fc--mail">
+          <span class="fc-ic"><img class="ic3d" src="icons/ai/mail.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/mail-64.webp 64w, icons/ai/mail-128.webp 128w, icons/ai/mail-192.webp 192w, icons/ai/mail.webp 256w" sizes="auto, 38px"></span>
+          <p class="fc-txt"><small>ابعثلنا إيمايل</small><a class="fc-link" href="mailto:contact@allabina.site" dir="ltr">contact@allabina.site</a></p>
+          <button class="fc-copy" type="button" data-copy="contact@allabina.site" aria-label="انسخ الإيمايل"><svg class="ico fc-copy-a" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico fc-copy-b" aria-hidden="true"><use href="#i-check"/></svg><span aria-live="polite">انسخ</span></button>
+          <span class="fc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+        </div>
+        <div class="fc fc--office">
+          <span class="fc-ic"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 38px"></span>
+          <p class="fc-txt"><small>المكتب</small><a class="fc-link" href="contact.html">شارع الهادي نويرة، صفاقس</a></p>
+          <span class="fc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-links" data-reveal>
+      <nav aria-label="الموقع">
+        <p class="f-title">الموقع</p>
+        <ul>
+          <li><a href="comment-ca-marche.html">كيف تشتغل</a></li>
+          <li><a href="realisations.html">قصص النجاح</a></li>
+          <li><a href="partenaires.html">الشركاء</a></li>
+          <li><a href="presentation.html">من نحن</a></li>
+          <li><a href="contact.html">اتّصل بنا</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="اكتشف">
+        <p class="f-title">اكتشف</p>
+        <ul>
+          <li><a href="modeles.html">نماذج</a></li>
+          <li><a href="architectes.html">المعماريون</a></li>
+          <li><a href="methodes.html">طرق البناء</a></li>
+          <li><a href="financement.html">التمويل</a></li>
+          <li><a href="prix.html">مرصد الأسعار</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="للمهنيين">
+        <p class="f-title">للمهنيين</p>
+        <ul>
+          <li><a href="pro.html">اللّبنة للشركاء</a></li>
+          <li><a href="packs.html">الباكات</a></li>
+          <li><a href="https://www.allabina.site/ar/professionnels">ابعث لنا ما تتقنه</a></li>
+          <li><a href="https://www.allabina.site/ar/fournisseur/inscription">سجّل شركتك</a></li>
+          <li><a href="publicite.html">أعلن معنا</a></li>
+          <li><a href="annuaire.html">دليل الشركات</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="حسابك">
+        <p class="f-title">حسابك</p>
+        <ul>
+          <li><a href="connexion.html">دخول</a></li>
+          <li><a href="inscription.html">أنشئ حسابك</a></li>
+          <li><a href="https://www.allabina.site/fr" lang="fr">Français</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="ft-word" aria-hidden="true" data-animate>
+    <span class="ft-word-in">اللّبنة</span>
+  </div>
+
+  <div class="container ft-bottom">
+    <p>© <span data-year>2026</span> اللّبنة للبناء والإعمار</p>
+    <nav class="ft-legal" aria-label="قانوني">
+      <a href="conditions.html">شروط الاستخدام</a>
+      <a href="confidentialite.html">سياسة الخصوصية</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="ارجع للفوق"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+
+</body>
+</html>

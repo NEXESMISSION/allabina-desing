@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«لبنة بلبنة»: دارك على 20 لبنة — اللّبنة للبناء والإعمار</title>
+<meta name="description" content="دارك على 20 لبنة محسوبة و7 محطات آمنة: قلّنا قدّاش عندك اليوم، ونوريوك وين توصل.">
+<meta name="theme-color" content="#14171A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2711%27 fill=%27%2314171A%27/%3E%3Cg transform=%27translate(6 6) scale(.75)%27 fill=%27%23EDB84A%27%3E%3Cpath d=%27M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%276.3%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="brique.css?v=4">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js?v=15" defer></script>
+<script src="brique.js?v=4" defer></script>
+</head>
+<body class="hdr-solid">
+
+<!-- ============ Icon + pattern sprite (icons are filled in by icons/build-icons.mjs) ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="bricks-dark" width="72" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 1H72M0 19H72M1 0V18M37 18V36" stroke="rgba(20,23,26,.16)" stroke-width="2" fill="none"/>
+    </pattern>
+  </defs>
+  <!-- Logo mark: gold C ring with a dot (redrawn from the gold emblem) -->
+  <linearGradient id="lg-gold" x1="8" y1="44" x2="42" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7CD5C"/><stop offset=".55" stop-color="#E8B347"/><stop offset="1" stop-color="#C98F2E"/></linearGradient>
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <path d="M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z" fill="url(#lg-gold)"/>
+    <circle cx="24" cy="24" r="6.3" fill="url(#lg-gold)"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z" fill="currentColor"/></symbol>
+  <!-- icons:start -->
+  <symbol id="i-structure" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="3.5" y="12.75" width="17" height="2.75" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M2.5 21h19"/><rect pathLength="1" x="3.5" y="6.5" width="17" height="2.75" rx=".6"/><rect pathLength="1" x="3.5" y="12.75" width="17" height="2.75" rx=".6"/><path pathLength="1" d="M6.5 9.25v3.5M17.5 9.25v3.5M6.5 15.5V21M12 15.5V21M17.5 15.5V21"/><path pathLength="1" d="M6.5 6.5v-3M17.5 6.5v-3"/></g></symbol>
+  <symbol id="i-equipment" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M6 7.5h12V10a6 6 0 0 1-12 0z"/><path pathLength="1" d="M9 3v4.5M15 3v4.5"/><path pathLength="1" d="M6 7.5h12V10a6 6 0 0 1-12 0z"/><path pathLength="1" d="M12 16v2.5a2.5 2.5 0 0 0 2.5 2.5h5"/></g></symbol>
+  <symbol id="i-finish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="13" y="13" width="8" height="8" rx="1.5" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="3" width="8" height="8" rx="1.5"/><rect pathLength="1" x="13" y="3" width="8" height="8" rx="1.5"/><rect pathLength="1" x="3" y="13" width="8" height="8" rx="1.5"/><rect pathLength="1" x="13" y="13" width="8" height="8" rx="1.5"/><path pathLength="1" d="M5.5 8.5l3-3"/></g></symbol>
+  <symbol id="i-foundation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="6" y="15" width="12" height="5" rx="1" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="6" y="15" width="12" height="5" rx="1"/><path pathLength="1" d="M10 15V4M14 15V4"/><path pathLength="1" d="M2.5 11.5H10M14 11.5h7.5"/></g></symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="12.9" y="4.9" width="7.2" height="3.55" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="4" width="18" height="16" rx="1.5"/><path pathLength="1" d="M3 9.33h18M3 14.67h18M12 4v5.33M7.5 9.33v5.34M16.5 9.33v5.34M12 14.67V20"/></g></symbol>
+  <symbol id="i-plaster" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M3.5 20.5 5 13.5l7-4.5 3 3-4.5 7z"/><path pathLength="1" d="M3.5 20.5 5 13.5l7-4.5 3 3-4.5 7z"/><path pathLength="1" d="M13.5 10.5 16 8"/><path pathLength="1" d="M16.5 7.5 19.5 4.5" stroke-width="3.2"/></g></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M5.5 14.75a6.5 6.5 0 0 0 13 0c-1.1-.9-2.15-.9-3.25 0s-2.15.9-3.25 0-2.15-.9-3.25 0-2.15.9-3.25 0z"/><path pathLength="1" d="M12 3s-6.5 7-6.5 11.75a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/></g></symbol>
+  <symbol id="i-electric" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z"/><path pathLength="1" d="M13.5 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5z"/></g></symbol>
+  <symbol id="i-floor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><polygon pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" points="12,14.5 19.75,14.5 21.5,20 12,20"/><polygon pathLength="1" points="2.5,20 21.5,20 18,9 6,9"/><path pathLength="1" d="M12 9v11M4.25 14.5h15.5"/></g></symbol>
+  <symbol id="i-paint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="3" y="3" width="14" height="5" rx="1.5" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="3" width="14" height="5" rx="1.5"/><path pathLength="1" d="M17 5.5h2.5a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H11a1 1 0 0 0-1 1V13"/><rect pathLength="1" x="8.5" y="13" width="3" height="8" rx="1.2"/></g></symbol>
+  <symbol id="i-carpentry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8" y="6" width="8" height="5" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="5" y="2.5" width="14" height="19" rx="1.5"/><rect pathLength="1" x="8" y="6" width="8" height="5" rx=".8"/><rect pathLength="1" x="8" y="13.5" width="8" height="5" rx=".8"/><path pathLength="1" d="M17.4 12.25h.01" stroke-width="2.2"/></g></symbol>
+  <symbol id="i-sanitary" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M11 8h8l-1.2 2.8h-5.6z"/><path pathLength="1" d="M5 21V7.5A3.5 3.5 0 0 1 8.5 4h3A3.5 3.5 0 0 1 15 7.5V8"/><path pathLength="1" d="M11 8h8l-1.2 2.8h-5.6z"/><path pathLength="1" d="M12.5 14v1M15 14v1M17.5 14v1M13.75 17.5v1M16.25 17.5v1" stroke-width="2"/></g></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8" y="16.25" width="8" height="2.75" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12z"/><path pathLength="1" d="M14 2.5v5h5"/><path pathLength="1" d="M8 11h7.5M8 13.75h4"/></g></symbol>
+  <symbol id="i-contract" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="16.25" cy="17.25" r="2.75" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="4.5" y="2.5" width="15" height="19" rx="2"/><path pathLength="1" d="M8 7h8M8 10.5h8M8 14h4"/><path pathLength="1" d="M7.75 18.25c.7-1.1 1.4-1.1 2 0s1.3 1.1 2 0"/><circle pathLength="1" cx="16.25" cy="17.25" r="2.75"/></g></symbol>
+  <symbol id="i-calculator" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="7.5" y="5.5" width="9" height="4" rx="1" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="4.5" y="2.5" width="15" height="19" rx="2.5"/><rect pathLength="1" x="7.5" y="5.5" width="9" height="4" rx="1"/><path pathLength="1" d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke-width="2.4"/></g></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="2.5" y="15.25" width="19" height="3.75" rx="1.25" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M10 10.5V5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path pathLength="1" d="M14 6.6a6.5 6.5 0 0 1 5.5 6.4v2.25"/><path pathLength="1" d="M4.5 15.25V13A6.5 6.5 0 0 1 10 6.6"/><rect pathLength="1" x="2.5" y="15.25" width="19" height="3.75" rx="1.25"/></g></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="16.5" cy="8.5" r="2.75" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="9" cy="8" r="3.25"/><path pathLength="1" d="M3 20a6 6 0 0 1 12 0"/><circle pathLength="1" cx="16.5" cy="8.5" r="2.75"/><path pathLength="1" d="M16.5 14a5 5 0 0 1 5 5"/></g></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="7.5" cy="11.5" r="1.9" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 3a9 9 0 0 0 0 18c1.2 0 2-.8 2-1.8 0-1.4-1.2-1.8-1.2-3.1 0-1.2 1-2.1 2.2-2.1H18a3 3 0 0 0 3-3C21 6.5 17 3 12 3z"/><circle pathLength="1" cx="7.5" cy="11.5" r="1.9"/><path pathLength="1" d="M9.75 7.1h.01M14.25 6.6h.01M17.4 9.9h.01" stroke-width="2.4"/></g></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12.3 8.5a3 3 0 0 1 3.32-.38l3.88 3.88a1 1 0 0 1 0 2.5l-5.5-.5-2.7-2.25z"/><path pathLength="1" d="m11 17 2 2a1 1 0 1 0 3-3"/><path pathLength="1" d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path pathLength="1" d="m21 3 1 11h-2"/><path pathLength="1" d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path pathLength="1" d="M3 4h8"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 13V8a5 5 0 0 1 5 5z"/><circle pathLength="1" cx="12" cy="13" r="8"/><path pathLength="1" d="M12 9.5V13l2.5 1.5"/><path pathLength="1" d="M10 2.5h4M12 2.5V5M19 5.75l1.5-1.5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 2.75 4.75 5.6v5.9c0 4.45 3.05 8.15 7.25 9.75z"/><path pathLength="1" d="M12 2.75 19.25 5.6v5.9c0 4.45-3.05 8.15-7.25 9.75-4.2-1.6-7.25-5.3-7.25-9.75V5.6z"/><path pathLength="1" d="m9 12 2.2 2.2 4-4.2"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="7.5" y="7.25" width="6" height="2.75" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M6.5 3.5h11A2.5 2.5 0 0 1 20 6v7.5a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><path pathLength="1" d="M7.5 12.75h8"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="8" cy="15.5" r="4.25" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="8" cy="15.5" r="4.25"/><path pathLength="1" d="M11 12.5 19.5 4M15.5 8l2.5 2.5M18 5.5l2 2"/></g></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="10" y="14" width="4" height="7" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M3 10.5 12 3l9 7.5"/><path pathLength="1" d="M5.5 9v12h13V9"/><rect pathLength="1" x="10" y="14" width="4" height="7" rx=".8"/></g></symbol>
+  <symbol id="i-apartment" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="10" y="16.5" width="4" height="5" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="5" y="2.5" width="14" height="19" rx="1.5"/><path pathLength="1" d="M8.5 6.5h2M13.5 6.5h2M8.5 9.75h2M13.5 9.75h2M8.5 13h2M13.5 13h2"/><path pathLength="1" d="M10 21.5v-5h4v5M2.5 21.5h19"/></g></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M3 8.5 4.5 4h15L21 8.5a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0A2.25 2.25 0 0 1 3 8.5z"/><path pathLength="1" d="M3 8.5 4.5 4h15L21 8.5a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0A2.25 2.25 0 0 1 3 8.5z"/><path pathLength="1" d="M4.5 11v10h15V11M10 21v-5h4v5"/></g></symbol>
+  <symbol id="i-blueprint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M14 3h5a2 2 0 0 1 2 2v5h-7z"/><rect pathLength="1" x="3" y="3" width="18" height="18" rx="2"/><path pathLength="1" d="M3 10h7v11M10 14h11M14 3v7h7"/><path pathLength="1" d="M10 17.5a3.5 3.5 0 0 0 3.5-3.5"/></g></symbol>
+  <symbol id="i-architect" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="5" r="2.25" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="12" cy="5" r="2.25"/><path pathLength="1" d="M11 7.1 6 20.5M13 7.1l5 13.4"/><path pathLength="1" d="M8 15a10 10 0 0 0 8 0"/></g></symbol>
+  <symbol id="i-bricks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8" y="5.5" width="8" height="5.5" rx="1.2" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="8" y="5.5" width="8" height="5.5" rx="1.2"/><rect pathLength="1" x="3" y="13" width="8" height="5.5" rx="1.2"/><rect pathLength="1" x="13" y="13" width="8" height="5.5" rx="1.2"/></g></symbol>
+  <symbol id="i-methods" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="6" y="9.25" width="4.5" height="5.5" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3" y="6.5" width="18" height="11" rx="1.5"/><rect pathLength="1" x="6" y="9.25" width="4.5" height="5.5" rx=".8"/><rect pathLength="1" x="13.5" y="9.25" width="4.5" height="5.5" rx=".8"/></g></symbol>
+  <symbol id="i-finance" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><ellipse pathLength="1" cx="8" cy="6.5" rx="5" ry="2.25" style="fill:var(--ia,#F6C324);stroke:none"/><ellipse pathLength="1" cx="8" cy="6.5" rx="5" ry="2.25"/><path pathLength="1" d="M3 6.5v5c0 1.25 2.25 2.25 5 2.25s5-1 5-2.25v-5"/><path pathLength="1" d="M3 11.5v5c0 1.25 2.25 2.25 5 2.25s5-1 5-2.25v-5"/><path pathLength="1" d="M18 20.5V8.5M15 11.5l3-3 3 3"/></g></symbol>
+  <symbol id="i-stages" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M16.5 2.75h4.25l-1.25 1.6 1.25 1.6H16.5z"/><path pathLength="1" d="M3 20.5h4.5V16H12v-4.5h4.5V7H21"/><path pathLength="1" d="M16.5 7V2.5"/><path pathLength="1" d="M16.5 2.75h4.25l-1.25 1.6 1.25 1.6H16.5"/></g></symbol>
+  <symbol id="i-prices" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="12" y="8" width="3.25" height="10" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M3.5 3.5v17h17"/><rect pathLength="1" x="7" y="12" width="3.25" height="6" rx=".8"/><rect pathLength="1" x="12" y="8" width="3.25" height="10" rx=".8"/><rect pathLength="1" x="17" y="5" width="3.25" height="13" rx=".8"/></g></symbol>
+  <symbol id="i-directory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M13.5 2.5V9l2.25-1.6L18 9V2.5z"/><path pathLength="1" d="M5 19V5a2.5 2.5 0 0 1 2.5-2.5h12v14h-12A2.5 2.5 0 0 0 5 19a2.5 2.5 0 0 0 2.5 2.5h12v-5"/><path pathLength="1" d="M13.5 2.5V9l2.25-1.6L18 9V2.5"/></g></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M7 3.5h10V9a5 5 0 0 1-10 0z"/><path pathLength="1" d="M7 3.5h10V9a5 5 0 0 1-10 0z"/><path pathLength="1" d="M7 5.5H4.5v1.25A3.25 3.25 0 0 0 7.75 10M17 5.5h2.5v1.25A3.25 3.25 0 0 1 16.25 10"/><path pathLength="1" d="M12 14v3.5"/><rect pathLength="1" x="8" y="17.5" width="8" height="3.5" rx="1"/></g></symbol>
+  <symbol id="i-crane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="14.5" y="11" width="4" height="2.6" rx=".6" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M7.5 21V3.5M3.5 5.5h17M7.5 3.5 19 5.5M4.5 21h6M16.5 5.5V11"/><rect pathLength="1" x="3.5" y="5.5" width="2.5" height="2.5" rx=".5"/><rect pathLength="1" x="14.5" y="11" width="4" height="2.6" rx=".6"/></g></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8.5" y="5.5" width="7" height="9.5" rx="1" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="6" y="2.5" width="12" height="19" rx="2.5"/><path pathLength="1" d="M10.5 18.5h3"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="16.5" cy="16.5" r="4.25" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 21H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2H13l4.5 4.5V10"/><path pathLength="1" d="M13 3v4.5h4.5M8 10.5h5M8 13.5h2.5"/><path pathLength="1" d="M16.5 18.5v-4M14.75 16.25l1.75-1.75 1.75 1.75"/></g></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="3.5" y="12" width="4" height="6" rx="1.5" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M4 13v-1.5a8 8 0 0 1 16 0V13"/><rect pathLength="1" x="3.5" y="12" width="4" height="6" rx="1.5"/><rect pathLength="1" x="16.5" y="12" width="4" height="6" rx="1.5"/><path pathLength="1" d="M18.5 18v.5a3 3 0 0 1-3 3H13"/></g></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M9 13.5 12 11l3 2.5V15H9z"/><rect pathLength="1" x="4.5" y="4.5" width="15" height="10.5" rx="1.5"/><path pathLength="1" d="M2.5 19.5h19l-1.5-4.5H4z"/><path pathLength="1" d="M9 15v-1.5L12 11l3 2.5V15"/></g></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="9" r="5.5" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 21.5V12M12 15l-3-2.5M12 13.5l2.5-2"/><path pathLength="1" d="M8.5 17.6A6.5 6.5 0 1 1 15.5 17.6"/><path pathLength="1" d="M8 21.5h8"/></g></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path pathLength="1" d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path pathLength="1" d="M9.5 19h5M10.5 21.5h3"/></g></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M14.5 5v13l-6-3.5H5a1.5 1.5 0 0 1-1.5-1.5v-3A1.5 1.5 0 0 1 5 8.5h3.5z"/><path pathLength="1" d="M14.5 5v13l-6-3.5H5a1.5 1.5 0 0 1-1.5-1.5v-3A1.5 1.5 0 0 1 5 8.5h3.5z"/><path pathLength="1" d="M8 14.5 9.5 20h2.5l-1-4.4M18 9a3.5 3.5 0 0 1 0 5M20 6.5a7 7 0 0 1 0 10"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="stroke:var(--ia,#F6C324)" d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7.2a2.3 2.3 0 0 1 2.3 2.3"/><path pathLength="1" d="M8.2 3.6H6.4a2 2 0 0 0-2.1 2c.3 7.8 6.3 13.8 14.1 14.1a2 2 0 0 0 2.1-2.1l-.1-2.2a1.5 1.5 0 0 0-1.1-1.4l-2.6-.7a1.5 1.5 0 0 0-1.5.4l-1.4 1.4a11 11 0 0 1-5.3-5.3l1.4-1.4a1.5 1.5 0 0 0 .4-1.5l-.7-2.6a1.5 1.5 0 0 0-1.4-.7z"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M4.2 5.6h15.6l.4 1.6L12 13 3.8 7.2z"/><rect pathLength="1" x="3" y="5" width="18" height="14" rx="2.5"/><path pathLength="1" d="m3.8 7.2 8.2 5.8 8.2-5.8"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="10" r="2.8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M12 21.5s7-6 7-11.5a7 7 0 0 0-14 0c0 5.5 7 11.5 7 11.5z"/><circle pathLength="1" cx="12" cy="10" r="2.8"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" style="fill:var(--ia,#F6C324);stroke:none" d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M3 12h18"/><path pathLength="1" d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="8" r="4" style="fill:var(--ia,#F6C324);stroke:none"/><circle pathLength="1" cx="12" cy="8" r="4"/><path pathLength="1" d="M4.5 21a7.5 7.5 0 0 1 15 0"/></g></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M14 3.5h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-4"/><path pathLength="1" d="M3.5 12H14M10.5 8.5 14 12l-3.5 3.5"/></g></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M15.5 3.5h-2.25A3.75 3.75 0 0 0 9.5 7.25V10H7v3.5h2.5v7H13v-7h2.6l.5-3.5H13V7.6c0-.6.5-1.1 1.1-1.1h1.4z"/></g></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="12" cy="12" r="3.75" style="fill:var(--ia,#F6C324);stroke:none"/><rect pathLength="1" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle pathLength="1" cx="12" cy="12" r="3.75"/><path pathLength="1" d="M17.1 6.9h.01" stroke-width="2.4"/></g></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="10.25" cy="14.75" r="3.25" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M13.5 3.5v11.25a3.25 3.25 0 1 1-3.25-3.25"/><path pathLength="1" d="M13.5 3.5c.4 2.7 2.4 4.6 5 4.8"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M12 19V5M6 11l6-6 6 6"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="m6 9 6 6 6-6"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="4" y="10.75" width="3.5" height="2.5" rx=".8" style="fill:var(--ia,#F6C324);stroke:none"/><path pathLength="1" d="M4 7h16M10.5 12h9.5M4 17h16"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M18 6 6 18M6 6l12 12"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><rect pathLength="1" x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path pathLength="1" d="M15.5 8.5V6.6a2.6 2.6 0 0 0-2.6-2.6H6.6A2.6 2.6 0 0 0 4 6.6v6.3a2.6 2.6 0 0 0 2.6 2.6h1.9"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="10.5" cy="10.5" r="6.5"/><path pathLength="1" d="m20 20-4.8-4.8"/></g></symbol>
+  <!-- icons:end -->
+</svg>
+
+<a class="skip-link" href="#main">تخطّى للمحتوى</a>
+
+<!-- ============ HEADER: floating glass bar ============ -->
+<header class="site-header" id="top">
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="اللّبنة — الصفحة الرئيسية">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="brand-text"><span class="brand-ar">اللّبنة</span><span class="brand-en">AL LABINA</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a href="partenaires.html">الشركاء</a>
+        <a href="realisations.html">قصص النجاح</a>
+        <a href="comment-ca-marche.html">كيف تشتغل</a>
+        <a href="presentation.html">من نحن</a>
+        <div class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-discover">اكتشف <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="dd-panel" id="dd-discover">
+            <div class="dd-grid">
+            <a class="dd-link" href="modeles.html" style="--k:0"><span class="dd-ic"><img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 35px"></span>نماذج</a>
+            <a class="dd-link" href="architectes.html" style="--k:1"><span class="dd-ic"><img class="ic3d" src="icons/ai/compass.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/compass-64.webp 64w, icons/ai/compass-128.webp 128w, icons/ai/compass-192.webp 192w, icons/ai/compass.webp 256w" sizes="auto, 35px"></span>المعماريون</a>
+            <a class="dd-link" href="methodes.html" style="--k:2"><span class="dd-ic"><img class="ic3d" src="icons/ai/toolbox.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/toolbox-64.webp 64w, icons/ai/toolbox-128.webp 128w, icons/ai/toolbox-192.webp 192w, icons/ai/toolbox.webp 256w" sizes="auto, 35px"></span>طرق البناء</a>
+            <a class="dd-link" href="financement.html" style="--k:3"><span class="dd-ic"><img class="ic3d" src="icons/ai/wallet.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/wallet-64.webp 64w, icons/ai/wallet-128.webp 128w, icons/ai/wallet-192.webp 192w, icons/ai/wallet.webp 256w" sizes="auto, 35px"></span>التمويل</a>
+            <a class="dd-link" href="etapes.html" style="--k:4"><span class="dd-ic"><img class="ic3d" src="icons/ai/roadmap.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/roadmap-64.webp 64w, icons/ai/roadmap-128.webp 128w, icons/ai/roadmap-192.webp 192w, icons/ai/roadmap.webp 256w" sizes="auto, 35px"></span>مراحل البناء</a>
+            <a class="dd-link" href="brique-par-brique.html" style="--k:5"><span class="dd-ic"><img class="ic3d" src="icons/ai/bricks.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bricks-64.webp 64w, icons/ai/bricks-128.webp 128w, icons/ai/bricks-192.webp 192w, icons/ai/bricks.webp 256w" sizes="auto, 35px"></span>لبنة بلبنة</a>
+            <a class="dd-link" href="prix.html" style="--k:6"><span class="dd-ic"><img class="ic3d" src="icons/ai/pricetag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pricetag-64.webp 64w, icons/ai/pricetag-128.webp 128w, icons/ai/pricetag-192.webp 192w, icons/ai/pricetag.webp 256w" sizes="auto, 35px"></span>مرصد الأسعار</a>
+            <a class="dd-link" href="annuaire.html" style="--k:7"><span class="dd-ic"><img class="ic3d" src="icons/ai/addressbook.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/addressbook-64.webp 64w, icons/ai/addressbook-128.webp 128w, icons/ai/addressbook-192.webp 192w, icons/ai/addressbook.webp 256w" sizes="auto, 35px"></span>دليل الشركات</a>
+            </div>
+            <a class="dd-feature" href="brique-par-brique.html#pocket" style="--k:8"><span class="dd-f-ic"><img class="ic3d" src="icons/ai/bricks.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bricks-64.webp 64w, icons/ai/bricks-128.webp 128w, icons/ai/bricks-192.webp 192w, icons/ai/bricks.webp 256w" sizes="auto, 43px"></span><span class="dd-f-k">برنامج «لبنة بلبنة»</span><span class="dd-f-t">ما عادش تستنى 180 مليون باش تبدأ دارك!</span><span class="dd-f-go">جرّب حاسبة «حسب جيبك» <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-util">
+          <a class="nu-item nu-phone" href="tel:+21698124111" aria-label="اتّصل بنا: 98 124 111"><span class="nu-ring"><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" decoding="async" loading="eager" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="22px"></span><span class="nu-num" dir="ltr">98 124 111</span></a>
+          <a class="nu-item nu-lang" href="https://www.allabina.site/fr" lang="fr" hreflang="fr" title="Français">FR</a>
+          <a class="nu-item nu-login" href="connexion.html"><span class="nu-av"><img class="ic3d" src="icons/ai/avatar.webp" alt="" width="256" height="256" decoding="async" loading="eager" srcset="icons/ai/avatar-64.webp 64w, icons/ai/avatar-128.webp 128w, icons/ai/avatar-192.webp 192w, icons/ai/avatar.webp 256w" sizes="22px"></span><span>دخول</span></a>
+        </div>
+        <a class="nav-cta magnetic" href="commencer.html"><span>ابدأ مشروعك</span><span class="arrow-swap" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="حلّ القائمة">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav class="mm-links" aria-label="القائمة">
+    <a href="partenaires.html" style="--k:0"><span class="mm-ic"><img class="ic3d" src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 40px"></span>الشركاء</a>
+    <a href="realisations.html" style="--k:1"><span class="mm-ic"><img class="ic3d" src="icons/ai/trophy.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/trophy-64.webp 64w, icons/ai/trophy-128.webp 128w, icons/ai/trophy-192.webp 192w, icons/ai/trophy.webp 256w" sizes="auto, 40px"></span>قصص النجاح</a>
+    <a href="comment-ca-marche.html" style="--k:2"><span class="mm-ic"><img class="ic3d" src="icons/ai/roadmap.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/roadmap-64.webp 64w, icons/ai/roadmap-128.webp 128w, icons/ai/roadmap-192.webp 192w, icons/ai/roadmap.webp 256w" sizes="auto, 40px"></span>كيف تشتغل</a>
+    <a href="presentation.html" style="--k:3"><span class="mm-ic"><img class="ic3d" src="icons/ai/team.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/team-64.webp 64w, icons/ai/team-128.webp 128w, icons/ai/team-192.webp 192w, icons/ai/team.webp 256w" sizes="auto, 40px"></span>من نحن</a>
+    <a href="modeles.html" style="--k:4"><span class="mm-ic"><img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 40px"></span>نماذج</a>
+    <a href="prix.html" style="--k:5"><span class="mm-ic"><img class="ic3d" src="icons/ai/pricetag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pricetag-64.webp 64w, icons/ai/pricetag-128.webp 128w, icons/ai/pricetag-192.webp 192w, icons/ai/pricetag.webp 256w" sizes="auto, 40px"></span>مرصد الأسعار</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn btn-primary" href="commencer.html">ابدأ مشروعك</a>
+    <a class="btn btn-ghost" href="connexion.html">دخول</a>
+  </div>
+  <div class="mm-meta">
+    <a href="inscription.html"><span class="mm-dot"><img class="ic3d" src="icons/ai/avatar.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/avatar-64.webp 64w, icons/ai/avatar-128.webp 128w, icons/ai/avatar-192.webp 192w, icons/ai/avatar.webp 256w" sizes="auto, 24px"></span>أنشئ حسابك</a>
+    <a href="https://www.allabina.site/fr" lang="fr"><span class="mm-dot"><img class="ic3d" src="icons/ai/globe.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/globe-64.webp 64w, icons/ai/globe-128.webp 128w, icons/ai/globe-192.webp 192w, icons/ai/globe.webp 256w" sizes="auto, 24px"></span>Français</a>
+    <a href="tel:+21698124111"><span class="mm-dot"><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="auto, 24px"></span><span dir="ltr">98 124 111</span></a>
+  </div>
+</div>
+
+<main id="main" class="bq">
+<!-- ============ «لبنة بلبنة» v2: one calculator with one clear answer, the 20 bricks as a wall with a detail panel
+     beside it (no popup), the packs, the crew, the closing call. Filled by brique.js. ============ -->
+<section class="bq-hero" id="pocket" aria-labelledby="bq-title" data-animate>
+  <span class="pt-sun" aria-hidden="true"></span>
+  <span class="pt-dotgrid" aria-hidden="true"></span>
+  <div class="container">
+    <header class="bq-head">
+      <p class="pt-chip" data-up><img class="ic3d" src="icons/ai/bricks.webp" alt="" width="256" height="256" decoding="async" loading="eager" srcset="icons/ai/bricks-64.webp 64w, icons/ai/bricks-128.webp 128w, icons/ai/bricks-192.webp 192w, icons/ai/bricks.webp 256w" sizes="36px">برنامج «لبنة بلبنة»</p>
+      <h1 id="bq-title" data-up style="--d:.06s">دارك على <span class="pt-gold">20 لبنة<svg class="pt-swoosh" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C70 14 170 7 298 15c-120 1-214 9-290 24Z"/></svg></span>، تخلّصها وقت تنجم</h1>
+      <p class="bq-lead" data-up style="--d:.12s">تبدا بلّي عندك، موش بلّي ناقصك. قلّنا قدّاش عندك اليوم، ونوريوك دارك لوين توصل.</p>
+    </header>
+
+    <div class="bq-calc" data-up style="--d:.18s">
+      <form class="bq-in" data-form onsubmit="return false" aria-label="حاسبة «على قدّ جيبك»">
+        <fieldset class="bq-q">
+          <legend><i>1</i>قدّاش تحب تكون دارك؟</legend>
+          <div class="bq-opts bq-opts--4">
+            <label><input type="radio" name="bq-s" value="80"><span><b><bdi>80</bdi> م²</b><small>نواة تكبر</small></span></label>
+            <label><input type="radio" name="bq-s" value="100" checked><span><b><bdi>100</bdi> م²</b><small>دار S+2</small></span></label>
+            <label><input type="radio" name="bq-s" value="120"><span><b><bdi>120</bdi> م²</b><small>فيلا S+3</small></span></label>
+            <label><input type="radio" name="bq-s" value="150"><span><b><bdi>150</bdi> م²</b><small>فيلا واسعة</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="bq-q">
+          <legend><i>2</i>أي تشطيب؟</legend>
+          <div class="bq-opts bq-opts--3">
+            <label><input type="radio" name="bq-l" value="1380" checked><span><b>بسيط ونظيف</b><small><bdi>1 380</bdi> د.ت/م²</small></span></label>
+            <label><input type="radio" name="bq-l" value="1750"><span><b>مريح</b><small><bdi>1 750</bdi> د.ت/م²</small></span></label>
+            <label><input type="radio" name="bq-l" value="2350"><span><b>فاخر</b><small><bdi>2 350</bdi> د.ت/م²</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="bq-q">
+          <legend><i>3</i>قدّاش عندك اليوم؟</legend>
+          <label class="bq-cash"><span class="sr-only">قدّاش عندك اليوم، بالدينار</span><input type="text" dir="ltr" inputmode="numeric" autocomplete="off" value="24 000" data-cash-in><em>د.ت</em></label>
+          <div class="bq-quick" role="group" aria-label="مبالغ جاهزة">
+            <button type="button" data-cash="5000"><bdi>5</bdi> ملاين</button>
+            <button type="button" data-cash="15000"><bdi>15</bdi> مليون</button>
+            <button type="button" data-cash="30000"><bdi>30</bdi> مليون</button>
+            <button type="button" data-cash="65000"><bdi>65</bdi> مليون</button>
+            <button type="button" data-cash="110000"><bdi>110</bdi> مليون</button>
+          </div>
+        </fieldset>
+        <fieldset class="bq-q">
+          <legend><i>4</i>قدّاش تنجم تلمّ كل شهر؟<output class="bq-month-v" data-month-v><bdi>900</bdi> د.ت</output></legend>
+          <input class="bq-range" type="range" min="0" max="5000" step="50" value="900" aria-label="قدّاش تلمّ كل شهر، بالدينار" data-month-r>
+          <p class="bq-range-ends" aria-hidden="true"><span>0</span><span><bdi>5 000</bdi> د.ت</span></p>
+        </fieldset>
+      </form>
+
+      <div class="bq-out" aria-live="polite">
+        <p class="bq-out-k">فلوسك اليوم توصّل دارك لـ</p>
+        <p class="bq-reach"><b data-reach-n>اللبنة 4</b><span>من 20</span></p>
+        <p class="bq-reach-t" data-reach-t></p>
+        <ol class="bq-bar" data-bar aria-hidden="true"></ol>
+        <p class="bq-bar-ph" aria-hidden="true"><span>الساس</span><span>الهيكل والسطح</span><span>الشبكات والسكير</span><span>التشطيب</span></p>
+        <dl class="bq-stats">
+          <div><dt>من دارك</dt><dd><bdi dir="ltr" data-pct>17%</bdi></dd></div>
+          <div><dt>مسكّرة <small>(اللبنة <bdi>15</bdi>)</small></dt><dd data-close></dd></div>
+          <div><dt>المفتاح <small>(اللبنة <bdi>20</bdi>)</small></dt><dd data-keys></dd></div>
+        </dl>
+        <p class="bq-tip" data-tip></p>
+        <p class="bq-total">الدار كاملة: <b><bdi data-total>138 000</bdi> د.ت</b> <small>بالأداءات (TTC)</small></p>
+        <div class="bq-out-acts">
+          <a class="bq-btn bq-btn--y" href="https://www.allabina.site/ar/citoyen/entrer" data-start><span>نبداو باللبنة الأولى</span><span class="bq-btn-ar" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          <a class="bq-btn bq-btn--ghost" href="https://wa.me/21698124111" target="_blank" rel="noopener" data-wa><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" decoding="async" loading="eager" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="30px"><span>واتساب</span></a>
+        </div>
+        <a class="bq-see" href="#house">شوف اللبنات الـ <bdi>20</bdi> وحدة بوحدة <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ the plan: a wall of 20 bricks + what is in the one you pick ============ -->
+<section class="bq-plan" id="house" aria-labelledby="bq-plan-t">
+  <div class="container">
+    <div class="bq-sec-head" data-reveal>
+      <h2 id="bq-plan-t">الخطّة، <span>لبنة بلبنة</span></h2>
+      <p>من قيس الأرض للمفتاح. اختار أي لبنة تشوف شنوّة فيها، قدّاش تكلّف وشكون يخدمها.</p>
+    </div>
+    <ul class="bq-legend" aria-label="معنى الألوان">
+      <li><i class="is-paid"></i>مخلّصة بفلوسك اليوم</li>
+      <li><i class="is-part"></i>مخلّصة شويّة</li>
+      <li><i class="is-plan"></i>تلمّلها</li>
+      <li><img class="ic3d" src="icons/ai/flag.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/flag-64.webp 64w, icons/ai/flag-128.webp 128w, icons/ai/flag-192.webp 192w, icons/ai/flag.webp 256w" sizes="auto, 64px">محطة آمنة: توقف فيها وقت تحب</li>
+    </ul>
+    <div class="bq-plan-in">
+      <div class="bq-wall" data-wall></div>
+      <article class="bq-det" data-det aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ starter packs ============ -->
+<section class="bq-packs" id="packs" aria-labelledby="bq-packs-t">
+  <div class="container">
+    <div class="bq-sec-head" data-reveal>
+      <h2 id="bq-packs-t">عندك شويّة فلوس؟ <span>ابدأ بباقة</span></h2>
+      <p>الفلوس المخبّية تذوب والأسوام تطلع كل عام. حطّهم في لبنات، وكلّ باقة توقف في محطة آمنة.</p>
+    </div>
+    <ul class="bq-pack-list" data-packs></ul>
+  </div>
+</section>
+
+<!-- ============ who works with you ============ -->
+<section class="bq-crew-sec" id="team" aria-labelledby="bq-crew-t">
+  <div class="container">
+    <div class="bq-sec-head" data-reveal>
+      <h2 id="bq-crew-t">شكون معاك <span>في كلّ لبنة؟</span></h2>
+      <p>اللّبنة تنسّق وتتابع من الأوّل للآخر، وانت تختار المعماري والمزوّدين من نفس المنصّة.</p>
+    </div>
+    <ul class="bq-crew" data-crew></ul>
+  </div>
+</section>
+
+<!-- ============ closing call ============ -->
+<section class="bq-end" aria-labelledby="bq-end-t">
+  <div class="container">
+    <div class="bq-end-card" data-reveal>
+      <span class="bq-end-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/key.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/key-64.webp 64w, icons/ai/key-128.webp 128w, icons/ai/key-192.webp 192w, icons/ai/key.webp 256w" sizes="auto, 80px"></span>
+      <div class="bq-end-txt">
+        <h2 id="bq-end-t">دارك ما تستنّاش الـ <bdi>180</bdi> مليون. تبدا اليوم، بلّي عندك.</h2>
+        <p>عقد على قدّ كلّ لبنة، خدمة مهندسين، ومتابعة لكلّ مليم تحطّو في دارك.</p>
+        <p class="bq-end-links"><button type="button" data-print>اطبع الخطّة كاملة</button><a href="simulateur.html?kind=construction">الحاسبة المفصّلة</a><a href="etapes.html">مراحل البني الكبار</a></p>
+      </div>
+      <div class="bq-end-acts">
+        <a class="bq-btn bq-btn--y magnetic" href="https://www.allabina.site/ar/citoyen/entrer" data-start><span>نبداو باللبنة الأولى</span><span class="bq-btn-ar" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="bq-btn bq-btn--ghost" href="https://wa.me/21698124111" target="_blank" rel="noopener" data-wa><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="auto, 30px"><span>كلّمنا على واتساب</span></a>
+      </div>
+    </div>
+    <p class="bq-note">أرقام تقريبية بالأداءات (TTC)، تتبدّل حسب المساحة والتشطيب. السوم النهائي يتثبّت في الديفي بعد الدراسة.</p>
+  </div>
+</section>
+
+<!-- print only: the 20-stage booklet -->
+<section class="bq-print" data-booklet aria-hidden="true"></section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="ft-top" data-reveal>
+      <div class="ft-brand">
+        <a class="brand" href="index.html" aria-label="اللّبنة — الصفحة الرئيسية">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+          <span class="brand-text"><span class="brand-ar">اللّبنة</span><span class="brand-en">AL LABINA</span></span>
+        </a>
+        <p>اللّبنة للبناء والإعمار — مقاولة بناء. نحسبوها قبل ما نبنيوها، ونتابعوها حتى التسليم.</p>
+        <div class="ft-social">
+          <a class="ico-draw" href="https://www.facebook.com/profile.php?id=61596999448685" target="_blank" rel="noopener" aria-label="اللّبنة على فيسبوك"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a class="ico-draw" href="https://www.instagram.com/allabina11/" target="_blank" rel="noopener" aria-label="اللّبنة على إنستغرام"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a class="ico-draw" href="https://www.tiktok.com/@allabina11" target="_blank" rel="noopener" aria-label="اللّبنة على تيك توك"><svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+        </div>
+      </div>
+      <div class="ft-contact">
+        <div class="fc fc--call">
+          <div class="fc-top"><span class="fc-ic"><img class="ic3d" src="icons/ai/phone.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/phone-64.webp 64w, icons/ai/phone-128.webp 128w, icons/ai/phone-192.webp 192w, icons/ai/phone.webp 256w" sizes="auto, 38px"></span><span class="fc-acts"><button class="fc-copy" type="button" data-copy="98 124 111" aria-label="انسخ النّمرة"><svg class="ico fc-copy-a" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico fc-copy-b" aria-hidden="true"><use href="#i-check"/></svg><span aria-live="polite">انسخ</span></button><span class="fc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></span></div>
+          <p class="fc-txt"><small>اتّصل بنا</small><a class="fc-link" href="tel:+21698124111" dir="ltr">98 124 111</a></p>
+        </div>
+        <div class="fc fc--mail">
+          <span class="fc-ic"><img class="ic3d" src="icons/ai/mail.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/mail-64.webp 64w, icons/ai/mail-128.webp 128w, icons/ai/mail-192.webp 192w, icons/ai/mail.webp 256w" sizes="auto, 38px"></span>
+          <p class="fc-txt"><small>ابعثلنا إيمايل</small><a class="fc-link" href="mailto:contact@allabina.site" dir="ltr">contact@allabina.site</a></p>
+          <button class="fc-copy" type="button" data-copy="contact@allabina.site" aria-label="انسخ الإيمايل"><svg class="ico fc-copy-a" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico fc-copy-b" aria-hidden="true"><use href="#i-check"/></svg><span aria-live="polite">انسخ</span></button>
+          <span class="fc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+        </div>
+        <div class="fc fc--office">
+          <span class="fc-ic"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 38px"></span>
+          <p class="fc-txt"><small>المكتب</small><a class="fc-link" href="contact.html">شارع الهادي نويرة، صفاقس</a></p>
+          <span class="fc-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-links" data-reveal>
+      <nav aria-label="الموقع">
+        <p class="f-title">الموقع</p>
+        <ul>
+          <li><a href="comment-ca-marche.html">كيف تشتغل</a></li>
+          <li><a href="realisations.html">قصص النجاح</a></li>
+          <li><a href="partenaires.html">الشركاء</a></li>
+          <li><a href="presentation.html">من نحن</a></li>
+          <li><a href="contact.html">اتّصل بنا</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="اكتشف">
+        <p class="f-title">اكتشف</p>
+        <ul>
+          <li><a href="modeles.html">نماذج</a></li>
+          <li><a href="architectes.html">المعماريون</a></li>
+          <li><a href="methodes.html">طرق البناء</a></li>
+          <li><a href="financement.html">التمويل</a></li>
+          <li><a href="prix.html">مرصد الأسعار</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="للمهنيين">
+        <p class="f-title">للمهنيين</p>
+        <ul>
+          <li><a href="https://www.allabina.site/ar/professionnels">ابعث لنا ما تتقنه</a></li>
+          <li><a href="https://www.allabina.site/ar/fournisseur/inscription">سجّل شركتك</a></li>
+          <li><a href="publicite.html">أعلن معنا</a></li>
+          <li><a href="annuaire.html">دليل الشركات</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="حسابك">
+        <p class="f-title">حسابك</p>
+        <ul>
+          <li><a href="connexion.html">دخول</a></li>
+          <li><a href="inscription.html">أنشئ حسابك</a></li>
+          <li><a href="https://www.allabina.site/fr" lang="fr">Français</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="ft-word" aria-hidden="true" data-animate>
+    <span class="ft-word-in">اللّبنة</span>
+  </div>
+
+  <div class="container ft-bottom">
+    <p>© <span data-year>2026</span> اللّبنة للبناء والإعمار</p>
+    <nav class="ft-legal" aria-label="قانوني">
+      <a href="conditions.html">شروط الاستخدام</a>
+      <a href="confidentialite.html">سياسة الخصوصية</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="ارجع للفوق"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+
+</body>
+</html>

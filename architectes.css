@@ -1,0 +1,350 @@
+/* =========================================================
+   Al Labina — choose your architect (architectes.html)
+   Loaded after style.css (tokens, header, footer, .pt-* decor). Everything here starts with .ah-
+   ========================================================= */
+
+/* ---------- hero: the question on the right, the drafting sheet on the left ---------- */
+.ah-hero {
+  position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--header-h) + 54px) 0 56px;
+  background: linear-gradient(180deg, #FBF8F2, #F6F1E6);
+}
+.ah-hero .pt-sun { top: auto; bottom: -260px; left: -180px; }
+.ah-hero .pt-dotgrid { top: auto; bottom: 64px; left: auto; right: 36px; }
+.ah-hero-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+.ah-hero h1 { margin: 18px 0 14px; font-size: clamp(36px, 4.6vw, 64px); font-weight: 700; line-height: 1.22; }
+.ah-hero .pt-gold { padding-bottom: .1em; }
+.ah-lead { max-width: 33em; font-size: 17.5px; line-height: 1.8; color: var(--muted); }
+.ah-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ah-facts li {
+  display: flex; align-items: baseline; gap: 7px; padding: 8px 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 10px 24px -20px rgba(20, 23, 26, .5);
+}
+.ah-facts b { font-family: var(--font-head); font-size: 24px; font-weight: 700; line-height: 1.2; }
+.ah-facts span { font-size: 14px; color: var(--muted); }
+.ah-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+/* the drafting sheet */
+.ah-sheet {
+  position: relative; isolation: isolate; overflow: hidden; margin: 0; padding: 24px; border-radius: 28px; background: #1A1F25; color: #fff;
+  display: grid; grid-template-columns: minmax(0, 1fr) 150px; grid-template-areas: "k k" "pins art"; gap: 14px 12px; align-items: center;
+  box-shadow: 0 44px 70px -44px rgba(20, 23, 26, .85);
+}
+.ah-sheet::before { /* drafting grid: fine lines every 24px, heavier every 120px, fading out */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(rgba(246, 195, 36, .09) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgba(246, 195, 36, .09) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 24px 24px;
+  -webkit-mask-image: linear-gradient(160deg, #000 30%, transparent 95%); mask-image: linear-gradient(160deg, #000 30%, transparent 95%);
+}
+.ah-sheet::after { /* the sheet's inner frame */
+  content: ""; position: absolute; inset: 10px; z-index: -1; border: 1px dashed rgba(255, 255, 255, .13); border-radius: 20px; pointer-events: none;
+}
+.ah-sheet-k { grid-area: k; font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--yellow); }
+.ah-sheet-art { grid-area: art; position: relative; height: 210px; }
+.ah-art-a, .ah-art-b { position: absolute; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)); }
+.ah-art-a { top: 8px; inset-inline-end: -4px; width: 150px; height: 150px; rotate: -7deg; animation: ahFloat 7s ease-in-out infinite; }
+.ah-art-b { bottom: 0; inset-inline-start: 4px; width: 86px; height: 86px; rotate: 16deg; animation: ahFloat 6s ease-in-out -2s infinite; }
+@keyframes ahFloat { 50% { translate: 0 -8px; } }
+.ah-pins { grid-area: pins; display: grid; gap: 8px; counter-reset: ah-pin; }
+.ah-pins li {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 12px 14px;
+  border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .09); counter-increment: ah-pin;
+}
+.ah-pins li::before {
+  content: counter(ah-pin); grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--yellow); color: var(--ink); font-family: var(--font-head); font-size: 14px; font-weight: 700;
+  box-shadow: 0 0 0 5px rgba(246, 195, 36, .14);
+}
+.ah-pins b { font-family: var(--font-head); font-size: 16px; font-weight: 600; line-height: 1.35; }
+.ah-pins span { font-size: 13.5px; line-height: 1.55; color: var(--muted-dark); }
+
+/* ---------- buttons ---------- */
+.ah-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 24px; border: 0; border-radius: 999px;
+  font-family: var(--font-head); font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .25s, border-color .25s, box-shadow .3s, color .25s;
+}
+.ah-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.ah-btn-ar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; transition: translate .35s var(--ease-out); }
+.ah-btn-ar .i { width: 17px; height: 17px; }
+.ah-btn:hover .ah-btn-ar { translate: -3px 0; }
+.ah-btn--dark { padding-inline: 24px 8px; background: var(--ink); color: #fff; }
+.ah-btn--dark .ah-btn-ar { background: var(--yellow); color: var(--ink); }
+.ah-btn--dark:hover { box-shadow: 0 14px 30px -14px rgba(20, 23, 26, .7); }
+.ah-btn--line { gap: 8px; padding-inline: 10px 22px; background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+.ah-btn--line img { width: 38px; height: 38px; }
+.ah-btn--line:hover { border-color: var(--ink); }
+.ah-btn--yellow { padding-inline: 24px 8px; background: var(--yellow); color: var(--ink); }
+.ah-btn--yellow .ah-btn-ar { background: var(--ink); color: var(--yellow); }
+.ah-btn--yellow:hover { background: var(--yellow-2); box-shadow: 0 12px 28px -12px rgba(246, 195, 36, .8); }
+.ah-btn--ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .28); }
+.ah-btn--ghost:hover { border-color: #fff; }
+
+/* ---------- the list: type switch + specialty chips ---------- */
+.ah-list { padding: 40px 0 30px; scroll-margin-top: calc(var(--header-h) + 10px); }
+.ah-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.ah-top h2 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; }
+.ah-seg { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.ah-seg button {
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding-inline: 6px 8px; border: 0; border-radius: 999px; background: none;
+  color: var(--ink); font-family: var(--font-head); font-size: 15px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s, color .3s;
+}
+.ah-seg button img { width: 32px; height: 32px; }
+.ah-seg button em {
+  display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: #F1EDE3;
+  font-style: normal; font-size: 13px; font-weight: 600; transition: background-color .3s;
+}
+.ah-seg button:hover { background: #F6F2E9; }
+.ah-seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.ah-seg button[aria-pressed="true"] em { background: var(--yellow); color: var(--ink); }
+.ah-seg button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.ah-chips { display: flex; gap: 8px; padding: 2px; margin: -2px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.ah-chips::-webkit-scrollbar { display: none; }
+.ah-chip {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding-inline: 6px 8px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-family: var(--font-head); font-size: 15px; font-weight: 500; white-space: nowrap;
+  cursor: pointer; scroll-snap-align: start; -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s, border-color .3s, color .3s, opacity .3s;
+}
+.ah-chip:hover { border-color: var(--ink); }
+.ah-chip:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.ah-chip-ic { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #FBF3DC; transition: background-color .3s; }
+.ah-chip-ic img { width: 28px; height: 28px; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.ah-chip:hover .ah-chip-ic img { transform: scale(1.12) rotate(-6deg); }
+.ah-chip em {
+  display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: #F1EDE3;
+  font-style: normal; font-size: 13px; font-weight: 600; transition: background-color .3s, color .3s;
+}
+.ah-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ah-chip[aria-pressed="true"] .ah-chip-ic { background: rgba(255, 255, 255, .1); }
+.ah-chip[aria-pressed="true"] em { background: var(--yellow); color: var(--ink); }
+.ah-chip.is-zero:not([aria-pressed="true"]) { opacity: .42; }
+
+.ah-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; margin: 20px 0 14px; }
+.ah-count { font-family: var(--font-head); font-size: 15.5px; color: var(--muted); }
+.ah-count b { color: var(--ink); font-size: 20px; font-weight: 700; }
+.ah-count i { font-style: normal; color: #B9AE95; margin-inline: 4px; }
+.ah-clear {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink); font-family: var(--font-head); font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: border-color .25s;
+}
+.ah-clear:hover { border-color: var(--ink); }
+.ah-clear .i { width: 14px; height: 14px; }
+.ah-clear[hidden] { display: none; }
+
+/* ---------- the office cards ---------- */
+.ah-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ah-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 24px; background: #fff; border: 1px solid #ECE7DC;
+  transition: border-color .25s, box-shadow .35s, translate .35s var(--ease-out);
+}
+.ah-card[hidden] { display: none; }
+.ah-card:hover { border-color: var(--ink); box-shadow: var(--shadow); translate: 0 -3px; }
+@keyframes ahIn { from { opacity: 0; translate: 0 16px; } }
+.ah-card.is-show { animation: ahIn .5s var(--ease-out) backwards; animation-delay: calc(var(--k, 0) * 45ms); }
+
+.ah-media { position: relative; }
+.ah-ph { display: block; aspect-ratio: 16 / 11; overflow: hidden; background: #EEE8DC; }
+.ah-ph img { width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease-out); }
+.ah-card:hover .ah-ph img { scale: 1.05; }
+.ah-ph--none { /* no work online yet: a blank drafting sheet with the initial */
+  position: relative; isolation: isolate; display: grid; place-content: center; justify-items: center; gap: 6px; background: #1A1F25; color: var(--muted-dark);
+}
+.ah-ph--none::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(rgba(246, 195, 36, .1) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(246, 195, 36, .1) 1px, transparent 1px) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000, transparent 75%); mask-image: radial-gradient(circle at 50% 45%, #000, transparent 75%);
+}
+.ah-mono {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--yellow); color: var(--ink);
+  font-family: var(--font-head); font-size: 30px; font-weight: 700; box-shadow: 0 16px 26px -14px rgba(246, 195, 36, .7);
+}
+.ah-ph--none small { font-size: 12.5px; }
+.ah-logo {
+  position: absolute; bottom: -24px; inset-inline-start: 14px; display: block; width: 56px; height: 56px; overflow: hidden; border-radius: 17px;
+  background: #fff; border: 3px solid #fff; box-shadow: 0 10px 22px -12px rgba(20, 23, 26, .6);
+}
+.ah-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.ah-ex {
+  position: absolute; top: 12px; inset-inline-end: 12px; padding: 3px 11px; border-radius: 999px; background: var(--yellow); color: var(--ink);
+  font-family: var(--font-head); font-size: 12.5px; font-weight: 600; box-shadow: 0 6px 16px -8px rgba(20, 23, 26, .6); cursor: help;
+}
+
+.ah-body { flex: 1; display: flex; flex-direction: column; padding: 34px 16px 16px; }
+.ah-card:not(:has(.ah-logo)) .ah-body { padding-top: 16px; }
+.ah-name { font-size: 17.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.ah-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; font-size: 13.5px; color: var(--muted); }
+.ah-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.ah-meta .ico { width: 16px; height: 16px; --ia: var(--yellow); }
+.ah-meta b { color: var(--ink); font-weight: 600; }
+.ah-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 0; padding: 0; list-style: none; }
+.ah-tags li { padding: 3px 10px; border-radius: 999px; background: #F6F2E9; font-size: 12.5px; font-weight: 500; color: #4A5057; }
+.ah-d {
+  margin-top: 10px; font-size: 14.5px; line-height: 1.6; color: #30353B;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ah-foot { margin-top: auto; display: grid; gap: 10px; padding-top: 14px; }
+.ah-n { padding-top: 12px; border-top: 1px dashed #E2DACB; font-size: 13.5px; color: var(--muted); }
+.ah-n b { font-family: var(--font-head); font-size: 18px; color: var(--ink); }
+.ah-n--zero { font-size: 13px; }
+.ah-acts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.ah-go {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 44px; padding-inline: 14px 6px; border-radius: 14px;
+  background: #F4F1EA; color: var(--ink); font-family: var(--font-head); font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background-color .25s;
+}
+.ah-go .i { flex-shrink: 0; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: var(--ink); color: var(--yellow); transition: translate .35s var(--ease-out); }
+.ah-card:hover .ah-go, .ah-go:focus-visible { background: var(--yellow); }
+.ah-go:hover .i, .ah-go:focus-visible .i { translate: -3px 0; }
+.ah-alt {
+  display: grid; place-items: center; height: 44px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--line); color: var(--ink);
+  font-family: var(--font-head); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: border-color .25s, background-color .25s;
+}
+.ah-alt:hover { border-color: var(--ink); }
+.ah-go:focus-visible, .ah-alt:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* nothing in this specialty */
+.ah-empty { display: grid; justify-items: center; gap: 6px; padding: 40px 20px 46px; border-radius: 24px; border: 1.5px dashed #DDD5C4; background: #FBF8F2; text-align: center; }
+.ah-empty[hidden] { display: none; }
+.ah-empty img { width: 76px; height: 76px; margin-bottom: 6px; }
+.ah-empty h3 { font-size: 21px; }
+.ah-empty p { margin-bottom: 10px; color: var(--muted); }
+.ah-note {
+  display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 14px 18px 14px 16px; border-radius: 20px; background: #FBF3DC;
+  box-shadow: inset 0 0 0 1px rgba(226, 172, 69, .3); font-size: 14.5px; line-height: 1.7; color: #3A3F45;
+}
+.ah-note-tag { flex-shrink: 0; padding: 3px 11px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-family: var(--font-head); font-size: 12.5px; font-weight: 600; }
+
+/* ---------- you are an architect? ---------- */
+.ah-pro { padding: 26px 0 100px; }
+.ah-pro-card {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 26px; align-items: center;
+  padding: 30px 34px; border-radius: 30px; background: var(--ink); color: #fff;
+}
+.ah-pro-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(rgba(246, 195, 36, .08) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(246, 195, 36, .08) 1px, transparent 1px) 0 0 / 28px 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000);
+}
+.ah-pro-card::after { content: ""; position: absolute; left: -90px; top: -120px; z-index: -1; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(246, 195, 36, .28), transparent 68%); }
+.ah-pro-ic { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 28px; background: #2A2F35; }
+.ah-pro-ic img { width: 80px; height: 80px; animation: ahFloat 6s ease-in-out infinite; }
+.ah-pro-txt h2 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; line-height: 1.3; }
+.ah-pro-txt p { margin-top: 8px; max-width: 36em; font-size: 16px; line-height: 1.75; color: var(--muted-dark); }
+.ah-pro-acts { display: flex; flex-direction: column; gap: 10px; }
+
+/* =========================================================
+   Smaller screens
+   ========================================================= */
+@media (max-width: 1100px) {
+  .ah-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ah-hero-in { gap: 36px; }
+}
+@media (max-width: 900px) {
+  .ah-hero-in { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .ah-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ah-pro-card { grid-template-columns: auto minmax(0, 1fr); }
+  .ah-pro-acts { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .ah-pro-acts .ah-btn { flex: 1 1 200px; }
+}
+@media (max-width: 640px) {
+  .ah-hero { padding: calc(var(--header-h) + 22px) 0 32px; }
+  .ah-hero .pt-sun, .ah-hero .pt-dotgrid { display: none; }
+  .ah-hero h1 { margin: 14px 0 10px; font-size: clamp(30px, 8.6vw, 38px); }
+  .ah-lead { font-size: 15.5px; line-height: 1.75; }
+  .ah-facts { gap: 8px; margin-top: 16px; }
+  .ah-facts li { flex: 1; justify-content: center; padding: 7px 10px; border-radius: 14px; }
+  .ah-facts b { font-size: 20px; }
+  .ah-facts span { font-size: 13px; }
+  .ah-cta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 18px; }
+  .ah-btn { height: 52px; font-size: 15px; }
+  .ah-btn-ar { width: 36px; height: 36px; }
+  /* the sheet: the art shrinks into the corner, the three notes stack */
+  .ah-sheet { grid-template-columns: minmax(0, 1fr); grid-template-areas: "k" "pins"; gap: 12px; padding: 18px 16px 16px; border-radius: 22px; }
+  .ah-sheet-art { position: absolute; top: 6px; inset-inline-end: 8px; width: 92px; height: 64px; }
+  .ah-art-a { top: 0; inset-inline-end: 0; width: 60px; height: 60px; }
+  .ah-art-b { bottom: auto; top: 14px; inset-inline-start: 0; width: 38px; height: 38px; }
+  .ah-sheet-k { font-size: 13.5px; }
+  .ah-pins li { gap: 0 10px; padding: 10px 12px; border-radius: 14px; }
+  .ah-pins li::before { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 0 0 4px rgba(246, 195, 36, .14); }
+  .ah-pins b { font-size: 14.5px; }
+  .ah-pins span { font-size: 13px; line-height: 1.5; }
+
+  .ah-list { padding-top: 28px; }
+  .ah-top { gap: 10px; margin-bottom: 12px; }
+  .ah-seg { width: 100%; }
+  .ah-seg button { flex: 1; justify-content: center; height: 42px; padding-inline: 4px 6px; font-size: 14px; }
+  .ah-seg button img { width: 28px; height: 28px; }
+  .ah-chips { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .ah-chip { height: 46px; font-size: 14px; }
+  .ah-chip-ic { width: 34px; height: 34px; }
+  .ah-chip-ic img { width: 26px; height: 26px; }
+  .ah-head { margin: 16px 0 10px; }
+  .ah-count { font-size: 14px; }
+  .ah-count b { font-size: 18px; }
+  .ah-grid { gap: 10px; }
+  .ah-card { border-radius: 18px; }
+  .ah-ex { top: 8px; inset-inline-end: 8px; padding: 2px 9px; font-size: 11.5px; }
+  .ah-logo { bottom: -18px; inset-inline-start: 10px; width: 42px; height: 42px; border-radius: 13px; border-width: 2px; }
+  .ah-logo img { border-radius: 11px; }
+  .ah-mono { width: 46px; height: 46px; border-radius: 15px; font-size: 22px; }
+  .ah-ph--none small { padding: 0 6px; font-size: 11px; text-align: center; }
+  .ah-body { padding: 26px 10px 10px; }
+  .ah-card:not(:has(.ah-logo)) .ah-body { padding-top: 12px; }
+  .ah-name { font-size: 15px; }
+  .ah-meta { gap: 2px 8px; font-size: 12px; }
+  .ah-meta .ico { width: 14px; height: 14px; }
+  .ah-tags { gap: 4px; margin-top: 8px; }
+  .ah-tags li { padding: 2px 7px; font-size: 11px; }
+  .ah-d { margin-top: 8px; font-size: 12.5px; line-height: 1.55; }
+  .ah-foot { gap: 8px; padding-top: 10px; }
+  .ah-n { padding-top: 8px; font-size: 12px; }
+  .ah-n b { font-size: 16px; }
+  .ah-acts { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .ah-go { height: 40px; padding-inline: 10px 4px; border-radius: 12px; font-size: 13px; }
+  .ah-go .i { width: 30px; height: 30px; padding: 7.5px; }
+  .ah-alt { height: 36px; border-radius: 12px; font-size: 13px; }
+  .ah-note { align-items: flex-start; gap: 10px; padding: 12px 14px; font-size: 13.5px; }
+  .ah-pro { padding-bottom: 70px; }
+  .ah-pro-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 18px; border-radius: 24px; text-align: center; justify-items: center; }
+  .ah-pro-ic { width: 84px; height: 84px; border-radius: 24px; }
+  .ah-pro-ic img { width: 64px; height: 64px; }
+  .ah-pro-txt p { font-size: 15px; }
+  .ah-pro-acts { flex-direction: column; width: 100%; }
+  .ah-pro-acts .ah-btn { flex: none; width: 100%; }
+}
+@media (max-width: 360px) {
+  .ah-go { justify-content: center; }
+  .ah-go .i { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-card.is-show { animation: none; }
+  .ah-art-a, .ah-art-b, .ah-pro-ic img { animation: none; }
+  .ah-card, .ah-chip, .ah-go .i, .ah-ph img, .ah-btn-ar { transition: none; }
+}
+
+/* =========================================================
+   Nothing runs past the screen edge: the specialties wrap on tablets,
+   and sit in a 2-column grid on phones ("all" across the top).
+   ========================================================= */
+@media (max-width: 900px) {
+  .ah-chips { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
+}
+@media (max-width: 640px) {
+  .ah-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ah-chips > :first-child { grid-column: 1 / -1; }
+  .ah-chip { width: 100%; min-width: 0; height: auto; min-height: 46px; padding: 5px 6px; gap: 7px; border-radius: 16px; font-size: 13px; line-height: 1.35; white-space: normal; text-align: start; }
+  .ah-chip > span:not(.ah-chip-ic) { flex: 1; min-width: 0; }
+  .ah-chip-ic { width: 32px; height: 32px; }
+  .ah-chip-ic img { width: 24px; height: 24px; }
+  .ah-chip em { min-width: 24px; height: 22px; padding: 0 6px; font-size: 11.5px; }
+}

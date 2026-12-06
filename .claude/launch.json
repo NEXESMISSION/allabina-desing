@@ -1,0 +1,70 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "allabina",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5500"
+      ],
+      "port": 5500
+    },
+    {
+      "name": "presentations",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5520"
+      ],
+      "port": 5520,
+      "autoPort": false
+    },
+    {
+      "name": "catalogue",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5530"
+      ],
+      "port": 5530,
+      "autoPort": false
+    },
+    {
+      "name": "choix",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5531"
+      ],
+      "port": 5531,
+      "autoPort": false
+    },
+    {
+      "name": "etapes",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5532"
+      ],
+      "port": 5532,
+      "autoPort": false
+    },
+    {
+      "name": "pro",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5533"
+      ],
+      "port": 5533,
+      "autoPort": false
+    }
+  ]
+}
