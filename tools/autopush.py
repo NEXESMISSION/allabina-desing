@@ -166,6 +166,14 @@ def commit_and_push(reason):
     return True, f'pushed {len(files)} changed file(s)' if files else 'pushed earlier commits'
 
 
+def record(ok, what):
+    """Remember the last real save (or failure) for the in-app notices; a check that found nothing new
+    must not hide the save before it."""
+    if ok and what.startswith('nothing'):
+        return
+    update_state(lambda st: st.update(last={'ok': ok, 'what': what, 't': time.time(), 'seen': False}))
+
+
 def push_when_quiet():
     """Background job: wait until nobody works and no file changed for a while, then save."""
     try:
@@ -195,7 +203,7 @@ def push_when_quiet():
             time.sleep(min(10, QUIET - quiet_for + 1))
         ok, what = commit_and_push('all sessions finished')
         log(('OK   ' if ok else 'FAIL ') + what)
-        update_state(lambda st: st.update(last={'ok': ok, 'what': what, 't': time.time(), 'seen': False}))
+        record(ok, what)
         return 0
     finally:
         try:
@@ -297,6 +305,7 @@ def main(argv):
     elif '--now' in argv:
         ok, what = commit_and_push('saved by hand')
         log(('OK   ' if ok else 'FAIL ') + what)
+        record(ok, what)
         print(what)
         return 0 if ok else 1
     else:
