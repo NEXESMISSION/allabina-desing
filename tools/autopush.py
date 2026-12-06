@@ -229,8 +229,8 @@ def mark(sid, busy):
         ss = st.setdefault('sessions', {})
         if busy is None:
             ss.pop(sid, None)
-        else:
-            ss[sid] = {'busy': busy, 't': now}
+        else:  # keep what else is stored for the session (e.g. which save it was already told about)
+            ss.setdefault(sid, {}).update(busy=busy, t=now)
         for k in [k for k, v in ss.items() if now - v.get('t', 0) > 7 * 86400]:
             del ss[k]
     return update_state(fn)
@@ -263,9 +263,29 @@ def status():
     print('key found' if token() else f'NO KEY: set the {TOKEN_VAR} user variable')
 
 
+def tell_last_save(sid):
+    """On the person's next message, say once per session that the site was saved to GitHub."""
+    told = {}
+
+    def fn(st):
+        last, s = st.get('last') or {}, st.get('sessions', {}).get(sid)
+        if last.get('ok') and s is not None and last.get('t', 0) > s.get('told', 0) \
+                and not last.get('what', '').startswith('nothing'):
+            told['msg'] = (f'Saved to GitHub at {datetime.fromtimestamp(last["t"]):%H:%M}: {last["what"]} '
+                           '(github.com/NEXESMISSION/allabina-desing/commits/main)')
+            s['told'] = last['t']
+    update_state(fn)
+    if told:
+        print(json.dumps({'systemMessage': told['msg']}))
+
+
 def main(argv):
     if '--busy' in argv:
-        mark(hook_event().get('session_id') or '-', True)
+        ev = hook_event()
+        sid = ev.get('session_id') or '-'
+        mark(sid, True)
+        if ev.get('hook_event_name') == 'UserPromptSubmit':
+            tell_last_save(sid)
     elif '--idle' in argv:
         return on_idle(hook_event())
     elif '--gone' in argv:
