@@ -175,7 +175,7 @@
     const tiles = A.works.slice(0, 3).map(([f, cap], i) => `
       <button class="aq-tile${i === 0 ? ' aq-tile--big' : ''}" type="button" data-gallery="works" data-index="${i}" style="--k:${i}" aria-label="${esc(cap)}">
         ${pic({ k: 'api', kind: 'partner', id: f }, { sizes: i === 0 ? '(max-width: 980px) 92vw, 560px' : '(max-width: 980px) 45vw, 270px', ws: i === 0 ? [640, 960, 1280] : [320, 640], eager: true, alt: cap })}
-        <span class="aq-cap">${esc(cap)}</span>${i === 2 && A.works.length > 3 ? `<span class="aq-more">+${A.works.length - 3}</span>` : ''}
+        <span class="aq-cap">${esc(cap)}</span>${i === 2 && A.works.length > 3 ? `<span class="aq-more" dir="ltr">+${A.works.length - 3}</span>` : ''}
       </button>`).join('');
     const d0 = designs[0];
     mosaic.innerHTML = `${tiles}
@@ -303,8 +303,13 @@
     <li style="--k:${i}"><a href="architectes.html?sp=${k}">
       ${pic(SPEC[k].ph, { sizes: '(max-width: 760px) 46vw, 290px', alt: '' })}
       <span class="aq-spec-t"><span class="aq-cap-ic">${ICON(SPEC[k].ic, 26)}</span>${SPEC[k].t}</span>
-      <small>معماريين آخرين في ${SPEC[k].t}${ARROW}</small>
-    </a></li>`).join('');
+      <small>معماريين آخرين<span class="aq-spec-in">&nbsp;في ${SPEC[k].t}</span>${ARROW}</small>
+    </a></li>`).join('') + (A.sp.length % 2 ? `
+    <li class="aq-spec-cta" style="--k:${A.sp.length}"><a href="#ask" data-ask>
+      ${ICON('headset', 64)}
+      <b>مشروعك موش هوني؟</b>
+      <small>إسألو، يقلّك إذا يخدمو${ARROW}</small>
+    </a></li>` : '');
 
   /* ---------- where ---------- */
   const [la, lo] = CITY[A.city] || CITY['صفاقس'];

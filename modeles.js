@@ -46,9 +46,9 @@
     {"s": "maison-70","t": "أوّل دار: صغيرة وتكفي","a": "مكتب القوس للعمارة","p": "frn-0027","m2": 70,"ty": "dar","fl": 1,"bd": 1,"bt": 1,"d": "بداية على قدّها: غرفة، صالون، كوجينة محلولة فيها طاولة، بيت بانو وتراس مغطّى على الواجهة.","img": ["783969bf-907f-4360-9eb3-29b4d9d60db0","b99139b5-6154-4ccd-a224-89e726491532","5b32c703-55b4-493e-8061-613518b0857f","a307cdf1-ebf4-4305-b13b-f55c8eeb1123"],"c": [[36847,46263],[58087,72930]]}
   ];
   const ARCHS = [
-    { id: 'frn-0025', n: 'مكتب الدار للعمارة', does: 'فيلات · ديار فردية · ترميم وتوسعة', cover: 'fbfc710b-f323-4d90-a6a7-a730ce6afb02', logo: 'd0c673d4-93d0-4a59-9a76-8679b99ceedb', href: 'partenaire.html?id=frn-0025' },
-    { id: 'frn-0026', n: 'مكتب العمران للعمارة', does: 'عمارات · مصحّات وعيادات · محلّات ومكاتب', cover: '269e51d5-758b-4813-add3-01bb312f9a20', logo: '89f416a7-4aba-4487-a9f2-c95ba0568b19', href: 'https://www.allabina.site/ar/partenaires/frn-0026#works' },
-    { id: 'frn-0027', n: 'مكتب القوس للعمارة', does: 'ديار فردية · نزل وسياحة · ترميم وتوسعة', cover: '60c29dcb-a4b1-47c6-8334-cba7d6a38518', logo: 'c24ae47a-1c5f-49e5-9507-d8e32cfe911f', href: 'https://www.allabina.site/ar/partenaires/frn-0027#works' },
+    { id: 'frn-0025', n: 'مكتب الدار للعمارة', does: 'فيلات · ديار فردية · ترميم وتوسعة', cover: 'fbfc710b-f323-4d90-a6a7-a730ce6afb02', logo: 'd0c673d4-93d0-4a59-9a76-8679b99ceedb', href: 'architecte.html?id=frn-0025#works' },
+    { id: 'frn-0026', n: 'مكتب العمران للعمارة', does: 'عمارات · مصحّات وعيادات · محلّات ومكاتب', cover: '269e51d5-758b-4813-add3-01bb312f9a20', logo: '89f416a7-4aba-4487-a9f2-c95ba0568b19', href: 'architecte.html?id=frn-0026#works' },
+    { id: 'frn-0027', n: 'مكتب القوس للعمارة', does: 'ديار فردية · نزل وسياحة · ترميم وتوسعة', cover: '60c29dcb-a4b1-47c6-8334-cba7d6a38518', logo: 'c24ae47a-1c5f-49e5-9507-d8e32cfe911f', href: 'architecte.html?id=frn-0027#works' },
   ];
   const TYPES = { villa: 'فيلا', dar: 'دار', duplex: 'دوبلكس', appart: 'شقّة' };
   const SIZES = [

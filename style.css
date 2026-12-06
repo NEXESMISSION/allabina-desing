@@ -455,7 +455,7 @@ a:is(:hover, :focus-visible) > .arrow-swap > svg + svg { transform: none; }
 .hs-bar i { position: relative; display: block; width: 100%; height: 3px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .18); transition: background-color .2s; }
 .hs-bar i::after { content: ""; position: absolute; inset: 0; background: var(--yellow); transform: scaleX(0); transform-origin: right; }
 .hs-bar.is-done i::after { transform: none; }
-.hs-bar.is-on i::after { animation: fillBar var(--slide-ms, 3200ms) linear both; }
+.hs-bar.is-on i::after { animation: fillBar var(--slide-ms, 2600ms) linear both; } /* time per photo (the bricks take ≈1.3s of it) */
 .hero-slides.is-paused .hs-bar.is-on i::after { animation-play-state: paused; }
 .hs-bar:hover i { background: rgba(255, 255, 255, .34); }
 .hs-cap { width: 9em; flex-shrink: 0; overflow: hidden; white-space: nowrap; font-family: var(--font-head); font-size: 13px; color: #D6DADF; }
@@ -1764,6 +1764,52 @@ html:not(.js) .hw-view { grid-area: auto; visibility: visible; opacity: 1; }
 .anim-ready .lb-how.is-in .hw-trust { opacity: 1; translate: none; }
 .anim-ready .lb-how .hw-screen { opacity: 0; translate: 0 44px; scale: .97; transition: opacity .9s var(--ease-out) .15s, translate 1.1s var(--ease-out) .15s, scale 1.1s var(--ease-out) .15s; }
 .anim-ready .lb-how.is-in .hw-screen { opacity: 1; translate: none; scale: 1; }
+
+/* the step change: a yellow line fills the thread up to the chosen step (a dot runs along it), the chosen icon pops
+   with a ring burst while the others dim, its number and name rise in, its sentence comes in word by word and a light
+   sweeps the card. Tablets and phones: one white card glides from step to step (main.js sets --gx/--gy/--gw/--gh, --p). */
+.hw-thread { position: absolute; z-index: 0; top: 52px; bottom: 52px; inset-inline-start: 51px; width: 2px; pointer-events: none; transition: opacity .6s ease .8s; }
+.hw-thread i { position: absolute; inset-inline: 0; top: 0; height: calc(var(--p, 0) * 100%); border-radius: 2px; background: linear-gradient(180deg, #E2A80F, var(--yellow)); transition: height .9s var(--ease-io), width .9s var(--ease-io); }
+.hw-thread i::after { content: ""; position: absolute; bottom: -5px; inset-inline-start: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(246, 195, 36, .28), 0 0 14px rgba(246, 195, 36, .8); }
+.hw-glide { display: none; }
+.hw-ic::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--yellow); opacity: 0; pointer-events: none; }
+.hw-ic .ic3d { transition: filter .5s, opacity .5s, scale .6s cubic-bezier(.34, 1.56, .64, 1); }
+.hw-tab:not(.is-on) .hw-ic .ic3d { filter: grayscale(.5); opacity: .72; scale: .86; }
+.hw-tab:not(.is-on):hover .hw-ic .ic3d { filter: none; opacity: 1; scale: .94; }
+.hw-w { display: inline-block; }
+.anim-ready .lb-how .hw-thread, .anim-ready .lb-how .hw-glide { opacity: 0; }
+.anim-ready .lb-how.is-in .hw-thread, .anim-ready .lb-how.is-in .hw-glide { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .hw-tab.is-on .hw-ic { animation: hwPop .7s cubic-bezier(.34, 1.56, .64, 1); }
+  .hw-tab.is-on .hw-ic::after { animation: hwBurst .9s ease-out .12s; }
+  .hw-tab.is-on .hw-txt small { animation: hwRise .5s var(--ease-out) both; }
+  .hw-tab.is-on .hw-txt b { animation: hwRise .6s var(--ease-out) .06s both; }
+  .hw-tab.is-on .hw-p .hw-w, .hw-say .hw-w { animation: hwWord .55s var(--ease-out) both; animation-delay: calc(.18s + var(--w, 0) * 40ms); }
+  .hw-tab.is-on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent 40%, rgba(246, 195, 36, .24) 50%, transparent 60%) 0 0 / 300% 100% no-repeat; animation: hwShine 1.2s ease .25s both; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-glide, .hw-thread i { transition: none !important; }
+}
+@keyframes hwPop { 0% { scale: .82; } 55% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes hwBurst { 0% { opacity: .9; scale: 1; } 100% { opacity: 0; scale: 1.75; } }
+@keyframes hwRise { from { opacity: 0; translate: 0 10px; } }
+@keyframes hwWord { from { opacity: 0; translate: 0 .5em; filter: blur(4px); } }
+@keyframes hwShine { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@media (max-width: 1000px) {
+  .hw-thread { top: 51px; bottom: auto; inset-inline: 17%; width: auto; height: 2px; }
+  .hw-thread i { inset-inline: 0 auto; inset-block: 0; height: auto; width: calc(var(--p, 0) * 100%); background: linear-gradient(270deg, #E2A80F, var(--yellow)); }
+  .hw-thread i::after { top: -4px; bottom: auto; inset-inline-start: auto; inset-inline-end: -5px; }
+  .hw.has-glide .hw-glide {
+    display: block; position: absolute; z-index: 0; top: 0; left: 0; width: var(--gw, 0); height: var(--gh, 0); transform: translate(var(--gx, 0), var(--gy, 0));
+    border-radius: 24px; background: #fff; box-shadow: 0 30px 56px -36px rgba(80, 60, 10, .5), 0 0 0 1px rgba(20, 23, 26, .04); pointer-events: none;
+    transition: transform .65s var(--ease-io), width .65s var(--ease-io), height .65s var(--ease-io), opacity .6s ease .6s;
+  }
+  .hw.has-glide .hw-tab.is-on { background: transparent; box-shadow: none; }
+}
+@media (max-width: 640px) {
+  .hw-thread { top: 43px; }
+  .hw.has-glide .hw-glide { border-radius: 20px; }
+}
 
 /* tablets and phones: three tabs in a row, the chosen sentence under them, then the screen */
 @media (max-width: 1000px) {

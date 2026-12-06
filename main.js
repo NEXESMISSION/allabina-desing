@@ -1080,6 +1080,41 @@
   const leftEl = hw.querySelector('[data-hw-left]');
   const doneEl = hw.querySelector('[data-hw-done]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tabsBox = hw.querySelector('.hw-tabs');
+
+  // a sentence as word spans, so the CSS can bring them in one by one
+  const words = (el, text) => {
+    el.textContent = '';
+    text.trim().split(/\s+/).forEach((w, i) => {
+      if (i) el.append(' ');
+      const s = document.createElement('span');
+      s.className = 'hw-w';
+      s.style.setProperty('--w', i);
+      s.textContent = w;
+      el.append(s);
+    });
+  };
+  tabs.forEach((t) => { const p = t.querySelector('.hw-p > span'); if (p) words(p, p.textContent); });
+
+  // the yellow line along the thread, and (tablets and phones) the white card that glides to the chosen step
+  const thread = document.createElement('span');
+  thread.className = 'hw-thread';
+  thread.setAttribute('aria-hidden', 'true');
+  thread.append(document.createElement('i'));
+  const glide = document.createElement('span');
+  glide.className = 'hw-glide';
+  glide.setAttribute('aria-hidden', 'true');
+  tabsBox.prepend(thread, glide);
+  hw.classList.add('has-glide');
+  const place = () => {
+    const k = Math.max(cur, 0);
+    const t = tabs[k];
+    tabsBox.style.setProperty('--gx', `${t.offsetLeft}px`);
+    tabsBox.style.setProperty('--gy', `${t.offsetTop}px`);
+    tabsBox.style.setProperty('--gw', `${t.offsetWidth}px`);
+    tabsBox.style.setProperty('--gh', `${t.offsetHeight}px`);
+    tabsBox.style.setProperty('--p', k / (tabs.length - 1));
+  };
   const nb = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F');
   let cur = -1;
   let timers = [];
@@ -1127,7 +1162,8 @@
     leftEl.hwRun = null;
     leftEl.textContent = nb(6060);
     setDone(4);
-    if (say) say.textContent = tabs[k].querySelector('.hw-p').textContent;
+    if (say) words(say, tabs[k].querySelector('.hw-p').textContent);
+    place();
     if (k === 1) count(costEl, 0, 6900, 1100);
     if (k === 2) {
       timers.push(setTimeout(() => {
@@ -1138,6 +1174,10 @@
     }
     if (focus) tabs[k].focus();
   };
+
+  place();
+  if ('ResizeObserver' in window) new ResizeObserver(place).observe(tabsBox);
+  document.fonts?.ready.then(place);
 
   const sync = () => hw.classList.toggle('is-run', auto && visible && !held);
   const stopAuto = () => { auto = false; hw.classList.remove('is-auto', 'is-run'); };
