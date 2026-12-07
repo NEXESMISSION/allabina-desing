@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورشة الحسبة · الإدارة — اللّبنة للبناء والإعمار</title>
+<meta name="description" content="فضاء الإدارة: القياسات، الكميات، الأسعار والديفي لكلّ مطلب، في شاشة وحدة.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2711%27 fill=%27%2314171A%27/%3E%3Cg transform=%27translate(6 6) scale(.75)%27 fill=%27%23EDB84A%27%3E%3Cpath d=%27M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%276.3%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="admin-metrage.css?v=3">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js?v=30" defer></script>
+<script src="admin-metrage.js?v=2" defer></script>
+</head>
+<body class="am">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <linearGradient id="lg-gold" x1="8" y1="44" x2="42" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7CD5C"/><stop offset=".55" stop-color="#E8B347"/><stop offset="1" stop-color="#C98F2E"/></linearGradient>
+  <symbol id="i-logo" viewBox="0 0 48 48"><path d="M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z" fill="url(#lg-gold)"/><circle cx="24" cy="24" r="6.3" fill="url(#lg-gold)"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M18 6 6 18M6 6l12 12"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="m6 9 6 6 6-6"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M12 5v14M5 12h14"/></g></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><path pathLength="1" d="M12 19V5M6 11l6-6 6 6"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:var(--is,1.75)"><circle pathLength="1" cx="10.5" cy="10.5" r="6.5"/><path pathLength="1" d="m20 20-4.8-4.8"/></g></symbol>
+</svg>
+<a class="skip-link" href="#work">تعدّى للحسبة</a>
+<!-- main.js (the site's shared script, loaded here only for the sheet «ALB_SHEET») expects the public header's parts.
+     The admin frame has its own bar, so these empty, hidden stand-ins keep main.js quiet. Not needed in the app. -->
+<div class="am-stub" hidden aria-hidden="true">
+  <div class="site-header"><div class="nav-links"><span class="nav-pill"></span></div><div class="dd"><button class="dd-btn" type="button" tabindex="-1"></button></div><button class="nav-toggle" type="button" tabindex="-1"></button><div id="mobile-menu"></div></div>
+</div>
+
+<!-- Admin frame (mockup): the real one comes from V4 agent 3's admin kit -->
+<header class="am-top">
+  <a class="am-brand" href="index.html" aria-label="اللّبنة · الرئيسية">
+    <svg class="am-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+    <span>اللّبنة <small>الإدارة</small></span>
+  </a>
+  <nav class="am-crumbs" aria-label="وين أنا">
+    <span>المشاريع</span><span aria-hidden="true">›</span><b>ورشة الحسبة</b>
+  </nav>
+  <span class="am-demo">مثال · بيانات تجريبية</span>
+  <button class="am-reqs-btn" type="button" data-a="reqsSheet" aria-label="المطالب">
+    <img src="icons/ai/addressbook.webp" alt="" width="256" height="256" loading="eager" decoding="async" srcset="icons/ai/addressbook-64.webp 64w, icons/ai/addressbook-128.webp 128w, icons/ai/addressbook-192.webp 192w, icons/ai/addressbook.webp 256w" sizes="28px">
+    <span>المطالب</span> <b data-reqs-count>4</b>
+  </button>
+  <span class="am-me">
+    <img src="icons/ai/avatar.webp" alt="" width="256" height="256" loading="eager" decoding="async" srcset="icons/ai/avatar-64.webp 64w, icons/ai/avatar-128.webp 128w, icons/ai/avatar-192.webp 192w, icons/ai/avatar.webp 256w" sizes="34px">
+    <span>فريق الدراسة</span>
+  </span>
+</header>
+
+<div class="am-shell">
+  <!-- Requests: a compact list on the side; on phones the same list opens in the sheet -->
+  <aside class="am-reqs" aria-labelledby="reqs-t">
+    <div class="am-reqs-head">
+      <h2 id="reqs-t">المطالب <span data-reqs-count>4</span></h2>
+      <button class="am-btn am-btn--mini" type="button" data-a="newReq"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>مطلب</button>
+    </div>
+    <div class="am-reqs-list" data-reqs></div>
+  </aside>
+
+  <main class="am-main" id="work">
+    <section class="am-head" data-head aria-label="المطلب المفتوح"></section>
+
+    <nav class="am-steps" aria-label="مراحل الحسبة" data-steps></nav>
+
+    <div class="am-flags" data-flags></div>
+
+    <section class="am-step" data-panel tabindex="-1" aria-live="polite"></section>
+
+    <div class="am-next" data-next></div>
+  </main>
+</div>
+
+<!-- phones: the running total and the next step stay under the thumb -->
+<div class="am-dock" data-dock></div>
+<div class="am-toast" role="status" aria-live="polite" data-toast hidden></div>
+<button class="to-top" type="button" aria-label="ارجع للفوق"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+</body>
+</html>

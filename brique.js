@@ -6,7 +6,6 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LIVE = 'https://www.allabina.site/ar';
   const WA = 'https://wa.me/21698124111?text=';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nb = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -148,8 +147,8 @@
   };
 
   /* ---------- links that carry the numbers ---------- */
-  const startHref = () => `${LIVE}/citoyen/entrer?next=${encodeURIComponent(
-    `/ar/citoyen/demandes/nouvelle?travaux=construction&surface=${st.s}&budget=${st.cash}&lbina=${st.s}-${st.rate}-${st.cash}-${st.month}`)}`;
+  // the first brick = your house project in the simulator, with your surface (the account comes when you send, never before)
+  const startHref = () => `simulateur.html?kind=construction&area=${st.s}`;
   const waHero = () => WA + encodeURIComponent(
     `السلام، جرّبت حاسبة «لبنة بلبنة»: دار ${st.s} م²، عندي توّا ${nb(st.cash)} د.ت (${calc.covered} لبنات من 20). نحب نبداو.`);
   const waStage = (s) => WA + encodeURIComponent(

@@ -20,6 +20,9 @@ tools/.autopush.log
 *.bak.*
 *.old.*
 
+# Prompts for the app's redesign agents: about the private app, not the design site
+v4-agents/
+
 # Secrets never go to GitHub (the push key lives in the ALLABINA_GITHUB_TOKEN user variable)
 .env
 .env.*

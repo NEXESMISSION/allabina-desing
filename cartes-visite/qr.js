@@ -132,7 +132,7 @@
     const q = make(text), n = q.size + 8;
     let d = '';
     for (let y = 0; y < q.size; y++) for (let x = 0; x < q.size; x++) if (q.dark(x, y)) d += `M${x + 4} ${y + 4}h1v1h-1z`;
-    return `<svg class="qr" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR: ${text}"><path d="${d}"/></svg>`;
+    return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR: ${text}"><path d="${d}"/></svg>`;
   };
   window.ALB_QR = make;
 })();

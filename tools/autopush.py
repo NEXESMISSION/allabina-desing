@@ -96,15 +96,17 @@ def working(st, now=None):
 
 
 def token():
-    t = os.environ.get(TOKEN_VAR)
-    if t:
-        return t.strip()
-    try:  # a process started before the variable was saved does not have it yet: read it from the registry
+    # the saved user variable first: a session started before the key was changed still carries the old
+    # key in its own environment
+    try:
         import winreg
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as k:
-            return str(winreg.QueryValueEx(k, TOKEN_VAR)[0]).strip()
+            t = str(winreg.QueryValueEx(k, TOKEN_VAR)[0]).strip()
+            if t:
+                return t
     except Exception:
-        return ''
+        pass
+    return (os.environ.get(TOKEN_VAR) or '').strip()
 
 
 def git(*args, auth=False, timeout=180):

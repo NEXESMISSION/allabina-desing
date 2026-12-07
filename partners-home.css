@@ -1,0 +1,86 @@
+/* =========================================================
+   Al Labina — landing page, 2nd section «شركاؤنا» (index.html #shuraka). Prefix: pn-
+   Photo-led partner cards: the partner's photo, its logo on the photo's edge, name, trade, city.
+   4 per row on desktop, 2 on phones (6 shown there). Tokens from style.css.
+   ========================================================= */
+.pn { position: relative; padding: 76px 0 72px; background: var(--paper); }
+.pn-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.pn-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-family: var(--font-head); font-weight: 500; font-size: 15px; color: #7A5D00; }
+.pn-kicker span { width: 34px; height: 3px; border-radius: 3px; background: var(--yellow); }
+.pn h2 { font-size: clamp(32px, 3.6vw, 52px); font-weight: 700; line-height: 1.15; }
+.pn-lead { max-width: 58ch; margin-top: 10px; color: var(--muted); font-size: 16.5px; line-height: 1.7; }
+.pn-all {
+  flex: none; display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; border-radius: 999px;
+  border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-family: var(--font-head); font-weight: 600; font-size: 15.5px;
+  transition: background .25s, color .25s;
+}
+.pn-all .i { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+.pn-all:hover { background: var(--ink); color: #fff; }
+.pn-all:hover .i { transform: translateX(-5px); }
+
+.pn-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pn-card {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 22px; background: #fff;
+  border: 1px solid var(--line); color: inherit; text-decoration: none;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+.pn-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #D8D1BF; }
+.pn-card--real { border-color: var(--yellow); box-shadow: inset 0 0 0 1px var(--yellow); }
+.pn-card--real:hover { border-color: var(--yellow); box-shadow: inset 0 0 0 1px var(--yellow), var(--shadow); }
+.pn-ph { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EDE8DC; }
+.pn-ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+.pn-card:hover .pn-ph img { transform: scale(1.05); }
+.pn-flag, .pn-ex {
+  position: absolute; top: 10px; inset-inline-start: 10px; padding: 2px 10px; border-radius: 999px;
+  font-family: var(--font-head); font-size: 12.5px; font-weight: 600; line-height: 1.7;
+}
+.pn-flag { background: var(--yellow); color: var(--ink); }
+.pn-ex { background: rgba(20, 23, 26, .72); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pn-logo {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; margin: -29px 14px 0;
+  overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 0 0 3px #fff, 0 8px 18px -10px rgba(20, 23, 26, .45);
+}
+.pn-logo img { width: 100%; height: 100%; object-fit: contain; }
+.pn-body { display: grid; gap: 2px; padding: 8px 14px 14px; min-width: 0; }
+.pn-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-head); font-weight: 600; font-size: 16.5px; line-height: 1.35; }
+.pn-name--word { font-weight: 700; letter-spacing: .06em; text-align: right; }
+.pn-name--word small { font-size: 12.5px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+.pn-trade, .pn-city { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pn-trade { font-size: 14px; font-weight: 600; }
+.pn-trade img { width: 22px; height: 22px; flex: none; }
+.pn-city { font-size: 13px; color: var(--muted); }
+.pn-city img { width: 16px; height: 16px; flex: none; }
+
+.pn-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 22px; }
+.pn-note { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.pn-note img { width: 26px; height: 26px; flex: none; }
+.pn-note b { font-family: var(--font-head); letter-spacing: .04em; color: var(--ink); }
+.pn-join { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--yellow); padding-bottom: 2px; }
+.pn-join .i { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.pn-join:hover .i { transform: translateX(-4px); }
+
+@media (max-width: 820px) {
+  .pn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pn { padding: 48px 0 44px; }
+  .pn-head { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 20px; }
+  .pn-lead { font-size: 15px; }
+  .pn-all { align-self: flex-start; height: 44px; padding: 0 18px; font-size: 14.5px; }
+  .pn-grid { gap: 10px; }
+  .pn-more { display: none; }
+  .pn-card { border-radius: 16px; }
+  .pn-flag, .pn-ex { top: 7px; inset-inline-start: 7px; padding: 1px 8px; font-size: 11.5px; }
+  .pn-logo { width: 44px; height: 44px; margin: -22px 10px 0; border-radius: 12px; }
+  .pn-body { padding: 6px 10px 10px; }
+  .pn-name { font-size: 14.5px; }
+  .pn-trade { font-size: 12.5px; gap: 5px; }
+  .pn-trade img { width: 18px; height: 18px; }
+  .pn-city { font-size: 12px; }
+  .pn-city img { width: 14px; height: 14px; }
+  .pn-foot { flex-direction: column; align-items: flex-start; margin-top: 16px; }
+  .pn-note { font-size: 13px; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-card, .pn-ph img, .pn-all .i, .pn-join .i { transition: none; }
+}

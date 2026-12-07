@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اللّبنة — كارت فيزيت وفولدر A4 (عرض)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cards.css?v=4">
+<style>
+html, body { background: #2B2E32; }
+.deck { width: 1600px; margin: 0 auto; zoom: var(--k, 1); }
+.slide { position: relative; width: 1600px; height: 900px; overflow: hidden; isolation: isolate; background: var(--bg); }
+.slide + .slide { margin-top: 24px; }
+.slide[hidden] { display: none; }
+.slide[hidden] + .slide { margin-top: 0; }
+.slide .pc { cursor: default; }
+.slide .pcw > .pc:hover { transform: none; }
+.slide figcaption { font-size: 15px; color: var(--mute); }
+.lt { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--ink); color: var(--y); font: 600 18px var(--lat); }
+
+.sl-foot { position: absolute; z-index: 5; inset: auto 64px 30px 64px; display: flex; align-items: center; justify-content: space-between; }
+.sl-foot .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.sl-foot .ring { width: 22px; height: 22px; }
+.sl-foot .pg { font: 500 14px var(--lat); letter-spacing: .14em; color: var(--mute); }
+
+.sl-h { position: absolute; top: 60px; right: 80px; left: 80px; }
+.sl-k { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 600; color: var(--mute); }
+.sl-k small { font: 500 13px var(--lat); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.sl-h h2 { margin-top: 12px; font-size: 48px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+.sl-h h2 small { margin-inline-start: 12px; font: 500 20px var(--lat); color: var(--soft); }
+.sl-sub { margin-top: 8px; font-size: 18px; line-height: 1.7; color: var(--mute); }
+
+/* desk slides */
+.slide--desk { background: #B9B1A6; }
+.panel { position: absolute; z-index: 3; top: 50%; right: 80px; translate: 0 -50%; width: 540px; padding: 40px 42px 38px; border-radius: 32px;
+  background: rgba(251, 250, 247, .86); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 40px 80px -50px rgba(20, 23, 26, .6); }
+.panel .home { font-size: 20px; } .panel .home .ring { width: 30px; height: 30px; }
+.panel .kick { margin-top: 34px; font-size: 15px; } .panel .kick::before { width: 22px; height: 10px; }
+.panel h1 { margin-top: 14px; font-size: 74px; line-height: 1.06; }
+.panel h2 { margin-top: 18px; font-size: 52px; font-weight: 600; line-height: 1.1; }
+.panel h2 small { display: block; margin-top: 8px; text-align: right; font: 500 15px var(--lat); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.panel .lead { margin-top: 18px; font-size: 18px; line-height: 1.8; }
+.dl { display: grid; gap: 10px; margin-top: 26px; padding: 0; list-style: none; }
+.dl li { display: flex; align-items: center; gap: 14px; font-size: 19px; font-weight: 500; }
+.dl li small { font: 500 12px var(--lat); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.ph-h { margin: 24px 0 10px; font-size: 14px; font-weight: 600; color: var(--mute); }
+.panel .pal { gap: 8px 16px; } .panel .pal li { font-size: 14px; gap: 8px; } .panel .pal i { width: 24px; height: 24px; }
+.panel .fin { gap: 8px; } .panel .fin li { padding: 8px 14px; font-size: 14px; }
+
+/* overview */
+.ov { position: absolute; top: 236px; right: 80px; left: 80px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.ov-c { display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: 26px; background: #fff; box-shadow: 0 24px 50px -36px rgba(20, 23, 26, .45); }
+.ov-h { display: flex; align-items: center; gap: 12px; font-size: 21px; }
+.ov-h b { font-weight: 600; } .ov-h small { font: 500 12px var(--lat); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.ov figcaption, .fan figcaption { display: none; }
+.ov-r { display: flex; gap: 18px; align-items: flex-start; }
+.ov-r .pcw { flex: none; width: 150px; }
+.ov-t p { font-size: 15px; line-height: 1.75; color: var(--mute); }
+.ov-t .pal { margin-top: 14px; } .ov-t .pal i { width: 22px; height: 22px; }
+
+/* card and folder slides */
+.cards2 { position: absolute; top: 292px; right: 80px; left: 80px; display: flex; justify-content: center; gap: 64px; }
+.cards2 .pcw { width: 640px; gap: 12px; }
+.cards2 .pc { --rad: 18px; box-shadow: 0 2px 2px rgba(20, 23, 26, .08), 0 40px 60px -34px rgba(20, 23, 26, .55); }
+.folds { position: absolute; top: 262px; right: 64px; left: 64px; display: flex; justify-content: center; align-items: flex-start; gap: 40px; }
+.folds > .pcw { width: 334px; gap: 12px; }
+.folds .spread { width: 668px; }
+.folds .spread .pcw { gap: 12px; }
+.folds .pc { box-shadow: 0 2px 2px rgba(20, 23, 26, .08), 0 40px 60px -34px rgba(20, 23, 26, .55); }
+
+/* last slide */
+.chk { position: absolute; top: 218px; right: 80px; width: 760px; display: grid; padding: 0; list-style: none; }
+.chk li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 17px 0; border-top: 1px solid var(--hair); font-size: 18px; line-height: 1.6; }
+.chk li b { font-weight: 600; }
+.chk li span { color: #3d4145; }
+.next { position: absolute; top: 640px; right: 80px; width: 760px; display: flex; flex-direction: column; gap: 6px; padding: 24px 28px; border-radius: 22px; background: var(--ink); color: #fff; font-size: 18px; line-height: 1.7; }
+.next b { color: var(--y); font-size: 20px; font-weight: 600; }
+.fan { position: absolute; top: 150px; left: 70px; width: 640px; height: 660px; }
+.fan .pcw { position: absolute; width: 440px; }
+.fan .pc { --rad: 14px; box-shadow: 0 2px 2px rgba(20, 23, 26, .1), 0 36px 50px -30px rgba(20, 23, 26, .6); }
+.fan .pcw:nth-child(1) { top: 0; left: 30px; rotate: -6deg; }
+.fan .pcw:nth-child(2) { top: 200px; left: 170px; rotate: 4deg; }
+.fan .pcw:nth-child(3) { top: 395px; left: 40px; rotate: -2deg; }
+</style>
+<script src="qr.js?v=2" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  /* ?slide=N shows that slide alone (used to export the PDF one slide at a time) */
+  const only = Number(new URLSearchParams(location.search).get('slide'));
+  if (only) document.querySelectorAll('.slide').forEach((s, i) => { s.hidden = i + 1 !== only; });
+  const pick = (d, p) => document.querySelector(`[data-pc][data-dir="${d}"][data-part="${p}"]`);
+  document.querySelectorAll('[data-clone]').forEach((slot) => {
+    const [d, p] = slot.dataset.clone.split('-');
+    const src = pick(d, p);
+    if (!src) return;
+    const c = src.cloneNode(true);
+    c.removeAttribute('data-pc');
+    const inner = document.createElement('div');
+    inner.className = 'obj-in';
+    inner.append(c);
+    slot.append(inner);
+  });
+  if (window.ALB_QR) { const svg = window.ALB_QR.svg('https://www.allabina.site'); document.querySelectorAll('[data-qr]').forEach((b) => { b.innerHTML = svg; }); }
+  const fit = () => document.documentElement.style.setProperty('--k', Math.min(1, innerWidth / 1600));
+  fit();
+  addEventListener('resize', fit);
+});
+</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="lg-gold" x1="8" y1="44" x2="42" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7CD5C"/><stop offset=".55" stop-color="#E8B347"/><stop offset="1" stop-color="#C98F2E"/></linearGradient></defs>
+  <symbol id="i-logo" viewBox="0 0 48 48"><path d="M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z" fill="url(#lg-gold)"/><circle cx="24" cy="24" r="6.3" fill="url(#lg-gold)"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 48 48"><path d="M44.86 17A22 22 0 1 0 44.86 31H36.7A14.5 14.5 0 1 1 36.7 17Z" fill="currentColor"/><circle cx="24" cy="24" r="6.3" fill="currentColor"/></symbol>
+</svg>
+<main class="deck">
+<section class="slide slide--desk"><div class="desk" aria-hidden="true"><img class="desk-bg" src="art/m-desk-flat-960.webp" srcset="art/m-desk-flat-960.webp 960w, art/m-desk-flat-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async"><div class="scene"><div class="sc sc--a is-on" data-sc="a"><div class="obj o-sheet" style="--d:0"><div class="sheet"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg><b>اللّبنة</b><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><small dir="ltr">allabina.site · +216 98 124 111</small></div></div><div class="obj o-fold" style="--d:1" data-clone="a-ff"></div><div class="obj o-cb" style="--d:2" data-clone="a-cb"></div><div class="obj o-cf" style="--d:3" data-clone="a-cf"></div></div></div><img class="desk-shade" src="art/m-shade-960.webp" srcset="art/m-shade-960.webp 960w, art/m-shade-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async"></div>
+  <div class="panel">
+    <p class="home"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة</span></p>
+    <p class="kick">هوية الطباعة · ديسمبر 2026</p>
+    <h1>كارت فيزيت<br>وفولدر <span dir="ltr">A4</span></h1>
+    <p class="lead">3 اتّجاهات للطباعة متاع اللّبنة. كل اتّجاه فيه كارت فيزيت وفولدر A4 بجيب، والقطع الكلّ بالقياس الحقيقي.</p>
+    <ul class="dl"><li><span class="lt" dir="ltr">A</span>أسود هادي<small dir="ltr">Noir & or</small></li><li><span class="lt" dir="ltr">B</span>أصفر قوي<small dir="ltr">Jaune plein</small></li><li><span class="lt" dir="ltr">C</span>مجلّة معمار<small dir="ltr">Éditorial</small></li></ul>
+  </div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">01 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h"><p class="sl-k">نظرة عامّة</p><h2>3 اتّجاهات، اختارو واحد</h2>
+    <p class="sl-sub">كل اتّجاه فيه كارت (وجه وظهر) وفولدر A4 بجيب وبلاصة للكارت.</p></header>
+  <div class="ov"><article class="ov-c"><p class="ov-h"><span class="lt" dir="ltr">A</span><b>أسود هادي</b><small dir="ltr">Noir & or</small></p><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="a" data-part="cf"><div class="fc a-cf"><div class="pw pw--arch"><img class="ph" src="art/m-arch-640.webp" srcset="art/m-arch-640.webp 640w, art/m-arch-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <span class="edge" aria-hidden="true"></span>
+      <span class="lg-r"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p></div></div><figcaption></figcaption></figure><div class="ov-r"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="a" data-part="ff"><div class="fc a-ff"><img class="ph ph--arch" data-print-big src="art/m-arch-640.webp" srcset="art/m-arch-640.webp 640w, art/m-arch-1024.webp 1024w" sizes="auto, 300px" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <p class="top"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg><b>اللّبنة</b></p>
+      <h4 class="hl">نبنيو،<br><em>لبنة بلبنة.</em></h4>
+      <p class="foot"><span>مقاولة بناء · صفاقس</span><span dir="ltr">allabina.site</span></p></div></div><figcaption></figcaption></figure><div class="ov-t"><p>أسود مطفي وقوس من الطوب الأسود والأصفر. فخم وهادي، والظهر فاتح ومرتّب كيما جدول.</p><ul class="pal"><li><i style="--c:#14171A"></i></li><li><i style="--c:#EEEAE2"></i></li><li><i style="--c:#F6C324"></i></li></ul></div></div></article><article class="ov-c"><p class="ov-h"><span class="lt" dir="ltr">B</span><b>أصفر قوي</b><small dir="ltr">Jaune plein</small></p><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="b" data-part="cf"><div class="fc b-cf"><div class="pw pw--stairs"><img class="ph" src="art/m-stairs-640.webp" srcset="art/m-stairs-640.webp 640w, art/m-stairs-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <p class="big">اللّبنة</p>
+      <p class="sub"><span>مقاولة بناء · صفاقس</span><i dir="ltr">AL LABINA</i></p></div></div><figcaption></figcaption></figure><div class="ov-r"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="b" data-part="ff"><div class="fc b-ff"><div class="pw pw--stairs"><img class="ph" data-print-big src="art/m-stairs-640.webp" srcset="art/m-stairs-640.webp 640w, art/m-stairs-1024.webp 1024w" sizes="auto, 300px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <p class="big">اللّبنة</p>
+      <p class="hl">نبنيو على قدّ جيبك،<br><b>لبنة بلبنة.</b></p>
+      <p class="url" dir="ltr">allabina.site</p></div></div><figcaption></figcaption></figure><div class="ov-t"><p>أصفر من الحاشية للحاشية، والاسم كبير لدرجة يخرج من الورقة. الطوب يطلع درجة درجة. يتشاف من بعيد.</p><ul class="pal"><li><i style="--c:#F6C324"></i></li><li><i style="--c:#14171A"></i></li><li><i style="--c:#FFFFFF"></i></li></ul></div></div></article><article class="ov-c"><p class="ov-h"><span class="lt" dir="ltr">C</span><b>مجلّة معمار</b><small dir="ltr">Éditorial</small></p><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="c" data-part="cf"><div class="fc c-cf"><img class="ph ph--villa" src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <p class="no" dir="ltr">N°01 — SFAX</p>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p>
+      <p class="tag"><i aria-hidden="true"></i>من المثال للمفتاح</p></div></div><figcaption></figcaption></figure><div class="ov-r"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="c" data-part="ff"><div class="fc c-ff"><p class="no"><span dir="ltr">N°01</span><span>اللّبنة للبناء والإعمار</span></p>
+      <div class="frame"><img class="ph ph--villa" data-print-big src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 300px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <h4 class="hl">دارك، محسوبة<br>قبل ما تتبنى.</h4>
+      <p class="foot"><span>مقاولة بناء · صفاقس</span><span dir="ltr">allabina.site</span></p></div></div><figcaption></figcaption></figure><div class="ov-t"><p>تصويرة معمار وكتابة رقيقة برشا بياض، كيما مجلّة ديكور. للحريف اللي يحبّ الذوق.</p><ul class="pal"><li><i style="--c:#FFFFFF"></i></li><li><i style="--c:#14171A"></i></li><li><i style="--c:#1156AB"></i></li><li><i style="--c:#F6C324"></i></li></ul></div></div></article></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">02 / 12</p></footer></section>
+<section class="slide slide--desk"><div class="desk" aria-hidden="true"><img class="desk-bg" src="art/m-desk-flat-960.webp" srcset="art/m-desk-flat-960.webp 960w, art/m-desk-flat-1600.webp 1600w" sizes="auto, 100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"><div class="scene"><div class="sc sc--a is-on" data-sc="a"><div class="obj o-sheet" style="--d:0"><div class="sheet"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg><b>اللّبنة</b><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><small dir="ltr">allabina.site · +216 98 124 111</small></div></div><div class="obj o-fold" style="--d:1" data-clone="a-ff"></div><div class="obj o-cb" style="--d:2" data-clone="a-cb"></div><div class="obj o-cf" style="--d:3" data-clone="a-cf"></div></div></div><img class="desk-shade" src="art/m-shade-960.webp" srcset="art/m-shade-960.webp 960w, art/m-shade-1600.webp 1600w" sizes="auto, 100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+  <div class="panel">
+    <p class="sl-k"><span class="lt" dir="ltr">A</span>الاتّجاه الأوّل</p>
+    <h2>أسود هادي <small dir="ltr">Noir & or</small></h2>
+    <p class="lead">أسود مطفي وقوس من الطوب الأسود والأصفر. فخم وهادي، والظهر فاتح ومرتّب كيما جدول.</p>
+    <p class="ph-h">الألوان</p><ul class="pal"><li><i style="--c:#14171A"></i><span dir="ltr">#14171A</span></li><li><i style="--c:#EEEAE2"></i><span dir="ltr">#EEEAE2</span></li><li><i style="--c:#F6C324"></i><span dir="ltr">#F6C324</span></li></ul>
+    <p class="ph-h">الورق والتشطيب</p><ul class="fin"><li>Papier noir teinté 450g</li><li>Dorure jaune على الحلقة</li><li>Tranche jaune</li><li>Soft-touch على الفولدر</li></ul>
+  </div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">03 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h"><p class="sl-k"><span class="lt" dir="ltr">A</span>أسود هادي <small dir="ltr">Noir & or</small></p><h2>الكارت <small dir="ltr">85 × 55 mm</small></h2>
+    <p class="sl-sub">الوجه والظهر. الاسم والخطّة والتليفون يتبدّلو لكل واحد، والكود QR يحلّ الموقع.</p></header>
+  <div class="cards2"><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="a" data-part="cf"><div class="fc a-cf"><div class="pw pw--arch"><img class="ph" src="art/m-arch-640.webp" srcset="art/m-arch-640.webp 640w, art/m-arch-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <span class="edge" aria-hidden="true"></span>
+      <span class="lg-r"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p></div></div><figcaption>الوجه</figcaption></figure><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="a" data-part="cb"><div class="fc a-cb"><div class="nm"><b data-f="name">الاسم واللقب</b><span data-f="role">مستشار مشاريع</span><i lang="fr" dir="ltr" data-f="nameFr">Prénom Nom</i></div>
+      <span class="brick" aria-hidden="true"></span>
+      <span class="qr" data-qr></span>
+      <span class="rule" aria-hidden="true"></span>
+      <dl class="kv"><div><dt>هاتف</dt><dd dir="ltr" data-f="tel">+216 98 124 111</dd></div><div><dt>إيمايل</dt><dd dir="ltr" data-f="mail">contact@allabina.site</dd></div><div><dt>الموقع</dt><dd dir="ltr">allabina.site</dd></div><div><dt>العنوان</dt><dd>شارع الهادي نويرة، صفاقس</dd></div></dl></div></div><figcaption>الظهر</figcaption></figure></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">04 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h"><p class="sl-k"><span class="lt" dir="ltr">A</span>أسود هادي <small dir="ltr">Noir & or</small></p><h2>الفولدر <small dir="ltr">A4 · 220 × 310 mm</small></h2>
+    <p class="sl-sub">الغلاف، الظهر، والداخل: «كيفاش نخدمو؟» من جيهة، والجيب بالكارت من الجيهة الأخرى.</p></header>
+  <div class="folds"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="a" data-part="ff"><div class="fc a-ff"><img class="ph ph--arch" data-print-big src="art/m-arch-640.webp" srcset="art/m-arch-640.webp 640w, art/m-arch-1024.webp 1024w" sizes="auto, 300px" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <p class="top"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg><b>اللّبنة</b></p>
+      <h4 class="hl">نبنيو،<br><em>لبنة بلبنة.</em></h4>
+      <p class="foot"><span>مقاولة بناء · صفاقس</span><span dir="ltr">allabina.site</span></p></div></div><figcaption>الغلاف</figcaption></figure><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="a" data-part="fb"><div class="fc a-fb"><span class="lg-c"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg></span>
+      <p class="say">نحسبوها قبل<br>ما نبنيوها.</p>
+      <span class="brick" aria-hidden="true"></span>
+      <div class="cbox"><dl class="kv"><div><dt>هاتف</dt><dd dir="ltr" data-f="tel">+216 98 124 111</dd></div><div><dt>إيمايل</dt><dd dir="ltr" data-f="mail">contact@allabina.site</dd></div><div><dt>الموقع</dt><dd dir="ltr">allabina.site</dd></div><div><dt>العنوان</dt><dd>شارع الهادي نويرة، صفاقس</dd></div></dl><span class="qr" data-qr></span></div></div></div><figcaption>الظهر</figcaption></figure>
+    <div class="spread"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="a" data-part="il"><div class="fc a-il"><h4 class="ih">كيفاش نخدمو؟</h4>
+      <ol class="st"><li><em dir="ltr">01</em><b>اختار المرحلة</b><p>من الأساسات للتشطيب، تبدا من وين تحبّ.</p></li><li><em dir="ltr">02</em><b>اعرف التكلفة</b><p>الكلفة محسوبة بالتفصيل قبل ما نحطّو حتّى لبنة.</p></li><li><em dir="ltr">03</em><b>كمّل على قدّ إمكانياتك</b><p>كل ما توفّر الميزانية، تتقدّم للمرحلة اللي بعدها.</p></li></ol>
+      <div class="nums"><p><em dir="ltr">20</em><span>مرحلة، من الأرض للمفتاح</span></p><p><em dir="ltr">7</em><span>وقفات آمنة: تحبس وين تحبّ</span></p></div></div></div><figcaption>داخل، يمين</figcaption></figure><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="a" data-part="ir"><div class="fc a-ir"><span class="wmk" aria-hidden="true"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg></span>
+      <p class="itag">حطّ هنا الوثائق متاع مشروعك</p><div class="pocket"><div class="slot"><div class="pc pc--card pc--mini"><div class="fc a-cf"><div class="pw pw--arch"><img class="ph" src="art/m-arch-640.webp" srcset="art/m-arch-640.webp 640w, art/m-arch-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <span class="edge" aria-hidden="true"></span>
+      <span class="lg-r"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p></div></div></div><p class="pk-t" dir="ltr">allabina.site</p></div></div></div><figcaption>داخل، يسار: الجيب</figcaption></figure></div></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">05 / 12</p></footer></section>
+<section class="slide slide--desk"><div class="desk" aria-hidden="true"><img class="desk-bg" src="art/m-desk-flat-960.webp" srcset="art/m-desk-flat-960.webp 960w, art/m-desk-flat-1600.webp 1600w" sizes="auto, 100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"><div class="scene"><div class="sc sc--b is-on" data-sc="b"><div class="obj o-sheet" style="--d:0"><div class="sheet"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg><b>اللّبنة</b><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><small dir="ltr">allabina.site · +216 98 124 111</small></div></div><div class="obj o-fold" style="--d:1" data-clone="b-ff"></div><div class="obj o-cb" style="--d:2" data-clone="b-cb"></div><div class="obj o-cf" style="--d:3" data-clone="b-cf"></div></div></div><img class="desk-shade" src="art/m-shade-960.webp" srcset="art/m-shade-960.webp 960w, art/m-shade-1600.webp 1600w" sizes="auto, 100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+  <div class="panel">
+    <p class="sl-k"><span class="lt" dir="ltr">B</span>الاتّجاه الثاني</p>
+    <h2>أصفر قوي <small dir="ltr">Jaune plein</small></h2>
+    <p class="lead">أصفر من الحاشية للحاشية، والاسم كبير لدرجة يخرج من الورقة. الطوب يطلع درجة درجة. يتشاف من بعيد.</p>
+    <p class="ph-h">الألوان</p><ul class="pal"><li><i style="--c:#F6C324"></i><span dir="ltr">#F6C324</span></li><li><i style="--c:#14171A"></i><span dir="ltr">#14171A</span></li><li><i style="--c:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></li></ul>
+    <p class="ph-h">الورق والتشطيب</p><ul class="fin"><li>Couché mat 400g</li><li>Tranche noire</li><li>Encre noire mate</li><li>Pelliculage mat على الفولدر</li></ul>
+  </div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">06 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h"><p class="sl-k"><span class="lt" dir="ltr">B</span>أصفر قوي <small dir="ltr">Jaune plein</small></p><h2>الكارت <small dir="ltr">85 × 55 mm</small></h2>
+    <p class="sl-sub">الوجه والظهر. الاسم والخطّة والتليفون يتبدّلو لكل واحد، والكود QR يحلّ الموقع.</p></header>
+  <div class="cards2"><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="b" data-part="cf"><div class="fc b-cf"><div class="pw pw--stairs"><img class="ph" src="art/m-stairs-640.webp" srcset="art/m-stairs-640.webp 640w, art/m-stairs-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <p class="big">اللّبنة</p>
+      <p class="sub"><span>مقاولة بناء · صفاقس</span><i dir="ltr">AL LABINA</i></p></div></div><figcaption>الوجه</figcaption></figure><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="b" data-part="cb"><div class="fc b-cb"><div class="nm"><b data-f="name">الاسم واللقب</b><span data-f="role">مستشار مشاريع</span><i lang="fr" dir="ltr" data-f="nameFr">Prénom Nom</i></div>
+      <span class="qr" data-qr></span>
+      <dl class="kv"><div><dt>هاتف</dt><dd dir="ltr" data-f="tel">+216 98 124 111</dd></div><div><dt>إيمايل</dt><dd dir="ltr" data-f="mail">contact@allabina.site</dd></div><div><dt>الموقع</dt><dd dir="ltr">allabina.site</dd></div><div><dt>العنوان</dt><dd>شارع الهادي نويرة، صفاقس</dd></div></dl>
+      <div class="lbl"><ol class="bk" aria-label="5 مراحل من 20"><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><span>لبنة بلبنة</span></div></div></div><figcaption>الظهر</figcaption></figure></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">07 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h"><p class="sl-k"><span class="lt" dir="ltr">B</span>أصفر قوي <small dir="ltr">Jaune plein</small></p><h2>الفولدر <small dir="ltr">A4 · 220 × 310 mm</small></h2>
+    <p class="sl-sub">الغلاف، الظهر، والداخل: «كيفاش نخدمو؟» من جيهة، والجيب بالكارت من الجيهة الأخرى.</p></header>
+  <div class="folds"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="b" data-part="ff"><div class="fc b-ff"><div class="pw pw--stairs"><img class="ph" data-print-big src="art/m-stairs-640.webp" srcset="art/m-stairs-640.webp 640w, art/m-stairs-1024.webp 1024w" sizes="auto, 300px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <p class="big">اللّبنة</p>
+      <p class="hl">نبنيو على قدّ جيبك،<br><b>لبنة بلبنة.</b></p>
+      <p class="url" dir="ltr">allabina.site</p></div></div><figcaption>الغلاف</figcaption></figure><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="b" data-part="fb"><div class="fc b-fb"><div class="wall"><ol class="bk" aria-label="5 مراحل من 20"><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
+      <p class="say"><b>لبنة بلبنة</b><span>20 مرحلة و7 وقفات آمنة. كل مرحلة تتخلّص وحدها، كي توفّر.</span></p>
+      <div class="cbox"><dl class="kv"><div><dt>هاتف</dt><dd dir="ltr" data-f="tel">+216 98 124 111</dd></div><div><dt>إيمايل</dt><dd dir="ltr" data-f="mail">contact@allabina.site</dd></div><div><dt>الموقع</dt><dd dir="ltr">allabina.site</dd></div><div><dt>العنوان</dt><dd>شارع الهادي نويرة، صفاقس</dd></div></dl><span class="qr" data-qr></span></div></div></div><figcaption>الظهر</figcaption></figure>
+    <div class="spread"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="b" data-part="il"><div class="fc b-il"><h4 class="ih">كيفاش نخدمو؟</h4>
+      <ol class="st"><li><em dir="ltr">01</em><b>اختار المرحلة</b><p>من الأساسات للتشطيب، تبدا من وين تحبّ.</p></li><li><em dir="ltr">02</em><b>اعرف التكلفة</b><p>الكلفة محسوبة بالتفصيل قبل ما نحطّو حتّى لبنة.</p></li><li><em dir="ltr">03</em><b>كمّل على قدّ إمكانياتك</b><p>كل ما توفّر الميزانية، تتقدّم للمرحلة اللي بعدها.</p></li></ol>
+      <div class="nums"><p><em dir="ltr">20</em><span>مرحلة، من الأرض للمفتاح</span></p><p><em dir="ltr">7</em><span>وقفات آمنة: تحبس وين تحبّ</span></p></div></div></div><figcaption>داخل، يمين</figcaption></figure><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="b" data-part="ir"><div class="fc b-ir"><p class="big">اللّبنة</p>
+      <p class="itag">حطّ هنا الوثائق متاع مشروعك</p><div class="pocket"><div class="slot"><div class="pc pc--card pc--mini"><div class="fc b-cf"><div class="pw pw--stairs"><img class="ph" src="art/m-stairs-640.webp" srcset="art/m-stairs-640.webp 640w, art/m-stairs-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <p class="big">اللّبنة</p>
+      <p class="sub"><span>مقاولة بناء · صفاقس</span><i dir="ltr">AL LABINA</i></p></div></div></div><p class="pk-t" dir="ltr">allabina.site</p></div></div></div><figcaption>داخل، يسار: الجيب</figcaption></figure></div></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">08 / 12</p></footer></section>
+<section class="slide slide--desk"><div class="desk" aria-hidden="true"><img class="desk-bg" src="art/m-desk-flat-960.webp" srcset="art/m-desk-flat-960.webp 960w, art/m-desk-flat-1600.webp 1600w" sizes="auto, 100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"><div class="scene"><div class="sc sc--c is-on" data-sc="c"><div class="obj o-sheet" style="--d:0"><div class="sheet"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg><b>اللّبنة</b><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><small dir="ltr">allabina.site · +216 98 124 111</small></div></div><div class="obj o-fold" style="--d:1" data-clone="c-ff"></div><div class="obj o-cb" style="--d:2" data-clone="c-cb"></div><div class="obj o-cf" style="--d:3" data-clone="c-cf"></div></div></div><img class="desk-shade" src="art/m-shade-960.webp" srcset="art/m-shade-960.webp 960w, art/m-shade-1600.webp 1600w" sizes="auto, 100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+  <div class="panel">
+    <p class="sl-k"><span class="lt" dir="ltr">C</span>الاتّجاه الثالث</p>
+    <h2>مجلّة معمار <small dir="ltr">Éditorial</small></h2>
+    <p class="lead">تصويرة معمار وكتابة رقيقة برشا بياض، كيما مجلّة ديكور. للحريف اللي يحبّ الذوق.</p>
+    <p class="ph-h">الألوان</p><ul class="pal"><li><i style="--c:#FFFFFF"></i><span dir="ltr">#FFFFFF</span></li><li><i style="--c:#14171A"></i><span dir="ltr">#14171A</span></li><li><i style="--c:#1156AB"></i><span dir="ltr">#1156AB</span></li><li><i style="--c:#F6C324"></i><span dir="ltr">#F6C324</span></li></ul>
+    <p class="ph-h">الورق والتشطيب</p><ul class="fin"><li>Papier coton 600g</li><li>Letterpress على الاسم</li><li>Munken 300g للفولدر</li><li>Coins droits</li></ul>
+  </div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">09 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h"><p class="sl-k"><span class="lt" dir="ltr">C</span>مجلّة معمار <small dir="ltr">Éditorial</small></p><h2>الكارت <small dir="ltr">85 × 55 mm</small></h2>
+    <p class="sl-sub">الوجه والظهر. الاسم والخطّة والتليفون يتبدّلو لكل واحد، والكود QR يحلّ الموقع.</p></header>
+  <div class="cards2"><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="c" data-part="cf"><div class="fc c-cf"><img class="ph ph--villa" src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <p class="no" dir="ltr">N°01 — SFAX</p>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p>
+      <p class="tag"><i aria-hidden="true"></i>من المثال للمفتاح</p></div></div><figcaption>الوجه</figcaption></figure><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="c" data-part="cb"><div class="fc c-cb"><div class="nm"><b data-f="name">الاسم واللقب</b><span data-f="role">مستشار مشاريع</span><i lang="fr" dir="ltr" data-f="nameFr">Prénom Nom</i></div>
+      <span class="qr" data-qr></span>
+      <dl class="kv"><div><dt>هاتف</dt><dd dir="ltr" data-f="tel">+216 98 124 111</dd></div><div><dt>إيمايل</dt><dd dir="ltr" data-f="mail">contact@allabina.site</dd></div><div><dt>الموقع</dt><dd dir="ltr">allabina.site</dd></div><div><dt>العنوان</dt><dd>شارع الهادي نويرة، صفاقس</dd></div></dl></div></div><figcaption>الظهر</figcaption></figure></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">10 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h"><p class="sl-k"><span class="lt" dir="ltr">C</span>مجلّة معمار <small dir="ltr">Éditorial</small></p><h2>الفولدر <small dir="ltr">A4 · 220 × 310 mm</small></h2>
+    <p class="sl-sub">الغلاف، الظهر، والداخل: «كيفاش نخدمو؟» من جيهة، والجيب بالكارت من الجيهة الأخرى.</p></header>
+  <div class="folds"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="c" data-part="ff"><div class="fc c-ff"><p class="no"><span dir="ltr">N°01</span><span>اللّبنة للبناء والإعمار</span></p>
+      <div class="frame"><img class="ph ph--villa" data-print-big src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 300px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <h4 class="hl">دارك، محسوبة<br>قبل ما تتبنى.</h4>
+      <p class="foot"><span>مقاولة بناء · صفاقس</span><span dir="ltr">allabina.site</span></p></div></div><figcaption>الغلاف</figcaption></figure><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="c" data-part="fb"><div class="fc c-fb"><div class="crop"><img class="ph ph--villa2" src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 160px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <p class="say">اللّبنة<small>للبناء والإعمار</small></p>
+      <p class="pull"><i aria-hidden="true"></i>من المثال للمفتاح،<br>والكلفة محسوبة قبل ما نبداو.</p>
+      <div class="cbox"><dl class="kv"><div><dt>هاتف</dt><dd dir="ltr" data-f="tel">+216 98 124 111</dd></div><div><dt>إيمايل</dt><dd dir="ltr" data-f="mail">contact@allabina.site</dd></div><div><dt>الموقع</dt><dd dir="ltr">allabina.site</dd></div><div><dt>العنوان</dt><dd>شارع الهادي نويرة، صفاقس</dd></div></dl><span class="qr" data-qr></span></div></div></div><figcaption>الظهر</figcaption></figure>
+    <div class="spread"><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="c" data-part="il"><div class="fc c-il"><h4 class="ih">كيفاش نخدمو؟</h4>
+      <ol class="st"><li><em dir="ltr">01</em><b>اختار المرحلة</b><p>من الأساسات للتشطيب، تبدا من وين تحبّ.</p></li><li><em dir="ltr">02</em><b>اعرف التكلفة</b><p>الكلفة محسوبة بالتفصيل قبل ما نحطّو حتّى لبنة.</p></li><li><em dir="ltr">03</em><b>كمّل على قدّ إمكانياتك</b><p>كل ما توفّر الميزانية، تتقدّم للمرحلة اللي بعدها.</p></li></ol>
+      <div class="nums"><p><em dir="ltr">20</em><span>مرحلة، من الأرض للمفتاح</span></p><p><em dir="ltr">7</em><span>وقفات آمنة: تحبس وين تحبّ</span></p></div></div></div><figcaption>داخل، يمين</figcaption></figure><figure class="pcw pcw--fold"><div class="pc pc--fold" data-pc data-dir="c" data-part="ir"><div class="fc c-ir"><img class="ph ph--villa3" data-print-big src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 300px" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <p class="itag">حطّ هنا الوثائق متاع مشروعك</p><div class="pocket"><div class="slot"><div class="pc pc--card pc--mini"><div class="fc c-cf"><img class="ph ph--villa" src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <p class="no" dir="ltr">N°01 — SFAX</p>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p>
+      <p class="tag"><i aria-hidden="true"></i>من المثال للمفتاح</p></div></div></div><p class="pk-t" dir="ltr">allabina.site</p></div></div></div><figcaption>داخل، يسار: الجيب</figcaption></figure></div></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">11 / 12</p></footer></section>
+<section class="slide">
+  <header class="sl-h sl-h--r"><p class="sl-k">للمطبعة</p><h2>قبل الطباعة</h2></header>
+  <ol class="chk"><li><b>الكارت</b><span><span dir="ltr">85 × 55 mm</span>، وجه وظهر.</span></li><li><b>الفولدر</b><span><span dir="ltr">220 × 310 mm</span> مسكّر، يشدّ ورق A4، بجيب وبلاصة للكارت.</span></li><li><b>الحواشي</b><span>نزيدو <span dir="ltr">3 mm</span> «bleed» على كل جنب.</span></li><li><b>الجيب واللصق</b><span>الـ«gabarit» متاع الجيب ولسانات اللصق نطلبوه من المطبعة، ونركّبو عليه الوجوه.</span></li><li><b>التصاور</b><span>قبل الطباعة النهائية نخدمو نسخة من التصاور بدقّة أعلى.</span></li><li><b>النصوص</b><span>نثبّتو الأسامي والخطط والتليفونات والعنوان.</span></li></ol>
+  <div class="next"><b>الخطوة الجاية</b><span>نختارو اتّجاه (A ولا B ولا C)، ونكمّلو عليه حتّى للملفّات النهائية متاع المطبعة.</span></div>
+  <div class="fan"><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="a" data-part="cf"><div class="fc a-cf"><div class="pw pw--arch"><img class="ph" src="art/m-arch-640.webp" srcset="art/m-arch-640.webp 640w, art/m-arch-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <span class="edge" aria-hidden="true"></span>
+      <span class="lg-r"><svg class="ring" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p></div></div><figcaption></figcaption></figure><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="b" data-part="cf"><div class="fc b-cf"><div class="pw pw--stairs"><img class="ph" src="art/m-stairs-640.webp" srcset="art/m-stairs-640.webp 640w, art/m-stairs-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async"></div>
+      <p class="big">اللّبنة</p>
+      <p class="sub"><span>مقاولة بناء · صفاقس</span><i dir="ltr">AL LABINA</i></p></div></div><figcaption></figcaption></figure><figure class="pcw pcw--card"><div class="pc pc--card" data-pc data-dir="c" data-part="cf"><div class="fc c-cf"><img class="ph ph--villa" src="art/m-villa-640.webp" srcset="art/m-villa-640.webp 640w, art/m-villa-1024.webp 1024w" sizes="auto, 400px" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <p class="no" dir="ltr">N°01 — SFAX</p>
+      <p class="wm"><b>اللّبنة</b><small>للبناء والإعمار</small></p>
+      <p class="tag"><i aria-hidden="true"></i>من المثال للمفتاح</p></div></div><figcaption></figcaption></figure></div><footer class="sl-foot"><p class="brand"><svg class="ring" aria-hidden="true"><use href="#i-ring"/></svg><span>اللّبنة · هوية الطباعة</span></p><p class="pg" dir="ltr">12 / 12</p></footer></section>
+</main>
+</body>
+</html>

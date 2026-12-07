@@ -1,0 +1,190 @@
+/* Al Labina — «حسابي» (compte.html). Filled in by compte.js.
+   Phone: one column in this order: project, team, picks, what happened, other projects, my details, sign out.
+   Desktop (≥ 980px): the project, picks and history on the main side; team, other projects and details beside them. */
+
+.ac { padding: calc(var(--header-h) + 30px) 0 80px; background: var(--paper); }
+.ac-nojs { padding: 40px 0; text-align: center; color: var(--muted); }
+
+/* ---------- hello ---------- */
+.ac-hi { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.ac-av { flex: none; width: 64px; height: 64px; padding: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 12px 26px -16px rgba(20, 23, 26, .45); }
+.ac-kick { margin: 0; font: 500 13px/1.3 var(--font-head); color: #8A6A00; }
+.ac-h1 { margin: 2px 0 0; font: 700 clamp(26px, 3.2vw, 36px)/1.2 var(--font-head); color: var(--ink); }
+.ac-sub { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+
+/* ---------- the two columns ---------- */
+.ac-grid { display: grid; gap: 18px; }
+.ac-col { display: contents; }
+.ac-proj { order: 1; }
+.ac-team { order: 2; }
+.ac-picks { order: 3; }
+.ac-log { order: 4; }
+.ac-others { order: 5; }
+.ac-me { order: 6; }
+.ac-out { order: 7; }
+@media (min-width: 980px) {
+  .ac-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+  .ac-col { display: grid; gap: 22px; }
+  .ac-col--side { position: sticky; top: calc(var(--header-h) + 16px); }
+}
+
+.ac-card { padding: 18px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.ac-card h2, .ac-sec h2 { margin: 0; font: 600 19px/1.3 var(--font-head); color: var(--ink); }
+.ac-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ac-h h2 em { display: inline-grid; place-items: center; min-width: 26px; height: 26px; margin-inline-start: 6px; padding: 0 7px; border-radius: 99px; background: var(--yellow); font: 600 13.5px/1 var(--font-head); font-style: normal; color: var(--ink); vertical-align: 2px; }
+.ac-more {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 4px; border: 0; background: none;
+  font: 500 14.5px/1 var(--font-head); color: #8A6A00; text-decoration: none; cursor: pointer;
+}
+.ac-more .i { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.ac-more:hover .i { transform: translateX(-4px); }
+.ac-more:focus-visible, .ac-out:focus-visible, .ac-pk-x:focus-visible, .ac-round:focus-visible, .ac-wa:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* ---------- your project ---------- */
+.ac-proj { overflow: hidden; border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.ac-ph { position: relative; margin: 0; aspect-ratio: 16 / 10; background: #E9E4D8; }
+.ac-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ac-ph figcaption {
+  position: absolute; inset: auto 0 0; padding: 60px 20px 18px; color: #fff;
+  background: linear-gradient(180deg, rgba(20, 23, 26, 0), rgba(20, 23, 26, .78));
+}
+.ac-ph h2 { margin: 0; font: 700 clamp(24px, 3vw, 34px)/1.2 var(--font-head); text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+.ac-ph p { margin: 4px 0 0; font-size: 15px; color: rgba(255, 255, 255, .9); }
+@media (min-width: 980px) { .ac-ph { aspect-ratio: 16 / 8; } }
+
+.ac-bar { display: flex; gap: 6px; margin: 0; padding: 18px 18px 0; list-style: none; }
+.ac-bar li { flex: 1; height: 8px; border-radius: 99px; background: var(--line); }
+.ac-bar li.is-done { background: var(--ink); }
+.ac-bar li.is-now { background: var(--yellow); box-shadow: 0 0 0 3px rgba(246, 195, 36, .28); }
+.ac-stage { margin: 10px 18px 0; font-size: 15px; color: var(--muted); }
+.ac-stage b { font-family: var(--font-head); font-weight: 600; color: var(--ink); }
+
+.ac-next {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin: 14px; padding: 18px 20px; border-radius: 22px; background: var(--ink); color: #fff;
+}
+.ac-next-k { margin: 0; font: 500 13px/1.3 var(--font-head); color: var(--yellow); }
+.ac-next-t { margin: 3px 0 0; font: 600 clamp(19px, 2.2vw, 23px)/1.3 var(--font-head); }
+.ac-next-s { margin: 4px 0 0; font-size: 14px; color: var(--muted-dark); }
+.ac-next-s b { font-family: var(--font-head); font-weight: 500; color: #fff; }
+.ac-next .btn { flex: none; }
+
+.ac-est { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 20px 18px; }
+.ac-est span { font-size: 14px; color: var(--muted); }
+.ac-est b { font: 700 21px/1.2 var(--font-head); color: var(--ink); }
+.ac-est small { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+
+/* ---------- the team ---------- */
+.ac-team { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.ac-team-av { width: 52px; height: 52px; padding: 6px; border-radius: 50%; background: #FFF4CF; }
+.ac-team-t h2 { font-size: 17px; }
+.ac-team-t p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.ac-team-go { display: flex; align-items: center; gap: 8px; }
+.ac-round { display: grid; place-items: center; width: 48px; height: 48px; padding: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px var(--line); transition: box-shadow .25s, transform .3s var(--ease); }
+.ac-round:hover { box-shadow: 0 0 0 1.5px var(--ink); transform: translateY(-2px); }
+.ac-wa { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 99px; background: #E3F4E8; font: 600 15px/1 var(--font-head); color: #11663A; text-decoration: none; transition: background-color .25s; }
+.ac-wa:hover { background: #D2EEDB; }
+
+/* ---------- my picks ---------- */
+.ac-sec { min-width: 0; }
+.ac-pk, .ac-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .ac-pk, .ac-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .ac-pk, .ac-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ac-pk li { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.ac-pk-ph { display: block; aspect-ratio: 4 / 3; background: #EFEBE2; }
+.ac-pk-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ac-pk-t { padding: 10px 12px 12px; }
+.ac-pk-t h3 { margin: 0; font: 500 14.5px/1.35 var(--font-head); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ac-pk-t h3 a { color: var(--ink); text-decoration: none; }
+.ac-pk-t h3 a:hover { text-decoration: underline; }
+.ac-pk-t p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-pk-t .ac-pk-p { margin-top: 6px; font-size: 13px; color: var(--ink); white-space: normal; }
+.ac-pk-p b { font: 600 15px/1 var(--font-head); }
+.ac-pk-p small { color: var(--muted); }
+.ac-pk-x {
+  position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 34px; height: 34px;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ink); cursor: pointer;
+  box-shadow: 0 4px 14px -6px rgba(20, 23, 26, .5); transition: background-color .2s, transform .3s var(--ease);
+}
+.ac-pk-x .i { width: 16px; height: 16px; }
+.ac-pk-x:hover { background: #fff; transform: scale(1.06); }
+
+.ac-empty { margin: -4px 0 12px; font-size: 15px; color: var(--muted); }
+.ac-doors a { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; color: #fff; text-decoration: none; background: #E9E4D8; }
+.ac-doors img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.ac-doors a:hover img { transform: scale(1.05); }
+.ac-doors span { position: absolute; inset: auto 0 0; padding: 26px 12px 10px; font: 600 15px/1.2 var(--font-head); background: linear-gradient(180deg, rgba(20, 23, 26, 0), rgba(20, 23, 26, .72)); }
+
+/* ---------- what happened ---------- */
+.ac-log h2 { margin-bottom: 6px; }
+.ac-log ol { margin: 0; padding: 0; list-style: none; }
+.ac-log li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 13px 2px; border-bottom: 1px solid var(--line); font-size: 15.5px; color: var(--ink); }
+.ac-log time { font-size: 14px; color: var(--muted); }
+.ac-log small { margin-inline-start: 6px; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- other projects ---------- */
+.ac-others ul { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.ac-others a { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px; border-radius: 16px; color: var(--ink); text-decoration: none; transition: background-color .2s; }
+.ac-others a:hover { background: #F7F4EC; }
+.ac-others img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+.ac-others b { display: block; font: 600 15px/1.3 var(--font-head); }
+.ac-others small { font-size: 13px; color: var(--muted); }
+.ac-others .i { width: 18px; height: 18px; color: var(--muted); }
+
+/* ---------- my details ---------- */
+.ac-me .ac-h { margin-bottom: 6px; }
+.ac-rows { margin: 0; }
+.ac-rows div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ac-rows div:last-child { border-bottom: 0; }
+.ac-rows dt { font-size: 14px; color: var(--muted); }
+.ac-rows dd { margin: 0; font: 500 15px/1.35 var(--font-head); color: var(--ink); text-align: end; min-width: 0; overflow-wrap: anywhere; }
+.ac-none { color: var(--muted); }
+
+.ac-form { display: grid; gap: 12px; }
+.ac-form[hidden] { display: none; }
+.ac-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ac-f { display: grid; gap: 6px; }
+.ac-f span { font: 500 13.5px/1.2 var(--font-head); color: var(--ink); }
+.ac-f small { font-family: var(--font-body); color: var(--muted); }
+.ac-f input, .ac-f select {
+  width: 100%; height: 48px; padding: 0 12px; border: 0; border-radius: 14px; background: #FBFAF7;
+  box-shadow: inset 0 0 0 1.5px var(--line); font: 500 15px/1 var(--font-body); color: var(--ink);
+}
+.ac-f input:focus-visible, .ac-f select:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 4px rgba(246, 195, 36, .38); }
+.ac-f.is-bad input { box-shadow: inset 0 0 0 1.5px #C2352B; }
+.ac-err { margin: 0; min-height: 1em; font-size: 13.5px; color: #B02A20; }
+.ac-err:empty { display: none; }
+.ac-form-go { display: flex; gap: 10px; }
+.ac-form-go .btn { --h: 48px; flex: 1; }
+
+/* ---------- sign out ---------- */
+.ac-out {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px;
+  border: 0; border-radius: 99px; background: none; box-shadow: inset 0 0 0 1.5px var(--line);
+  font: 500 15px/1 var(--font-head); color: var(--muted); cursor: pointer; transition: box-shadow .25s, color .25s;
+}
+.ac-out .i { width: 18px; height: 18px; transform: scaleX(-1); }
+.ac-out:hover { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  .ac { padding-top: calc(var(--header-h) + 18px); }
+  .ac-hi { gap: 12px; margin-bottom: 16px; }
+  .ac-av { width: 54px; height: 54px; padding: 8px; }
+  .ac-ph { aspect-ratio: 4 / 3; }
+  .ac-next { flex-wrap: wrap; padding: 16px; }
+  .ac-next > div { flex: 1 1 60%; }
+  .ac-team { grid-template-columns: auto minmax(0, 1fr); }
+  .ac-team-go { grid-column: 1 / -1; }
+  .ac-team-go .ac-wa { flex: 1; justify-content: center; }
+}
+
+/* a soft arrival, never for people who asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  /* first paint only: compte.js sets data-ready after it, so removing a pick doesn't replay it */
+  .ac-in:not([data-ready]) :is(.ac-hi, .ac-proj, .ac-card, .ac-sec) { animation: acIn .55s var(--ease-out) both; }
+  .ac-in:not([data-ready]) .ac-team { animation-delay: .06s; }
+  .ac-in:not([data-ready]) .ac-picks { animation-delay: .1s; }
+  .ac-in:not([data-ready]) :is(.ac-log, .ac-me) { animation-delay: .14s; }
+  @keyframes acIn { from { opacity: 0; transform: translateY(14px); } }
+}

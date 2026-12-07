@@ -1,4 +1,157 @@
 /* Al Labina — page interactions and motion (no backend, no libraries) */
+
+/* ---------- an image that fails to load (a busy server or network drops one request): ask once more; if it
+   still fails and it is decorative (alt=""), take it out so no broken-image frame shows ---------- */
+(() => {
+  const bust = (u) => u + (u.includes('?') ? '&' : '?') + 'retry=1';
+  const retry = (img) => {
+    if (img.dataset.retried) { if (img.getAttribute('alt') === '') img.classList.add('img-off'); return; }
+    img.dataset.retried = '1';
+    setTimeout(() => {
+      const set = img.getAttribute('srcset');
+      if (set) img.setAttribute('srcset', set.split(',').map((c) => c.trim().replace(/^(\S+)/, (u) => bust(u))).join(', '));
+      const src = img.getAttribute('src');
+      if (src) img.setAttribute('src', bust(src));
+    }, 350);
+  };
+  document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement) retry(e.target); }, true);
+  /* main.js runs after the page is read (defer): catch what already failed before it arrived */
+  /* (an SVG drawn from its viewBox alone can report a width of 0 even when it loaded: those are left alone) */
+  document.querySelectorAll('img[src]').forEach((img) => {
+    if (img.complete && !img.naturalWidth && !/\.svg(\?|#|$)|^data:/.test(img.currentSrc || img.src)) retry(img);
+  });
+})();
+
+/* ---------- your account (front end only for now; API: a real session) ----------
+   auth.js keeps the signed-in account in localStorage 'alb-account' = { first, last, phone, email, wilaya, at }.
+   While it is there, every page shows it instead of «دخول»:
+   - the header chip shows your avatar and first name;
+   - the phone menu's «دخول» becomes the same chip, and «أنشئ حسابك» hides;
+   - the footer shows «حسابي» and «اخرج».
+   The chip opens your account in the sheet: who you are, your project, «اخرج». «اخرج» clears it.
+   window.ALB_ACCOUNT: get(), signOut(), project() (the simulation you left open, see wizard.js).
+   The way back into that project: «ابدأ مشروعك» in the header, in the phone menu, and the basket's buttons
+   ([data-continue] on choix.html and catalogue.html) become «كمّل مشروعك» → simulateur.html?kind=…&etape=send
+   (the last step, where your picks are listed); [data-continue-t] notes say so. */
+(() => {
+  const KEY = 'alb-account';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // localStorage = «خلّيني داخل في الجهاز هذا» (kept); sessionStorage = this tab only
+  const get = () => { try { const a = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY)); return a && (a.phone || a.email) ? a : null; } catch (e) { return null; } };
+  const tel = (d) => (d ? `${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}` : '');
+  const av = (px, load = 'lazy') => `<img class="ic3d" src="icons/ai/avatar.webp" alt="" width="256" height="256" loading="${load}" decoding="async" srcset="icons/ai/avatar-64.webp 64w, icons/ai/avatar-128.webp 128w, icons/ai/avatar-192.webp 192w, icons/ai/avatar.webp 256w" sizes="${px}px">`;
+  const KINDS = { construction: 'بناء دار', cloture: 'سور', amenagement: 'تهيئة محلّ' }; // wizard.js KINDS
+  const TYPES = { immeuble: 'عمارة', usine: 'مصنع', extension: 'توسعة', existant: 'بناء موجود' }; // wizard.js DEVIS
+  /* the project you left open (wizard.js keeps it in localStorage: 'alb-sim-<kind>' for the simulator,
+     'alb-devis-<type>' for a quote on plan), the newest first */
+  const project = () => {
+    let best = null;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const m = /^alb-(sim|devis)-([\w-]+)$/.exec(localStorage.key(i) || '');
+        if (!m) continue;
+        const v = JSON.parse(localStorage.getItem(m[0]));
+        const used = v && v.view && v.view !== 'done' && (v.touched || v.reached >= 1); // opened and left untouched: no project yet
+        if (used && (!best || (v.t || 0) > best.t)) best = { mode: m[1], kind: m[2], t: v.t || 0, view: v.view, name: (m[1] === 'sim' ? KINDS : TYPES)[m[2]] || '' };
+      }
+    } catch (e) { /* no storage */ }
+    return best;
+  };
+  /* its address: at a step (?etape=send), or where you left it */
+  const projUrl = (p, view) => `${p.mode === 'devis' ? 'devis' : 'simulateur'}.html?${p.mode === 'devis' ? 'type' : 'kind'}=${encodeURIComponent(p.kind)}${view && view !== 'data' ? `&etape=${view}` : ''}`;
+
+  /* swap a link for its signed-in version and back; the page's own markup is kept for the way back */
+  const morph = (el, on, html, act, label) => {
+    if (!el) return;
+    if (!el.dataset.was) el.dataset.was = JSON.stringify({ h: el.innerHTML, href: el.getAttribute('href') || '' });
+    const was = JSON.parse(el.dataset.was);
+    if (on) {
+      el.innerHTML = html;
+      el.dataset.acct = act;
+      if (label) el.setAttribute('aria-label', label); else el.removeAttribute('aria-label');
+      if (act === 'open') { // «حسابي» is a page (compte.html), a plain link
+        el.setAttribute('href', 'compte.html');
+        ['role', 'aria-haspopup'].forEach((n) => el.removeAttribute(n));
+      } else { // «اخرج» signs out where you are
+        el.setAttribute('href', '#compte');
+        el.setAttribute('role', 'button');
+      }
+    } else {
+      el.innerHTML = was.h;
+      el.setAttribute('href', was.href);
+      ['role', 'aria-label', 'aria-haspopup', 'data-acct'].forEach((n) => el.removeAttribute(n));
+    }
+    el.classList.toggle('is-me', on && act === 'open');
+  };
+
+  const paint = () => {
+    const a = get();
+    const on = !!a;
+    const first = a ? (a.first || 'حسابي') : '';
+    const label = a ? `حسابك: ${[a.first, a.last].filter(Boolean).join(' ') || tel(a.phone) || a.email}` : '';
+    document.documentElement.classList.toggle('is-signed', on);
+    document.querySelectorAll('.site-header .nu-login').forEach((el) => morph(el, on, `<span class="nu-av">${av(22, 'eager')}</span><span>${esc(first)}</span>`, 'open', label));
+    document.querySelectorAll('#mobile-menu .mm-actions a[href="connexion.html"], #mobile-menu .mm-actions [data-acct]').forEach((el) => morph(el, on, `<span class="mm-dot">${av(24)}</span><span>${esc(first)}</span>`, 'open', label));
+    document.querySelectorAll('#mobile-menu .mm-meta a[href="inscription.html"]').forEach((el) => { el.hidden = on; });
+    document.querySelectorAll('.site-footer a[href="connexion.html"], .site-footer [data-acct="open"]').forEach((el) => morph(el, on, 'حسابي', 'open'));
+    document.querySelectorAll('.site-footer a[href="inscription.html"], .site-footer [data-acct="out"]').forEach((el) => morph(el, on, 'اخرج', 'out'));
+    document.querySelectorAll('.ch-saved a[href*="connexion"]').forEach((el) => { el.hidden = on; }); // «عندي حساب» under the basket
+  };
+
+  /* «ابدأ مشروعك» ↔ «كمّل مشروعك» */
+  const swapText = (el, to) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (/ابدأ مشروعك|كمّل مشروعك/.test(n.nodeValue)) { n.nodeValue = n.nodeValue.replace(/ابدأ مشروعك|كمّل مشروعك/, to); return; }
+    }
+  };
+  const paintGo = () => {
+    const p = project();
+    document.querySelectorAll('[data-continue], .site-header .nav-cta, #mobile-menu .mm-actions .btn-primary').forEach((a) => {
+      if (a.dataset.goWas == null) a.dataset.goWas = a.getAttribute('href') || 'commencer.html';
+      a.setAttribute('href', p ? projUrl(p, 'send') : a.dataset.goWas);
+      swapText(a, p ? 'كمّل مشروعك' : 'ابدأ مشروعك');
+      a.classList.toggle('is-continue', !!p);
+    });
+    // a button that keeps its own words (the home hero's «احكيلنا على مشروعك») still lands on the open project, where you left it
+    document.querySelectorAll('[data-resume]').forEach((a) => {
+      if (a.dataset.goWas == null) a.dataset.goWas = a.getAttribute('href') || 'commencer.html';
+      a.setAttribute('href', p ? projUrl(p, p.view) : a.dataset.goWas);
+    });
+    document.querySelectorAll('[data-continue-t]').forEach((t) => {
+      if (t.dataset.was == null) t.dataset.was = t.textContent;
+      t.textContent = p ? `عندك مشروع مفتوح${p.name ? ` (${p.name})` : ''}: كمّل للخطوة الأخيرة، واختياراتك تتزاد عليه.` : t.dataset.was;
+    });
+  };
+
+  const signOut = () => {
+    try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    paint();
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-acct]');
+    if (!t || e.button !== 0 || t.dataset.acct !== 'out') return; // «حسابي» is a normal link to compte.html
+    e.preventDefault();
+    e.stopPropagation();
+    signOut();
+    if (window.ALB_SHEET && window.ALB_SHEET.isOpen) window.ALB_SHEET.close();
+  }, true);
+
+  /* another tab signs in or out, or saves a simulation: follow it */
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY || e.key === null) paint();
+    if (e.key === null || /^alb-(sim|devis)-/.test(e.key || '')) paintGo();
+  });
+  window.addEventListener('alb-project', paintGo); // the simulator saved in this tab
+  /* back to this page from the history: the account or the project may have changed meanwhile */
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { paint(); paintGo(); } });
+
+  window.ALB_ACCOUNT = { get, signOut, project };
+  paint();
+  paintGo();
+})();
+
 (() => {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -806,7 +959,7 @@
 (() => {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SIDE = /(?:^|\/)(partenaires|partenaire|choix|realisations|publicite|brique-par-brique|presentation|etapes)\.html$/;
+  const SIDE = /(?:^|\/)(partenaires|partenaire|choix|realisations|publicite|brique-par-brique|presentation|etapes|conditions|confidentialite)\.html$/;
   const FLOW = /(?:^|\/)(simulateur|devis|commencer|choix|brique-par-brique)\.html$/;
   const TOP = /(?:^|\/)(index|commencer|simulateur|devis)\.html$/; // inside the sheet, these leave it
   const params = new URLSearchParams(location.search);
@@ -831,10 +984,11 @@
       const url = new URL(a.href, location.href);
       if (!/^https?:$/.test(url.protocol)) return; // tel:, mailto:
       if (!sameOrigin(url)) { a.target = '_blank'; a.rel = 'noopener'; return; }
-      // a link back to the page under the sheet (e.g. «ارجع لتقديرك») just closes the sheet
+      // a link back to the page under the sheet (e.g. «ارجع لتقديرك», «كمّل مشروعك») closes the sheet;
+      // the page under it then moves to the step the link names (?etape=send), see 'alb-sheet-to' below
       let under = '';
       try { under = window.parent.location.pathname; } catch (err) { /* not ours */ }
-      if (url.pathname === under) { e.preventDefault(); window.parent.postMessage({ alb: 'sheet-close' }, location.origin); return; }
+      if (url.pathname === under) { e.preventDefault(); window.parent.postMessage({ alb: 'sheet-close', to: url.search }, location.origin); return; }
       if (TOP.test(url.pathname)) { a.target = '_top'; return; }
       url.searchParams.set('embed', '1');
       a.href = url.href;
@@ -1020,7 +1174,16 @@
     if (open && pushed) { pushed = false; teardown(); }
   });
   window.addEventListener('message', (e) => {
-    if (e.origin === location.origin && e.data && e.data.alb === 'sheet-close') close();
+    if (e.origin !== location.origin || !e.data || e.data.alb !== 'sheet-close') return;
+    const to = typeof e.data.to === 'string' ? e.data.to : null;
+    const wasPushed = pushed;
+    close();
+    if (to == null || to === location.search) return;
+    // the page may move there itself (wizard.js: same project → that step, no reload); otherwise load it
+    const land = () => {
+      if (window.dispatchEvent(new CustomEvent('alb-sheet-to', { detail: to, cancelable: true }))) location.assign(location.pathname + to);
+    };
+    if (wasPushed) window.addEventListener('popstate', land, { once: true }); else land();
   });
 
   const api = {
@@ -1075,26 +1238,11 @@
   const tabs = [...hw.querySelectorAll('[data-hw-tab]')];
   const views = [...hw.querySelectorAll('[data-hw-view]')];
   const screen = hw.querySelector('[data-hw-screen]');
-  const say = hw.querySelector('[data-hw-say]');
   const costEl = hw.querySelector('[data-hw-cost]');
   const leftEl = hw.querySelector('[data-hw-left]');
   const doneEl = hw.querySelector('[data-hw-done]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tabsBox = hw.querySelector('.hw-tabs');
-
-  // a sentence as word spans, so the CSS can bring them in one by one
-  const words = (el, text) => {
-    el.textContent = '';
-    text.trim().split(/\s+/).forEach((w, i) => {
-      if (i) el.append(' ');
-      const s = document.createElement('span');
-      s.className = 'hw-w';
-      s.style.setProperty('--w', i);
-      s.textContent = w;
-      el.append(s);
-    });
-  };
-  tabs.forEach((t) => { const p = t.querySelector('.hw-p > span'); if (p) words(p, p.textContent); });
 
   // the yellow line along the thread, and (tablets and phones) the white card that glides to the chosen step
   const thread = document.createElement('span');
@@ -1162,15 +1310,14 @@
     leftEl.hwRun = null;
     leftEl.textContent = nb(6060);
     setDone(4);
-    if (say) words(say, tabs[k].querySelector('.hw-p').textContent);
     place();
-    if (k === 1) count(costEl, 0, 6900, 1100);
+    if (k === 1) count(costEl, 0, 6900, 400);
     if (k === 2) {
       timers.push(setTimeout(() => {
         screen.classList.add('is-paid');
-        count(leftEl, 6060, 6900, 600);
+        count(leftEl, 6060, 6900, 300);
         setDone(5, true);
-      }, reduce ? 0 : 2400));
+      }, reduce ? 0 : 420)); // right after the first beat (≈.36s) ends
     }
     if (focus) tabs[k].focus();
   };

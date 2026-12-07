@@ -1,13 +1,12 @@
-/* Business-card board: your details on every card, the QR code, the hero fan, tilt, flip, zoom and print. */
+/* Print kit: your details on every piece, the QR code, the desk mockup (3 directions), zoom and print. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const phone = matchMedia('(max-width: 640px)');
 
   /* ---------- your details ---------- */
   const KEY = 'alb-card-me';
-  const DEF = { name: 'الاسم واللقب', role: 'مستشار مشاريع', nameFr: 'Prénom Nom', roleFr: 'Conseiller projets', tel: '98 124 111', mail: 'contact@allabina.site', qr: 'site' };
+  const DEF = { name: 'الاسم واللقب', role: 'مستشار مشاريع', nameFr: 'Prénom Nom', tel: '98 124 111', mail: 'contact@allabina.site', qr: 'site' };
   let me = {};
   try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { me = {}; }
   const val = (k) => String(me[k] || '').trim() || DEF[k];
@@ -52,96 +51,94 @@
     });
   }
 
-  /* ---------- hero fan: the six fronts take turns at the front ---------- */
-  const fan = $('[data-fan]');
-  const fronts = $$('.side--f [data-cv]');
-  const cards = fronts.map((cv, i) => {
-    const c = cv.cloneNode(true);
-    c.removeAttribute('data-cv');
-    c.dataset.pos = i;
-    c.addEventListener('click', () => document.getElementById(cv.dataset.go)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }));
-    fan?.append(c);
-    return c;
+  /* ---------- the desk: copies of the real pieces ---------- */
+  const pieceOf = (d, part) => $(`.dir [data-pc][data-dir="${d}"][data-part="${part}"]`);
+  $$('[data-clone]').forEach((slot) => {
+    const [d, part] = slot.dataset.clone.split('-');
+    const src = pieceOf(d, part);
+    if (!src) return;
+    const c = src.cloneNode(true);
+    c.removeAttribute('data-pc');
+    const inner = document.createElement('div');
+    inner.className = 'obj-in';
+    inner.append(c);
+    slot.append(inner);
   });
   paint(false);
 
-  if (fan && !reduce && cards.length) {
-    let timer = 0, seen = true, hover = false;
-    const turn = () => cards.forEach((c) => { c.dataset.pos = (Number(c.dataset.pos) + cards.length - 1) % cards.length; });
-    const run = () => { clearInterval(timer); if (seen && !hover && !document.hidden) timer = setInterval(turn, 2600); };
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(fan);
-    fan.addEventListener('pointerenter', () => { hover = true; run(); });
-    fan.addEventListener('pointerleave', () => { hover = false; run(); });
-    document.addEventListener('visibilitychange', run);
-  }
+  const hero = $('[data-hero]'), scene = $('[data-scene]');
+  const scs = $$('[data-sc]'), tabs = $$('[data-go]');
+  let cur = 'a', auto = !reduce, timer = 0, seen = true;
+  const show = (d) => {
+    cur = d;
+    scs.forEach((s) => s.classList.toggle('is-on', s.dataset.sc === d));
+    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.go === d)));
+  };
+  const order = ['a', 'b', 'c'];
+  const run = () => {
+    clearInterval(timer);
+    if (auto && seen && !document.hidden) timer = setInterval(() => show(order[(order.indexOf(cur) + 1) % order.length]), 5200);
+  };
+  show('a');
+  tabs.forEach((t) => t.addEventListener('click', () => { auto = false; run(); show(t.dataset.go); }));
+  scene?.addEventListener('click', () => document.getElementById(`dir-${cur}`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+  if (hero && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .25 }).observe(hero);
+  document.addEventListener('visibilitychange', run);
+  run();
 
-  /* ---------- cards come in as you scroll ---------- */
-  const ccs = $$('[data-cc]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    ccs.forEach((cc) => io.observe(cc));
-  } else ccs.forEach((cc) => cc.classList.add('is-in'));
-  ccs.forEach((cc, i) => $$('[data-cv]', cc).forEach((cv) => cv.style.setProperty('--sd', `${i * .7 + (cv.closest('.side--b') ? .35 : 0)}s`)));
-
-  /* ---------- tilt with a light that follows the pointer ---------- */
-  if (!reduce && matchMedia('(hover: hover)').matches) {
-    $$('[data-cv], .fan .cv').forEach((cv) => {
-      cv.addEventListener('pointermove', (e) => {
-        if (cv.closest('.fan') && cv.dataset.pos !== '0') return;
-        const r = cv.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        cv.classList.add('is-tilt');
-        cv.style.setProperty('--ry', `${(x - .5) * 16}deg`);
-        cv.style.setProperty('--rx', `${(.5 - y) * 12}deg`);
-        cv.style.setProperty('--gx', `${x * 100}%`);
-        cv.style.setProperty('--gy', `${y * 100}%`);
-        cv.style.setProperty('--go', 1);
-      });
-      cv.addEventListener('pointerleave', () => {
-        cv.classList.remove('is-tilt');
-        cv.style.setProperty('--rx', '0deg'); cv.style.setProperty('--ry', '0deg'); cv.style.setProperty('--go', 0);
-      });
+  /* the objects drift a little with the pointer, each at its own depth */
+  if (!reduce && matchMedia('(hover: hover)').matches && hero && scene) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      scene.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      scene.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
     });
+    hero.addEventListener('pointerleave', () => { scene.style.setProperty('--px', 0); scene.style.setProperty('--py', 0); });
   }
 
-  /* ---------- flip (phones) and zoom (bigger screens) ---------- */
-  const zoom = $('[data-zoom]'), stage = $('[data-zoom-stage]');
-  const openZoom = (cc, back) => {
-    stage.replaceChildren(...$$('[data-cv]', cc).map((cv) => {
-      const c = cv.cloneNode(true);
-      c.removeAttribute('data-cv'); c.removeAttribute('style');
-      return c;
-    }));
-    stage.classList.toggle('is-v', cc.classList.contains('cc--v'));
-    stage.classList.toggle('is-flip', !!back);
+  /* ---------- pieces come in as you scroll ---------- */
+  const dirs = $$('[data-dirsec]');
+  dirs.forEach((s) => $$('.pcw', s).forEach((p, i) => p.style.setProperty('--i', i)));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    dirs.forEach((s) => io.observe(s));
+  } else dirs.forEach((s) => s.classList.add('is-in'));
+
+  /* ---------- zoom: card and cover flip front/back, the inside opens as a spread ---------- */
+  const zoom = $('[data-zoom]'), stage = $('[data-zoom-stage]'), flipBtn = $('[data-zoom-flip]');
+  const PAIRS = { cf: ['cf', 'cb'], cb: ['cf', 'cb'], ff: ['ff', 'fb'], fb: ['ff', 'fb'], il: ['il', 'ir'], ir: ['il', 'ir'] };
+  const openZoom = (pc) => {
+    const { dir: d, part } = pc.dataset;
+    const parts = PAIRS[part];
+    const kind = part[0] === 'c' ? 'card' : part[0] === 'i' ? 'spread' : 'fold';
+    stage.replaceChildren(...parts.map((p) => { const c = pieceOf(d, p).cloneNode(true); c.removeAttribute('data-pc'); return c; }));
+    stage.dataset.kind = kind;
+    stage.classList.toggle('is-flip', kind !== 'spread' && part === parts[1]);
+    flipBtn.hidden = kind === 'spread';
     zoom.showModal();
   };
-  ccs.forEach((cc) => {
-    const pair = $('[data-pair]', cc);
-    $$('[data-cv]', cc).forEach((cv) => cv.addEventListener('click', () => {
-      if (phone.matches) pair.classList.toggle('is-flip');
-      else openZoom(cc, cv.closest('.side--b'));
-    }));
-    $('[data-flip]', cc)?.addEventListener('click', () => pair.classList.toggle('is-flip'));
-  });
-  stage?.addEventListener('click', () => stage.classList.toggle('is-flip'));
-  $('[data-zoom-flip]')?.addEventListener('click', () => stage.classList.toggle('is-flip'));
+  $$('.dir [data-pc]').forEach((pc) => pc.addEventListener('click', () => openZoom(pc)));
+  stage?.addEventListener('click', () => { if (stage.dataset.kind !== 'spread') stage.classList.toggle('is-flip'); });
+  flipBtn?.addEventListener('click', () => stage.classList.toggle('is-flip'));
   $('[data-zoom-close]')?.addEventListener('click', () => zoom.close());
   zoom?.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
 
-  /* ---------- print: the biggest copy of every picture, then one face per page ---------- */
-  const sharp = () => Promise.all($$('.board img').map((im) => {
-    if (im.srcset) { const big = im.srcset.split(',').pop().trim().split(/\s+/)[0]; im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = big; }
+  /* ---------- print: one piece per page ----------
+     A direction's button prints its 6 pieces, and the photos that fill a folder panel (data-print-big) switch to
+     the 1200 px file first. Ctrl+P prints all 3 directions with the pictures as they are: the big files for all 3
+     at once made Chromium's PDF print hang in tests. */
+  const sharp = (id) => Promise.all($$(`#dir-${id} img`).map((im) => {
+    if (im.srcset && im.hasAttribute('data-print-big')) { const big = im.srcset.split(',').pop().trim().split(/\s+/)[0]; im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = big; }
     im.loading = 'eager';
     return im.decode().catch(() => {});
   }));
-  const printOne = async (id) => {
+  const printIt = async (id) => {
     document.body.dataset.printing = id;
-    ccs.forEach((cc) => cc.classList.toggle('is-print', id === 'all' || cc.id === id));
-    await sharp();
+    dirs.forEach((s) => s.classList.toggle('is-print', s.dataset.dirsec === id));
+    await sharp(id);
     window.print();
   };
-  $$('button[data-print]').forEach((b) => b.addEventListener('click', () => printOne(b.dataset.print)));
-  addEventListener('beforeprint', () => { if (!document.body.dataset.printing) { document.body.dataset.printing = 'all'; sharp(); } });
+  $$('button[data-print]').forEach((b) => b.addEventListener('click', () => printIt(b.dataset.print)));
+  addEventListener('beforeprint', () => { if (!document.body.dataset.printing) document.body.dataset.printing = 'all'; });
   addEventListener('afterprint', () => { delete document.body.dataset.printing; });
 })();

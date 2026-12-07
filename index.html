@@ -13,9 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- Photos are optimized copies in /images (AVIF + WebP, several sizes): rebuild them with  python images/build.py -->
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="images/chantier-hero-640.avif 640w, images/chantier-hero-960.avif 960w, images/chantier-hero-1440.avif 1440w, images/chantier-hero-2000.avif 2000w" imagesizes="(max-width: 640px) 160vw, 100vw">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="partners-home.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
-<script src="main.js?v=15" defer></script>
+<script src="main.js?v=30" defer></script>
 </head>
 <body>
 
@@ -197,7 +198,7 @@
       </h1>
       <p class="hero-lead">العقد مع اللّبنة: نتّفقوا معاك على الأشغال والكلفة، وكي تبدا الورشة مسؤول المشروع من فريقنا يتابع التنفيذ ويعلّمك وين وصلنا حتى التسليم.</p>
       <div class="hero-ctas">
-        <a class="btn-hero magnetic" href="commencer.html"><span>احكيلنا على مشروعك</span><span class="arrow-swap" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn-hero magnetic" href="commencer.html" data-resume><span>احكيلنا على مشروعك</span><span class="arrow-swap" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg><svg class="i"><use href="#i-arrow"/></svg></span></a>
         <a class="btn-glass" href="#team">تعرّف على فريقنا</a>
       </div>
 
@@ -248,6 +249,116 @@
   </div>
 </div>
 
+<!-- ============ PARTNERS «شركاؤنا» (2nd section, the owner's order of 7/12/2026): who builds with us.
+     Photos and logos are the partners' own, on the live site (/api/files/partner/…). Only FATISKA is a real partner;
+     the others are Al Labina's sample companies and say «مثال». Built from partners-data.js (see partenaires.html). ============ -->
+<section class="pn" id="shuraka" aria-labelledby="pn-title">
+  <div class="container">
+    <div class="pn-head">
+      <div>
+        <p class="pn-kicker"><span aria-hidden="true"></span>اللي يبنيو معانا</p>
+        <h2 id="pn-title">شركاؤنا</h2>
+        <p class="pn-lead">معماريين، مزوّدين وصنايعية نخدمو معاهم من البلان للمفتاح. شوف خدمتهم وأسوامهم، واطلب منهم مباشرة.</p>
+      </div>
+      <a class="pn-all" href="partenaires.html"><span>كلّ الشركاء</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="pn-grid">
+      <li>
+        <a class="pn-card pn-card--real" href="partenaire.html?id=frn-0032">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/7ae9ada1-c53e-43c0-bc79-4e246a31742f?w=640" srcset="https://www.allabina.site/api/files/partner/7ae9ada1-c53e-43c0-bc79-4e246a31742f?w=320 320w, https://www.allabina.site/api/files/partner/7ae9ada1-c53e-43c0-bc79-4e246a31742f?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-flag">شريك مميّز</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/d6546b01-3536-4946-9bdd-b16070fc7a6c?w=160" srcset="https://www.allabina.site/api/files/partner/d6546b01-3536-4946-9bdd-b16070fc7a6c?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name pn-name--word" lang="en" dir="ltr">FATISKA <small>design</small></b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/palette.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/palette-64.webp 64w, icons/ai/palette-128.webp 128w, icons/ai/palette-192.webp 192w, icons/ai/palette.webp 256w" sizes="auto, 22px">معماري داخلي</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">صفاقس</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="pn-card" href="partenaire.html?id=frn-0025">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/fbfc710b-f323-4d90-a6a7-a730ce6afb02?w=640" srcset="https://www.allabina.site/api/files/partner/fbfc710b-f323-4d90-a6a7-a730ce6afb02?w=320 320w, https://www.allabina.site/api/files/partner/fbfc710b-f323-4d90-a6a7-a730ce6afb02?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-ex">مثال</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/d0c673d4-93d0-4a59-9a76-8679b99ceedb?w=160" srcset="https://www.allabina.site/api/files/partner/d0c673d4-93d0-4a59-9a76-8679b99ceedb?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name">مكتب الدار للعمارة</b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/blueprint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 22px">معماري</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">تونس</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="pn-card" href="partenaire.html?id=frn-0023">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/ed507aed-5e70-423f-8a90-ef9df5dae3fc?w=640" srcset="https://www.allabina.site/api/files/partner/ed507aed-5e70-423f-8a90-ef9df5dae3fc?w=320 320w, https://www.allabina.site/api/files/partner/ed507aed-5e70-423f-8a90-ef9df5dae3fc?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-ex">مثال</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/0f0f61cd-81ba-4919-a9bd-98abc00c06e4?w=160" srcset="https://www.allabina.site/api/files/partner/0f0f61cd-81ba-4919-a9bd-98abc00c06e4?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name">مستودع البلوك</b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/bricks.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/bricks-64.webp 64w, icons/ai/bricks-128.webp 128w, icons/ai/bricks-192.webp 192w, icons/ai/bricks.webp 256w" sizes="auto, 22px">موادّ البناء</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">تونس</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="pn-card" href="partenaire.html?id=frn-0010">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/8b9a3bb4-0fef-401f-800e-6c8710c83db0?w=640" srcset="https://www.allabina.site/api/files/partner/8b9a3bb4-0fef-401f-800e-6c8710c83db0?w=320 320w, https://www.allabina.site/api/files/partner/8b9a3bb4-0fef-401f-800e-6c8710c83db0?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-ex">مثال</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/86cd5c3d-d5cf-4521-94b7-c4137b157641?w=160" srcset="https://www.allabina.site/api/files/partner/86cd5c3d-d5cf-4521-94b7-c4137b157641?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name">أرضيات الرخام</b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/floor.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/floor-64.webp 64w, icons/ai/floor-128.webp 128w, icons/ai/floor-192.webp 192w, icons/ai/floor.webp 256w" sizes="auto, 22px">أرضيات وجليز</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">صفاقس</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="pn-card" href="partenaire.html?id=frn-0015">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/753f4837-9b65-400b-bcd2-eddc404404c1?w=640" srcset="https://www.allabina.site/api/files/partner/753f4837-9b65-400b-bcd2-eddc404404c1?w=320 320w, https://www.allabina.site/api/files/partner/753f4837-9b65-400b-bcd2-eddc404404c1?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-ex">مثال</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/32b55ab7-da02-45b0-876b-04ec7824bd4a?w=160" srcset="https://www.allabina.site/api/files/partner/32b55ab7-da02-45b0-876b-04ec7824bd4a?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name">كوجينة الدار</b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/faucet.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/faucet-64.webp 64w, icons/ai/faucet-128.webp 128w, icons/ai/faucet-192.webp 192w, icons/ai/faucet.webp 256w" sizes="auto, 22px">مطابخ</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">تونس</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="pn-card" href="partenaire.html?id=frn-0002">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/1c1db868-8a69-4098-96af-b46a90e5ec15?w=640" srcset="https://www.allabina.site/api/files/partner/1c1db868-8a69-4098-96af-b46a90e5ec15?w=320 320w, https://www.allabina.site/api/files/partner/1c1db868-8a69-4098-96af-b46a90e5ec15?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-ex">مثال</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/eab68790-554f-4e79-b436-b83cac0533a2?w=160" srcset="https://www.allabina.site/api/files/partner/eab68790-554f-4e79-b436-b83cac0533a2?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name">بيت الأبواب</b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/door.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/door-64.webp 64w, icons/ai/door-128.webp 128w, icons/ai/door-192.webp 192w, icons/ai/door.webp 256w" sizes="auto, 22px">نجارة وأبواب</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">تونس</span>
+          </span>
+        </a>
+      </li>
+      <li class="pn-more">
+        <a class="pn-card" href="partenaire.html?id=frn-0004">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/65287a85-ec7b-4dbb-92d5-62372a6b123e?w=640" srcset="https://www.allabina.site/api/files/partner/65287a85-ec7b-4dbb-92d5-62372a6b123e?w=320 320w, https://www.allabina.site/api/files/partner/65287a85-ec7b-4dbb-92d5-62372a6b123e?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-ex">مثال</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/daeec70e-4cd6-46a1-944d-5c8561028ff5?w=160" srcset="https://www.allabina.site/api/files/partner/daeec70e-4cd6-46a1-944d-5c8561028ff5?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name">ألومنيوم الواجهة</b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/door.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/door-64.webp 64w, icons/ai/door-128.webp 128w, icons/ai/door-192.webp 192w, icons/ai/door.webp 256w" sizes="auto, 22px">ألومنيوم وبروفيلي</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">سوسة</span>
+          </span>
+        </a>
+      </li>
+      <li class="pn-more">
+        <a class="pn-card" href="partenaire.html?id=frn-0021">
+          <span class="pn-ph"><img src="https://www.allabina.site/api/files/partner/9fbd012e-412e-4379-b452-5a67a6bf4f48?w=640" srcset="https://www.allabina.site/api/files/partner/9fbd012e-412e-4379-b452-5a67a6bf4f48?w=320 320w, https://www.allabina.site/api/files/partner/9fbd012e-412e-4379-b452-5a67a6bf4f48?w=640 640w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 820px) calc(50vw - 36px), (max-width: 1240px) calc(25vw - 26px), 284px" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="pn-ex">مثال</span></span>
+          <span class="pn-logo"><img src="https://www.allabina.site/api/files/partner/361ce90d-6186-407a-8c5f-05488320b145?w=160" srcset="https://www.allabina.site/api/files/partner/361ce90d-6186-407a-8c5f-05488320b145?w=320 2x" width="160" height="160" alt="" loading="lazy" decoding="async"></span>
+          <span class="pn-body">
+            <b class="pn-name">جنان الزيتون</b>
+            <span class="pn-trade"><img class="ic3d" src="icons/ai/tree.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/tree-64.webp 64w, icons/ai/tree-128.webp 128w, icons/ai/tree-192.webp 192w, icons/ai/tree.webp 256w" sizes="auto, 22px">حدائق</span>
+            <span class="pn-city"><img class="ic3d" src="icons/ai/pin.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/pin-64.webp 64w, icons/ai/pin-128.webp 128w, icons/ai/pin-192.webp 192w, icons/ai/pin.webp 256w" sizes="auto, 16px">سوسة</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+    <div class="pn-foot">
+      <p class="pn-note"><img class="ic3d" src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 26px"><span><b>FATISKA</b> شريك حقيقي. البقيّة شركات مثال من صنع اللَّبنة، باش تشوف كيفاش تبان شركتك هوني.</span></p>
+      <a class="pn-join" href="pro.html">عندك شركة؟ اعرضها معانا<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PROJECTS: what do you want to do? (bento of photo cards; photos: Unsplash, free licence) ============ -->
 <section class="projects" id="projects" aria-labelledby="projects-title" data-animate>
   <div class="container">
@@ -266,52 +377,51 @@
       <article class="pj-card pj-card--house" style="--i:0">
         <picture class="pj-media">
           <source type="image/avif" srcset="images/proj-house-480.avif 480w, images/proj-house-800.avif 800w, images/proj-house-1200.avif 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 420px">
-          <img class="pj-img" src="images/proj-house-800.webp" srcset="images/proj-house-480.webp 480w, images/proj-house-800.webp 800w, images/proj-house-1200.webp 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 420px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 42% 50%">
+          <img class="pj-img" src="images/proj-house-800.webp" srcset="images/proj-house-480.webp 480w, images/proj-house-800.webp 800w, images/proj-house-1200.webp 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 420px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 58% 50%">
         </picture>
         <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/house.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 60px"></span>
         <span class="pj-num" aria-hidden="true">01</span>
         <div class="pj-body">
           <h3>بناء دار</h3>
-          <p>دار، فيلا أو دوبلكس: الأشغال الكبرى، نصف جاهز، ثمّ اختياراتك.</p>
+          <p>الأشغال الكبرى، نصف جاهز، ثمّ اختياراتك.</p>
           <a class="pj-go" href="simulateur.html?kind=construction" aria-label="ابدأ من هنا: بناء دار">ابدأ من هنا<span class="pj-go-ic"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         </div>
       </article>
       <article class="pj-card pj-card--building" style="--i:1">
         <picture class="pj-media">
           <source type="image/avif" srcset="images/proj-building-480.avif 480w, images/proj-building-800.avif 800w, images/proj-building-1200.avif 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 780px">
-          <img class="pj-img" src="images/proj-building-800.webp" srcset="images/proj-building-480.webp 480w, images/proj-building-800.webp 800w, images/proj-building-1200.webp 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 780px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 50% 42%">
+          <img class="pj-img" src="images/proj-building-800.webp" srcset="images/proj-building-480.webp 480w, images/proj-building-800.webp 800w, images/proj-building-1200.webp 1200w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 780px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 52% 40%">
         </picture>
         <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/blueprint.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/blueprint-64.webp 64w, icons/ai/blueprint-128.webp 128w, icons/ai/blueprint-192.webp 192w, icons/ai/blueprint.webp 256w" sizes="auto, 60px"></span>
         <span class="pj-num" aria-hidden="true">02</span>
         <div class="pj-body">
           <h3>عمارة</h3>
-          <p>عمارة سكنية ولا مختلطة: تبعثلنا البلان ونعطيوك ديفي.</p>
+          <p>تبعثلنا البلان، نعطيوك ديفي.</p>
           <a class="pj-go" href="devis.html?type=immeuble" aria-label="ابدأ من هنا: عمارة">ابدأ من هنا<span class="pj-go-ic"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         </div>
       </article>
       <article class="pj-card pj-card--shop" style="--i:2">
         <picture class="pj-media">
           <source type="image/avif" srcset="images/proj-shop-480.avif 480w, images/proj-shop-800.avif 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 390px">
-          <img class="pj-img" src="images/proj-shop-800.webp" srcset="images/proj-shop-480.webp 480w, images/proj-shop-800.webp 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 390px" width="800" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 50% 62%">
+          <img class="pj-img" src="images/proj-shop-800.webp" srcset="images/proj-shop-480.webp 480w, images/proj-shop-800.webp 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 50vw, 390px" width="800" height="1200" alt="" loading="lazy" decoding="async" style="--pos: 40% 50%">
         </picture>
         <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/shop.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/shop-64.webp 64w, icons/ai/shop-128.webp 128w, icons/ai/shop-192.webp 192w, icons/ai/shop.webp 256w" sizes="auto, 60px"></span>
         <span class="pj-num" aria-hidden="true">03</span>
         <div class="pj-body">
           <h3>تهيئة محلّ</h3>
-          <p>مقهى، صالون شاي، محلّ، معرض أو مكتب: بلا أشغال كبرى، مباشرة إلى الاختيارات والمعماري الداخلي.</p>
+          <p>بلا أشغال كبرى: اختياراتك والمعماري الداخلي.</p>
           <a class="pj-go" href="simulateur.html?kind=amenagement" aria-label="ابدأ من هنا: تهيئة محلّ">ابدأ من هنا<span class="pj-go-ic"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
         </div>
       </article>
       <article class="pj-card pj-card--all" style="--i:3">
         <picture class="pj-media">
           <source type="image/avif" srcset="images/proj-extension-480.avif 480w, images/proj-extension-800.avif 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 100vw, 390px">
-          <img class="pj-img" src="images/proj-extension-800.webp" srcset="images/proj-extension-480.webp 480w, images/proj-extension-800.webp 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 100vw, 390px" width="800" height="665" alt="" loading="lazy" decoding="async" style="--pos: 50% 40%">
+          <img class="pj-img" src="images/proj-extension-800.webp" srcset="images/proj-extension-480.webp 480w, images/proj-extension-800.webp 800w" sizes="(max-width: 640px) 84vw, (max-width: 1024px) 100vw, 390px" width="800" height="533" alt="" loading="lazy" decoding="async" style="--pos: 55% 45%">
         </picture>
         <span class="pj-ic" aria-hidden="true"><img class="ic3d" src="icons/ai/paint.webp" width="256" height="256" alt="" loading="lazy" decoding="async" srcset="icons/ai/paint-64.webp 64w, icons/ai/paint-128.webp 128w, icons/ai/paint-192.webp 192w, icons/ai/paint.webp 256w" sizes="auto, 60px"></span>
         <span class="pj-num" aria-hidden="true">04</span>
         <div class="pj-body">
           <h3><a class="pj-all-link" href="commencer.html">كلّ أنواع المشاريع</a><span class="pj-all-go" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></h3>
-          <p>سور، مصنع، توسعة، ولا بناء موجود تكمّلو ولا تجدّدو.</p>
         </div>
         <div class="pj-tags" aria-hidden="true"><div class="pj-tags-track" data-loop="34" data-dir="1"><span>سور</span><svg class="pj-star"><use href="#i-star"/></svg><span>مصنع</span><svg class="pj-star"><use href="#i-star"/></svg><span>توسعة</span><svg class="pj-star"><use href="#i-star"/></svg><span>تكميل</span><svg class="pj-star"><use href="#i-star"/></svg><span>تجديد</span><svg class="pj-star"><use href="#i-star"/></svg></div></div>
       </article>
@@ -398,21 +508,19 @@
     <div class="hw" data-hw>
       <div class="hw-side">
         <div class="hw-tabs" role="tablist" aria-label="ثلاث خطوات">
-          <button class="hw-tab is-on" type="button" role="tab" id="hw-tab-0" aria-selected="true" aria-controls="hw-screen" data-hw-tab="0" style="--i:0; --dur:5.5s">
+          <button class="hw-tab is-on" type="button" role="tab" id="hw-tab-0" aria-selected="true" aria-controls="hw-screen" data-hw-tab="0" style="--i:0; --dur:2.8s">
             <span class="hw-ic"><img class="ic3d" src="icons/ai/roadmap.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/roadmap-64.webp 64w, icons/ai/roadmap-128.webp 128w, icons/ai/roadmap-192.webp 192w, icons/ai/roadmap.webp 256w" sizes="auto, 46px"><svg class="hw-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="hw-ring-t" cx="32" cy="32" r="30"/><circle class="hw-ring-p" cx="32" cy="32" r="30" pathLength="1"/></svg></span>
-            <span class="hw-txt"><small>01</small><b>اختار المرحلة</b><span class="hw-p"><span>شوف مراحل البناء بالترتيب، واعرف شنوّة يلزم في كل مرحلة.</span></span></span>
+            <span class="hw-txt"><small>01</small><b>اختار المرحلة</b></span>
           </button>
-          <button class="hw-tab" type="button" role="tab" id="hw-tab-1" aria-selected="false" aria-controls="hw-screen" tabindex="-1" data-hw-tab="1" style="--i:1; --dur:6s">
+          <button class="hw-tab" type="button" role="tab" id="hw-tab-1" aria-selected="false" aria-controls="hw-screen" tabindex="-1" data-hw-tab="1" style="--i:1; --dur:3s">
             <span class="hw-ic"><img class="ic3d" src="icons/ai/coins.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/coins-64.webp 64w, icons/ai/coins-128.webp 128w, icons/ai/coins-192.webp 192w, icons/ai/coins.webp 256w" sizes="auto, 46px"><svg class="hw-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="hw-ring-t" cx="32" cy="32" r="30"/><circle class="hw-ring-p" cx="32" cy="32" r="30" pathLength="1"/></svg></span>
-            <span class="hw-txt"><small>02</small><b>اعرف التكلفة</b><span class="hw-p"><span>شوف قدّاش تكلّفك كل مرحلة والمواد اللازمة ليها.</span></span></span>
+            <span class="hw-txt"><small>02</small><b>اعرف التكلفة</b></span>
           </button>
-          <button class="hw-tab" type="button" role="tab" id="hw-tab-2" aria-selected="false" aria-controls="hw-screen" tabindex="-1" data-hw-tab="2" style="--i:2; --dur:7.5s">
+          <button class="hw-tab" type="button" role="tab" id="hw-tab-2" aria-selected="false" aria-controls="hw-screen" tabindex="-1" data-hw-tab="2" style="--i:2; --dur:3.6s">
             <span class="hw-ic"><img class="ic3d" src="icons/ai/house.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/house-64.webp 64w, icons/ai/house-128.webp 128w, icons/ai/house-192.webp 192w, icons/ai/house.webp 256w" sizes="auto, 46px"><svg class="hw-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="hw-ring-t" cx="32" cy="32" r="30"/><circle class="hw-ring-p" cx="32" cy="32" r="30" pathLength="1"/></svg></span>
-            <span class="hw-txt"><small>03</small><b>كمّل على قد إمكانياتك</b><span class="hw-p"><span>كل ما توفّر الميزانية، تنجم تتقدّم للمرحلة اللي بعدها.</span></span></span>
+            <span class="hw-txt"><small>03</small><b>كمّل على قد إمكانياتك</b></span>
           </button>
         </div>
-        <!-- phones: the chosen step's sentence, under the three tabs -->
-        <p class="hw-say" data-hw-say>شوف مراحل البناء بالترتيب، واعرف شنوّة يلزم في كل مرحلة.</p>
 
         <ul class="hw-trust">
           <li><span class="hw-trust-ic"><img class="ic3d" src="icons/ai/shield.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/shield-64.webp 64w, icons/ai/shield-128.webp 128w, icons/ai/shield-192.webp 192w, icons/ai/shield.webp 256w" sizes="auto, 36px"></span>محطات توقف آمنة</li>
@@ -497,7 +605,7 @@
     <div class="ph-head">
       <p class="ph-kicker" data-up><span aria-hidden="true"></span>كيفاش نخدموا</p>
       <h2 id="phases-title" data-up style="--d:.06s">مراحل <br>الأشغال</h2>
-      <p class="ph-lead" data-up style="--d:.12s">من أوّل حجرة في الأساس لآخر مفتاح. ثلاث مراحل واضحة، وفريق واحد يتابعكم من البداية للتسليم.</p>
+      <p class="ph-lead" data-up style="--d:.12s">فريق واحد، من الأساس للمفتاح.</p>
       <div class="ph-nav" data-up style="--d:.18s">
         <p class="ph-count" aria-hidden="true"><span class="ph-now"><b>01</b></span><span class="ph-total">/ 03</span></p>
         <div class="ph-arrows">
@@ -512,12 +620,11 @@
       <article class="phx is-active" style="--i:0">
         <picture>
           <source type="image/avif" srcset="images/phase-structure-520.avif 520w, images/phase-structure-800.avif 800w, images/phase-structure-1200.avif 1200w" sizes="(max-width: 760px) 100vw, 720px">
-          <img class="phx-img" src="images/phase-structure-800.webp" srcset="images/phase-structure-520.webp 520w, images/phase-structure-800.webp 800w, images/phase-structure-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 42% 50%">
+          <img class="phx-img" src="images/phase-structure-800.webp" srcset="images/phase-structure-520.webp 520w, images/phase-structure-800.webp 800w, images/phase-structure-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 72% 50%">
         </picture>
         <span class="phx-shade" aria-hidden="true"></span>
         <span class="phx-num" aria-hidden="true">01</span>
         <div class="phx-body">
-          <p>الأساسات، الهيكل الخرساني، الجدران والسقف: القاعدة اللي تقوم عليها الدار.</p>
           <ul class="phx-tags"><li>أساسات</li><li>هيكل خرساني</li><li>بني وسقف</li></ul>
         </div>
         <span class="phx-pill"><span class="pc-icon"><img class="ic3d" src="icons/ai/wall.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/wall-64.webp 64w, icons/ai/wall-128.webp 128w, icons/ai/wall-192.webp 192w, icons/ai/wall.webp 256w" sizes="auto, 35px"></span><span class="pc-name">الهيكل</span></span>
@@ -533,7 +640,6 @@
         <span class="phx-shade" aria-hidden="true"></span>
         <span class="phx-num" aria-hidden="true">02</span>
         <div class="phx-body">
-          <p>اللّيقة، الماء والكهرباء: كلّ شي يتعدّى في الحيوط قبل التشطيب.</p>
           <ul class="phx-tags"><li>كهرباء</li><li>ماء وقنوات</li><li>لّيقة</li></ul>
         </div>
         <span class="phx-pill"><span class="pc-icon"><img class="ic3d" src="icons/ai/faucet.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/faucet-64.webp 64w, icons/ai/faucet-128.webp 128w, icons/ai/faucet-192.webp 192w, icons/ai/faucet.webp 256w" sizes="auto, 35px"></span><span class="pc-name">التجهيز</span></span>
@@ -544,12 +650,11 @@
       <article class="phx" style="--i:2">
         <picture>
           <source type="image/avif" srcset="images/phase-finish-520.avif 520w, images/phase-finish-800.avif 800w, images/phase-finish-1200.avif 1200w" sizes="(max-width: 760px) 100vw, 720px">
-          <img class="phx-img" src="images/phase-finish-800.webp" srcset="images/phase-finish-520.webp 520w, images/phase-finish-800.webp 800w, images/phase-finish-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="900" alt="" loading="lazy" decoding="async" style="--pos: 56% 30%">
+          <img class="phx-img" src="images/phase-finish-800.webp" srcset="images/phase-finish-520.webp 520w, images/phase-finish-800.webp 800w, images/phase-finish-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="800" alt="" loading="lazy" decoding="async" style="--pos: 64% 50%">
         </picture>
         <span class="phx-shade" aria-hidden="true"></span>
         <span class="phx-num" aria-hidden="true">03</span>
         <div class="phx-body">
-          <p>جليز، دهن، نجارة وواجهات. لمسات أخيرة نظيفة، ودار جاهزة للسكنى.</p>
           <ul class="phx-tags"><li>جليز ورخام</li><li>دهن وديكور</li><li>نجارة</li></ul>
         </div>
         <span class="phx-pill"><span class="pc-icon"><img class="ic3d" src="icons/ai/paint.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/paint-64.webp 64w, icons/ai/paint-128.webp 128w, icons/ai/paint-192.webp 192w, icons/ai/paint.webp 256w" sizes="auto, 35px"></span><span class="pc-name">التشطيب</span></span>
@@ -673,7 +778,8 @@
 </section>
 
 <!-- ============ PARTNERS: spotlight carousel + two endless rows of logos ============ -->
-<section class="partners" id="partners" aria-labelledby="partners-title" data-animate>
+<!-- Hidden 7/12/2026: replaced by «شركاؤنا» (#shuraka, 2nd section). Kept until the owner confirms at review. -->
+<section class="partners" id="partners" aria-labelledby="partners-title" data-animate hidden>
   <span class="pt-sun" aria-hidden="true"></span>
   <span class="pt-dotgrid" aria-hidden="true"></span>
   <span class="pt-hands" aria-hidden="true"><img src="icons/ai/handshake.webp" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/handshake-64.webp 64w, icons/ai/handshake-128.webp 128w, icons/ai/handshake-192.webp 192w, icons/ai/handshake.webp 256w" sizes="auto, 382px"></span>
@@ -720,7 +826,7 @@
   </div>
 
   <div class="container pt-foot" data-up style="--d:.1s">
-    <a class="pt-join magnetic" href="https://www.allabina.site/ar/fournisseur/inscription"><span class="pt-join-ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>سجّل شركتك</a>
+    <a class="pt-join magnetic" href="inscription.html?as=pro"><span class="pt-join-ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>سجّل شركتك</a>
     <a class="pt-all" href="partenaires.html">كلّ الشركاء<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
@@ -975,7 +1081,7 @@
           </div>
           <div class="of-ad-acts">
             <a class="btn-hero magnetic" href="publicite.html"><span>أعلن هنا</span><span class="arrow-swap arrow-swap--3d" aria-hidden="true"><img class="ic3d" src="icons/ai/megaphone.webp?v=2" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/megaphone-64.webp 64w, icons/ai/megaphone-128.webp 128w, icons/ai/megaphone-192.webp 192w, icons/ai/megaphone.webp 256w" sizes="auto, 30px"><img class="ic3d" src="icons/ai/megaphone.webp?v=2" alt="" width="256" height="256" loading="lazy" decoding="async" srcset="icons/ai/megaphone-64.webp 64w, icons/ai/megaphone-128.webp 128w, icons/ai/megaphone-192.webp 192w, icons/ai/megaphone.webp 256w" sizes="auto, 30px"></span></a>
-            <a class="of-ad-link" href="https://www.allabina.site/ar/fournisseur/inscription">سجّل شركتك <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="of-ad-link" href="inscription.html?as=pro">سجّل شركتك <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
         <nav class="of-tools" aria-label="اكتشف">
@@ -1076,8 +1182,8 @@
         <ul>
           <li><a href="pro.html">اللّبنة للشركاء</a></li>
           <li><a href="packs.html">الباكات</a></li>
-          <li><a href="https://www.allabina.site/ar/professionnels">ابعث لنا ما تتقنه</a></li>
-          <li><a href="https://www.allabina.site/ar/fournisseur/inscription">سجّل شركتك</a></li>
+          <li><a href="pro.html">ابعث لنا ما تتقنه</a></li>
+          <li><a href="inscription.html?as=pro">سجّل شركتك</a></li>
           <li><a href="publicite.html">أعلن معنا</a></li>
           <li><a href="annuaire.html">دليل الشركات</a></li>
         </ul>

@@ -98,6 +98,7 @@
 .wz-opt-note { font-family: var(--font-body); font-weight: 400; font-size: 13px; color: var(--muted); }
 .wz-err { display: none; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #B42318; }
 .wz-q.has-err .wz-err { display: flex; }
+.wz-err .i { width: 16px; height: 16px; --is: 2.6; }
 .wz-q.has-err .sel, .wz-q.has-err .inp { border-color: #D92D20; box-shadow: 0 0 0 3px rgba(217, 45, 32, .14); }
 
 /* ---------- option tiles (radio / checkbox) ---------- */
@@ -236,9 +237,10 @@
 .sel:focus, .inp:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(246, 195, 36, .35); }
 textarea.inp { height: auto; min-height: 110px; padding: 14px 18px; line-height: 1.7; resize: vertical; }
 .inp::placeholder { color: #8A9098; }
-.fld-pre { display: flex; }
-.fld-pre > span { display: grid; place-items: center; padding: 0 14px; border: 1.5px solid var(--line); border-inline-end: 0; border-radius: 0 16px 16px 0; background: #F4F0E6; font-family: var(--font-head); font-weight: 500; font-size: 15px; direction: ltr; }
-.fld-pre .inp { border-radius: 16px 0 0 16px; direction: ltr; text-align: right; }
+/* a phone reads left to right as one piece: «+216 | 98 124 111» */
+.fld-pre { display: flex; direction: ltr; }
+.fld-pre > span { display: grid; place-items: center; padding: 0 14px; border: 1.5px solid var(--line); border-right: 0; border-radius: 16px 0 0 16px; background: #F4F0E6; font-family: var(--font-head); font-weight: 500; font-size: 15px; }
+.fld-pre .inp { border-radius: 0 16px 16px 0; text-align: left; }
 .wz-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
 /* ---------- plan upload ---------- */
@@ -604,4 +606,66 @@ button.est-cta:is(:hover, :focus-visible) > .arrow-swap > svg + svg { transform:
   .wz { margin: 0; padding: 0; }
   .wz-card { box-shadow: none; border: 0; }
   .totals { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* =========================================================
+   YOUR PICKS «مشروعي» (localStorage 'alb-basket') on «التشطيبات», and the summary on «ابعثلنا»
+   ========================================================= */
+.fin-picks:empty { display: none; }
+.fin-picks { display: grid; gap: 6px; }
+.pk-h { display: flex; align-items: center; gap: 6px; font-family: var(--font-head); font-weight: 600; font-size: 13.5px; }
+.pk-h em, .fin-other h3 em, .ss-head em { font-style: normal; display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 700; }
+.pk-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pk { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.pk img { width: 56px; height: 42px; border-radius: 8px; object-fit: cover; background: #EDE8DC; }
+.pk-t { display: grid; min-width: 0; }
+.pk-t b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; font-size: 13.5px; }
+.pk-t small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: var(--muted); }
+.pk-p { display: grid; justify-items: end; font-family: var(--font-head); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.pk-p small { font-family: var(--font-body); font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.fin-cat { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: 13px; font-weight: 600; color: #7A5D00; text-decoration: none; }
+.fin-cat .i { width: 15px; height: 15px; }
+.fin-cat:hover { text-decoration: underline; }
+.fin-other { display: grid; gap: 8px; margin-top: 14px; padding: 14px; border-radius: 18px; background: #FFFAEB; box-shadow: inset 0 0 0 1px #F3E2A8; }
+.fin-other[hidden] { display: none; }
+.fin-other h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+
+.send-sum { display: grid; gap: 12px; margin-bottom: 22px; }
+.ss-title { font-size: 17px; font-weight: 700; }
+.ss-title--contact { margin-bottom: 12px; }
+.ss-block { display: grid; gap: 10px; padding: 14px; border-radius: 18px; background: #F7F4EC; }
+.ss-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ss-head h4 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.ss-head h4 .i { width: 18px; height: 18px; }
+.ss-edit { flex: none; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: 600 12.5px var(--font-head); cursor: pointer; }
+.ss-edit:hover { background: #FCEBC2; }
+.ss-step { display: grid; gap: 4px; }
+.ss-step + .ss-step { padding-top: 8px; border-top: 1px dashed #DDD6C6; }
+.ss-step-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+.ss-step dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; margin: 0; }
+.ss-step dl div { display: flex; justify-content: space-between; gap: 8px; min-width: 0; font-size: 12.5px; }
+.ss-step dt { color: var(--muted); }
+.ss-step dd { margin: 0; font-weight: 600; text-align: end; overflow-wrap: anywhere; }
+.ss-total { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-head); font-weight: 700; font-size: 22px; }
+.ss-total small { font-family: var(--font-body); font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.ss-sub { font-size: 13px; color: var(--muted); }
+.ss-sub b { color: var(--ink); }
+.ss-sub--2 { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.ss-sub--2 span { white-space: nowrap; }
+.ss-group { display: grid; gap: 6px; }
+.ss-group + .ss-group { margin-top: 4px; }
+.ss-empty { font-size: 13.5px; color: var(--muted); }
+.ss-empty a { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) {
+  .ss-step dl { grid-template-columns: minmax(0, 1fr); }
+  .ss-total { font-size: 20px; }
+}
+.done bdi { white-space: nowrap; } /* the phone number stays on one line */
+/* «ابعثلنا»: the summary holds the estimate, so the live card steps aside and the form takes the width */
+.est[hidden] { display: none; }
+.wz-grid.is-solo { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; }
+a.ss-edit { display: inline-grid; place-items: center; text-decoration: none; }
+/* phones: «ارجع للفوق» stays off the form fields (المعطيات, ابعثلنا) */
+@media (max-width: 1100px) {
+  .wz-form-step .to-top { display: none; }
 }

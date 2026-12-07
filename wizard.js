@@ -1,6 +1,7 @@
 /* Al Labina — request wizards: simulateur.html (cost simulator) and devis.html (quote on the plan).
-   Plain JS, no backend. The answers live in sessionStorage, so the browser's back button and a trip to the
-   partners page keep them. Prices: TTC per m² (or per metre of wall), calibrated so the default house
+   Plain JS, no backend. The answers live in localStorage ('alb-sim-<kind>', 'alb-devis-<type>'), so the back button,
+   a trip to the partners page and closing the tab all keep them: the basket's «كمّل مشروعك» (choix.html,
+   catalogue.html, via main.js) brings you back to the last step with your picks («مشروعي», 'alb-basket'). Prices: TTC per m² (or per metre of wall), calibrated so the default house
    (120 m², ground floor, Sfax) gives the live simulator's 179 294,118 د.ت HT. Tune the numbers in KINDS. */
 (() => {
   const body = document.body;
@@ -62,15 +63,85 @@
   };
 
   const store = {
-    get: (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
-    set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: no memory, still works */ } },
-    del: (k) => { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } },
+    get: (k) => {
+      try {
+        const old = sessionStorage.getItem(k); // before 7/12/2026 the answers lived in sessionStorage: take them over once
+        if (old && !localStorage.getItem(k)) localStorage.setItem(k, old);
+        if (old) sessionStorage.removeItem(k);
+        return JSON.parse(localStorage.getItem(k));
+      } catch (e) { return null; }
+    },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: no memory, still works */ } },
+    del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
   };
   const wil = (name) => WIL.find((w) => w[0] === name);
   const regionOf = (name) => { const w = wil(name); return w ? w[1] : 'صفاقس الكبرى'; };
   const factorOf = (name) => { const w = wil(name); return w ? w[2] : 1; };
   const partnersFor = (m) => PARTNERS.filter((p) => p.m === m).length;
   const metierName = (m) => (METIERS.find((x) => x.s === m) || {}).n || '';
+
+  /* ---------- your picks «مشروعي»: localStorage 'alb-basket' = { artId: { p: partnerId, t } }, filled on choix.html,
+     catalogue.html and the partner pages. Shown per trade on «التشطيبات» and in the summary of «ابعثلنا».
+     The pieces' details (partners-catalog.js + choix-data.js, ~60 KB) load only when the basket has something. ---------- */
+  const LIVE_FILES = 'https://www.allabina.site/api/files/partner/';
+  const basket = () => { try { return JSON.parse(localStorage.getItem('alb-basket') || '{}') || {}; } catch (e) { return {}; } };
+  const CAT_TRADE = { 'الأرضيات': 'revetement', 'الفايونس': 'revetement', 'الأبواب': 'menuiserie', 'الشبابيك': 'aluminium', 'الإنارة': 'eclairage', 'المطبخ': 'cuisine', 'الصحّي': 'sanitaire', 'الدهن': 'peinture', 'الأثاث': 'mobilier', 'الحديقة': 'jardin' };
+  const TRADE_CAT = { revetement: 'revetement-sol', menuiserie: 'portes', aluminium: 'fenetres', eclairage: 'eclairage', cuisine: 'cuisine', sanitaire: 'sanitaire', peinture: 'peinture', mobilier: 'mobilier', jardin: 'jardin' };
+  let ITEMS = null; // artId -> piece with its firm, once loaded
+  let itemsLoading = null;
+  const addScript = (src) => new Promise((res) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = res; document.head.appendChild(el); });
+  const needItems = () => {
+    if (ITEMS || !Object.keys(basket()).length) return Promise.resolve();
+    itemsLoading = itemsLoading || Promise.all([
+      window.ALB_CATALOG ? 0 : addScript('partners-catalog.js?v=1'),
+      window.ALB_CHOIX ? 0 : addScript('choix-data.js?v=1'),
+    ]).then(() => {
+      const C = window.ALB_CATALOG || {};
+      const X = (window.ALB_CHOIX && window.ALB_CHOIX.extra) || {};
+      ITEMS = {};
+      const add = (pid, firm, city, list) => (list || []).forEach((it) => { if (!ITEMS[it.a]) ITEMS[it.a] = { ...it, pid, firm, city }; });
+      Object.keys(C).forEach((pid) => { const p = PARTNERS.find((x) => x.id === pid); if (p) add(pid, p.name, p.city, C[pid].items); });
+      Object.entries(X).forEach(([pid, e]) => add(pid, e.name, e.city, e.items));
+    });
+    return itemsLoading;
+  };
+  const picks = () => {
+    if (!ITEMS) return [];
+    const b = basket();
+    return Object.keys(b).filter((a) => ITEMS[a]).sort((x, y) => ((b[x] && b[x].t) || 0) - ((b[y] && b[y].t) || 0))
+      .map((a) => ({ ...ITEMS[a], trade: CAT_TRADE[ITEMS[a].c] || (PARTNERS.find((p) => p.id === ITEMS[a].pid) || {}).m || '' }));
+  };
+  const pickLi = (it) => `<li class="pk">
+      <img src="${LIVE_FILES}${it.img}?w=160" srcset="${LIVE_FILES}${it.img}?w=320 2x" width="160" height="120" alt="" loading="lazy" decoding="async">
+      <span class="pk-t"><b>${esc(it.n)}</b><small>${esc(it.firm)}</small></span>
+      <span class="pk-p"><span><bdi dir="ltr">${esc(it.p)}</bdi> د.ت</span><small>${esc(it.u)}</small></span></li>`;
+  const pickList = (list) => (list.length ? `<ul class="pk-list">${list.map(pickLi).join('')}</ul>` : '');
+  /* fill the picks into whatever the current view shows: per trade (التشطيبات), the rest, and the summary (ابعثلنا) */
+  const paintPicks = () => {
+    const all = picks();
+    const shownTrades = $$('[data-fin-picks]').map((el) => el.dataset.finPicks);
+    $$('[data-fin-picks]').forEach((el) => {
+      const mine = all.filter((it) => it.trade === el.dataset.finPicks);
+      el.innerHTML = mine.length ? `<p class="pk-h">اختياراتك <em>${mine.length}</em></p>${pickList(mine)}` : '';
+    });
+    $$('[data-fin-other]').forEach((el) => {
+      const rest = all.filter((it) => !shownTrades.includes(it.trade));
+      el.hidden = !rest.length;
+      el.innerHTML = rest.length ? `<h3>اختيارات أخرى من مشروعك <em>${rest.length}</em></h3>${pickList(rest)}` : '';
+    });
+    $$('[data-sum-picks]').forEach((el) => {
+      const loading = !ITEMS && Object.keys(basket()).length;
+      if (loading) { el.innerHTML = '<p class="ss-empty">نحضّرو اختياراتك…</p>'; return; }
+      if (!all.length) { el.innerHTML = '<p class="ss-empty">ما اخترت حتّى قطعة. تنجم تبعث هكّا، ولا <a href="choix.html">اختار من الكاتالوغ</a>.</p>'; return; }
+      const groups = [...new Set(all.map((it) => it.trade))];
+      el.innerHTML = groups.map((g) => `<div class="ss-group"><p class="pk-h">${esc(metierName(g) || 'أخرى')} <em>${all.filter((it) => it.trade === g).length}</em></p>${pickList(all.filter((it) => it.trade === g))}</div>`).join('');
+    });
+    $$('[data-picks-n]').forEach((el) => { el.textContent = all.length ? String(all.length) : ''; el.hidden = !all.length; });
+    $$('[data-picks-only]').forEach((el) => { el.hidden = !Object.keys(basket()).length; });
+  };
+  const refreshPicks = () => { paintPicks(); needItems().then(paintPicks); };
+  /* the basket changes in the sheet (choix.html or a partner page opened over the simulator) or in another tab */
+  window.addEventListener('storage', (e) => { if (e.key === 'alb-basket' || e.key === null) refreshPicks(); });
   const today = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`; };
 
   /* =========================================================
@@ -402,10 +473,23 @@
     reached: saved ? saved.reached || 0 : 0,
     quotes: saved && saved.quotes ? saved.quotes : {},
     contact: saved && saved.contact ? saved.contact : {},
+    touched: !!(saved && saved.touched), // you changed an answer: from here on the site says «كمّل مشروعك»
     ref: saved && saved.ref ? saved.ref : `AL-${String(new Date().getFullYear()).slice(2)}-${Math.floor(1000 + Math.random() * 9000)}`,
   };
   if (MODE === 'sim') S.maxStep = K.steps.length - 1; // the simulator has defaults everywhere: every step is open
-  const save = () => store.set(KEY, { s: S.s, step: S.step, maxStep: S.maxStep, reached: S.reached, quotes: S.quotes, contact: S.contact, ref: S.ref, view: S.view });
+  // a start link can bring the surface («لبنة بلبنة» → ?area=100): only on a new project, never over your own answers
+  const pArea = Number(params.get('area'));
+  if (MODE === 'sim' && !saved && 'area' in K.defaults && pArea >= 15 && pArea <= 1000) {
+    S.s.area = Math.round(pArea / 5) * 5;
+    if (K.presets) { const p = K.presets.find((pr) => Object.entries(pr.set).every(([k, v]) => S.s[k] === v)); S.s.preset = p ? p.id : null; } // your own size: no model lit
+  }
+  const save = () => {
+    // the live estimate, for the account page (compte.html); calc() is declared further down, so not ready on the first save
+    let est = 0, estW = '';
+    if (MODE === 'sim') { try { const r = calc(); est = Math.round(r.ht); estW = moneyWords(est); } catch (e) { /* not ready yet */ } }
+    store.set(KEY, { s: S.s, step: S.step, maxStep: S.maxStep, reached: S.reached, quotes: S.quotes, contact: S.contact, ref: S.ref, view: S.view, touched: S.touched, t: Date.now(), est, estW });
+    window.dispatchEvent(new Event('alb-project')); // main.js repaints «كمّل مشروعك» in this tab (other tabs get 'storage')
+  };
   const fieldsAll = K.steps.flatMap((st) => st.fields);
   const fieldOf = (id) => fieldsAll.find((f) => f.id === id);
 
@@ -549,6 +633,7 @@
     K.steps[S.step].fields.forEach((f) => { if (f.show) { const q = $(`[data-q="${f.id}"]`, form); if (q) q.hidden = !f.show(S.s); } });
     const q = $(`[data-q="${id}"]`, form);
     if (q && q.classList.contains('has-err') && S.s[id]) { q.classList.remove('has-err'); $('select, input', q).removeAttribute('aria-invalid'); }
+    S.touched = true;
     save();
     update(true);
   };
@@ -593,19 +678,21 @@
     if (p) {
       Object.assign(S.s, K.presets.find((x) => x.id === p.dataset.preset).set);
       S.s.preset = p.dataset.preset;
+      S.touched = true;
       syncInputs();
       save();
       update(true);
       return;
     }
     const rm = e.target.closest('[data-rmfile]');
-    if (rm) { S.s.files.splice(Number(rm.dataset.rmfile), 1); $('[data-filelist]', form).innerHTML = fileChips(); save(); update(true); }
+    if (rm) { S.s.files.splice(Number(rm.dataset.rmfile), 1); $('[data-filelist]', form).innerHTML = fileChips(); S.touched = true; save(); update(true); }
   });
   /* plan files: the names are kept (no upload without a backend) */
   const addFiles = (list) => {
     S.s.files = [...(S.s.files || []), ...[...list].map((f) => f.name)].slice(0, 8);
     const box = $('[data-filelist]', form);
     if (box) box.innerHTML = fileChips();
+    S.touched = true;
     save();
     update(true);
   };
@@ -745,8 +832,12 @@
     S.view = v;
     Object.entries(views).forEach(([k, el]) => { el.hidden = k !== v; });
     grid.hidden = !inGrid(v);
+    // «ابعثلنا» has the estimate in its summary: the live card (and the bar pinned under it on phones) step aside
+    if (est) { est.hidden = MODE === 'sim' && v === 'send'; grid.classList.toggle('is-solo', est.hidden); }
+    document.documentElement.classList.toggle('wz-form-step', v === 'data' || v === 'send'); // phones: no «ارجع للفوق» over the fields
     const el = views[v];
     if (VIEW_HTML[v]) el.innerHTML = VIEW_HTML[v]();
+    if (v === 'finish' || v === 'send') refreshPicks();
     if (v === 'data') renderPane(0);
     if (!opts.first) {
       el.classList.remove('is-enter', 'is-back');
@@ -763,12 +854,21 @@
     }
     renderHero();
     update(false);
-    if (v === 'done') store.del(KEY); else save();
+    if (v === 'done') { store.del(KEY); window.dispatchEvent(new Event('alb-project')); } else save();
     syncMini();
   };
   window.addEventListener('popstate', (e) => {
     const v = (e.state && e.state.view) || new URLSearchParams(location.search).get('etape') || 'data';
     go(VIEWS.indexOf(v) <= S.reached ? v : 'data', { push: false });
+  });
+  // a link to this project inside the sheet (the basket's «كمّل مشروعك» → ?etape=send) closed it: move to that step here
+  window.addEventListener('alb-sheet-to', (e) => {
+    const p = new URLSearchParams(e.detail);
+    const k = p.get(MODE === 'sim' ? 'kind' : 'type');
+    if (k && k !== kindKey) return; // another project: main.js loads that page
+    e.preventDefault();
+    const v = p.get('etape');
+    if (v && VIEWS.includes(v) && v !== 'done') go(v);
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
@@ -780,8 +880,9 @@
     if (e.target.closest('[data-print]')) window.print();
     if (e.target.closest('[data-reset]')) {
       store.del(KEY);
+      window.dispatchEvent(new Event('alb-project'));
       S.s = { ...K.defaults };
-      S.step = 0; S.reached = 0; S.quotes = {};
+      S.step = 0; S.reached = 0; S.quotes = {}; S.touched = false;
       if (MODE === 'devis') S.maxStep = 0;
       go('data', { force: true });
     }
@@ -838,12 +939,15 @@
         return `<article class="fin" style="--k:${k}">
           <div class="fin-top"><span class="fin-ic">${ic3d(it.ic)}</span><div><h3>${it.t}</h3><p>${esc(it.tier)}</p></div></div>
           <p class="fin-amt"><span>${amt ? 'في تقديرك' : 'الصنف'}</span><b>${amt ? dt(amt) : metierName(it.m)}</b></p>
+          <div class="fin-picks" data-fin-picks="${it.m}"></div>
           <div class="fin-acts">
             <a class="fin-link" href="partenaires.html?metier=${it.m}&amp;from=${kindKey}">${n ? 'شوف الشركاء' : 'تصفّح الشركاء'} <em>${n}</em>${icon('arrow', 'i')}</a>
             <label class="fin-sw"><input type="checkbox" data-quote="${it.m}"${S.quotes[it.m] ? ' checked' : ''}>نحبّ عروض</label>
           </div>
+          ${TRADE_CAT[it.m] ? `<a class="fin-cat" href="choix.html?categorie=${TRADE_CAT[it.m]}">${icon('plus', 'i')}اختار قطع من الكاتالوغ</a>` : ''}
         </article>`;
       }).join('')}</div>
+      <section class="fin-other" data-fin-other hidden></section>
       <div class="wz-nav"><button class="wz-back" type="button" data-go="estimate">${icon('arrow', 'i')}التقدير</button><button class="wz-next" type="button" data-go="send">التالي: ابعثلنا${arrowSwap}</button></div>
     </div>`;
   };
@@ -861,11 +965,50 @@
     </div>`;
 
   /* ---------- view: ابعثلنا ---------- */
+  /* signed in (auth.js keeps the account in localStorage 'alb-account'): fill what is still empty, never overwrite */
+  const account = () => { try { const a = JSON.parse(localStorage.getItem('alb-account') || sessionStorage.getItem('alb-account')); return a && (a.phone || a.email) ? a : null; } catch (e) { return null; } };
   const sendHTML = () => {
     const c = S.contact;
+    const me = account();
+    if (me) {
+      const full = [me.first, me.last].filter(Boolean).join(' ');
+      if (!c.name && full) c.name = full;
+      if (!c.phone && me.phone) c.phone = me.phone;
+      if (!c.mail && me.email) c.mail = me.email;
+    }
     const starts = [['now', 'في أقرب وقت'], ['m3', 'خلال 3 شهور'], ['m6', 'خلال 6 شهور'], ['later', 'مازلت نخمّم']];
+    const lead = me
+      ? `إنت داخل${me.first ? ` باسم <b>${esc(me.first)}</b>` : ' في حسابك'}: عمّرنا معلوماتك، ثبّت فيهم وابعث. فريق اللَّبنة يتّصل بيك ويحضّرلك عرض واضح.`
+      : 'تعمل حسابك باسمك وتليفونك وقت ما تبعث، موش قبل. فريق اللَّبنة يتّصل بيك ويحضّرلك عرض واضح.';
+    const r = MODE === 'sim' ? calc() : null; // the quote on plan has no live price
+    const asked = Object.keys(S.quotes || {}).filter((m) => S.quotes[m]).map((m) => metierName(m)).filter(Boolean);
+    // your catalogue picks («مشروعي»): the simulator edits them on «التشطيبات», the quote page in the catalogue (in the sheet)
+    const picksBlock = `<div class="ss-block">
+          <div class="ss-head"><h4>${icon('check', 'i')}اختياراتك <em data-picks-n hidden></em></h4>${MODE === 'sim' ? '<button class="ss-edit" type="button" data-go="finish">بدّل</button>' : '<a class="ss-edit" href="choix.html">زيد ولا بدّل</a>'}</div>
+          ${asked.length ? `<p class="ss-sub">تحبّ عروض أسعار في: <b>${asked.join('، ')}</b></p>` : ''}
+          <div data-sum-picks></div>
+        </div>`;
+    const summary = MODE === 'sim' ? `<section class="send-sum" aria-labelledby="ss-title">
+        <h3 class="ss-title" id="ss-title">ملخّص مشروعك: ${K.name}</h3>
+        <div class="ss-block">
+          <div class="ss-head"><h4>${icon('blueprint', 'i')}المعطيات</h4></div>
+          ${K.steps.map((st, i) => `<div class="ss-step"><div class="ss-step-h"><b>${st.t}</b><button class="ss-edit" type="button" data-edit="${i}">بدّل</button></div>
+            <dl>${stepRows(st).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`).join('')}
+        </div>
+        <div class="ss-block ss-est">
+          <div class="ss-head"><h4>${icon('prices', 'i')}التقدير</h4><button class="ss-edit" type="button" data-go="estimate">التفاصيل</button></div>
+          <p class="ss-total">${dt(r.ht)}<small>دون أداءات</small></p>
+          <p class="ss-sub ss-sub--2"><span>بالأداء: ${dt(r.ttc)}</span><span>${dt(r.unitHt)} ${K.per}</span></p>
+        </div>
+        ${picksBlock}
+      </section>
+      <h3 class="ss-title ss-title--contact">معلوماتك</h3>`
+      // quote on plan: the picks only, and only when there are some (nothing you picked is lost on the way)
+      : `<div data-picks-only${Object.keys(basket()).length ? '' : ' hidden'}><section class="send-sum" aria-label="اختياراتك من الكاتالوغ">${picksBlock}</section>
+      <h3 class="ss-title ss-title--contact">معلوماتك</h3></div>`;
     return `<div class="wz-card">
-      <div class="send-head">${ic3d('headset')}<div><h2>ابعثلنا مشروعك</h2><p>تعمل حسابك باسمك وتليفونك وقت ما تبعث، موش قبل. فريق اللَّبنة يتّصل بيك ويحضّرلك عرض واضح.</p></div></div>
+      <div class="send-head">${ic3d('headset')}<div><h2>ابعثلنا مشروعك</h2><p>${lead}</p></div></div>
+      ${summary}
       <form class="send-form" data-send novalidate>
         <div class="wz-row2">
           <div class="wz-q" data-q="name"><label class="wz-label" for="f-name">الاسم واللقب</label><input class="inp" id="f-name" name="name" autocomplete="name" value="${esc(c.name)}" aria-describedby="e-name"><p class="wz-err" id="e-name">${icon('close', 'i')}اكتب اسمك باش نعرفو شكون نكلّمو</p></div>
@@ -874,7 +1017,7 @@
         <div class="wz-q"><label class="wz-label" for="f-mail">الإيمايل <span class="wz-opt-note">(اختياري)</span></label><input class="inp" id="f-mail" name="mail" type="email" autocomplete="email" dir="ltr" value="${esc(c.mail)}"></div>
         ${MODE === 'sim' ? `<fieldset class="wz-q"><legend>وقتاش تحبّ تبدا؟</legend><div class="pills">${starts.map(([v, t]) => `<label class="pill"><input type="radio" name="start" value="${v}"${(c.start || 'm3') === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>` : ''}
         <div class="wz-q"><label class="wz-label" for="f-note">حاجة أخرى تحبّ تقولهالنا؟ <span class="wz-opt-note">(اختياري)</span></label><textarea class="inp" id="f-note" name="note" rows="3" placeholder="مثلاً: الأرض موجودة، عندي رخصة، نحبّ نبدا بعد الصيف…">${esc(c.note)}</textarea></div>
-        <div class="wz-q" data-q="ok"><label class="send-check"><input type="checkbox" name="ok"${c.ok ? ' checked' : ''} aria-describedby="e-ok"><span>نقبل <a href="https://www.allabina.site/ar/conditions">شروط الاستخدام</a> و<a href="https://www.allabina.site/ar/confidentialite">سياسة الخصوصية</a>، ونحبّ فريق اللَّبنة يتّصل بيّا على مشروعي.</span></label><p class="wz-err" id="e-ok">${icon('close', 'i')}لازم توافق باش نجّمو نتّصلو بيك</p></div>
+        <div class="wz-q" data-q="ok"><label class="send-check"><input type="checkbox" name="ok"${c.ok ? ' checked' : ''} aria-describedby="e-ok"><span>نقبل <a href="conditions.html">شروط الاستخدام</a> و<a href="confidentialite.html">سياسة الخصوصية</a>، ونحبّ فريق اللَّبنة يتّصل بيّا على مشروعي.</span></label><p class="wz-err" id="e-ok">${icon('close', 'i')}لازم توافق باش نجّمو نتّصلو بيك</p></div>
         <div class="wz-nav"><button class="wz-back" type="button" data-go="${MODE === 'sim' ? 'finish' : 'recap'}">${icon('arrow', 'i')}السابق</button><button class="wz-next wz-next--dark" type="submit">ابعث مشروعك${arrowSwap}</button></div>
       </form>
     </div>`;
@@ -894,7 +1037,18 @@
     const bad = [['name', c.name.length < 3], ['phone', !/^[2-9]\d{7}$/.test(c.phone)], ['ok', !c.ok]].filter(([, b]) => b).map(([k]) => k);
     $$('.wz-q[data-q]', f).forEach((q) => q.classList.toggle('has-err', bad.includes(q.dataset.q)));
     if (bad.length) { const el = $(`[data-q="${bad[0]}"] input`, f); el.focus(); return; }
-    /* no backend yet: this is where the request would be POSTed (S.s, S.contact, S.quotes, S.ref) */
+    /* no backend yet: this is where the request would be POSTed (S.s, S.contact, S.quotes, S.ref, and the picks: basket()) */
+    // the picks went with the request: «مشروعي» starts empty for the next project
+    S.sent = Object.keys(basket()).length;
+    if (S.sent) { try { localStorage.removeItem('alb-basket'); } catch (err) { /* private mode */ } }
+    // the project itself is cleared on 'done': keep a short record so the account page can say «مطلبك وصل»
+    try {
+      const r = MODE === 'sim' ? calc() : null;
+      const est = r ? Math.round(r.ht) : 0;
+      const rec = { ref: S.ref, mode: MODE, kind: kindKey, t: Date.now(), s: S.s, est, estW: est ? moneyWords(est) : '', picks: S.sent || 0 };
+      const old = JSON.parse(localStorage.getItem('alb-sent') || '[]').filter((x) => x && x.ref !== S.ref);
+      localStorage.setItem('alb-sent', JSON.stringify([rec, ...old].slice(0, 10)));
+    } catch (err) { /* private mode */ }
     go('done');
   });
 
@@ -905,7 +1059,7 @@
     return `<div class="wz-card done" role="status">
       <div class="done-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M13 25l7 7 15-16"/></svg></div>
       <h2>وصلنا مشروعك، يعطيك الصحّة!</h2>
-      <p>${c.name ? `شكراً ${esc(c.name.split(' ')[0])}. ` : ''}فريق اللَّبنة باش يتّصل بيك${ph ? ` على <bdi dir="ltr">${ph}</bdi>` : ''} باش ندرسو التفاصيل مع بعضنا.</p>
+      <p>${c.name ? `شكراً ${esc(c.name.split(' ')[0])}. ` : ''}فريق اللَّبنة باش يتّصل بيك${ph ? ` على <bdi dir="ltr">${ph}</bdi>` : ''} باش ندرسو التفاصيل مع بعضنا.${S.sent ? ` واختياراتك من الكاتالوغ (<bdi>${S.sent}</bdi>) وصلت مع مشروعك.` : ''}</p>
       <p class="done-ref">رقم الطلب <b>${S.ref}</b></p>
       <ol class="done-steps">${[['نتّصلو بيك', 'في أقرب وقت، باش نفهمو مشروعك مليح.'], ['ندرسو التفاصيل', 'البلان، الأرض والميزانية: نثبّتو الكلفة والآجال.'], ['عرض واضح', 'عرض أشغال مفصّل قبل التعاقد، بلا مفاجآت.']]
         .map(([t, p], k) => `<li style="--k:${k}"><b>${k + 1}</b><div><h3>${t}</h3><p>${p}</p></div></li>`).join('')}</ol>
@@ -921,7 +1075,7 @@
   let wzSeen = true;
   const syncMini = () => {
     if (!mini) return;
-    const on = wzSeen && !estSeen && inGrid(S.view) && window.innerWidth <= 1100;
+    const on = wzSeen && !estSeen && inGrid(S.view) && !(est && est.hidden) && window.innerWidth <= 1100;
     mini.classList.toggle('is-on', on);
     $('a', mini).tabIndex = on ? 0 : -1;
     mini.setAttribute('aria-hidden', String(!on));
@@ -936,7 +1090,7 @@
      START: restore where you were (URL ?etape= or the saved view)
      ========================================================= */
   const wanted = params.get('etape') || (saved && saved.view !== 'done' ? saved.view : 'data');
-  const startView = VIEWS.indexOf(wanted) > 0 && VIEWS.indexOf(wanted) <= S.reached && wanted !== 'done' ? wanted : 'data';
+  const startView = VIEWS.indexOf(wanted) > 0 && wanted !== 'done' && (VIEWS.indexOf(wanted) <= S.reached || (MODE === 'sim' && saved)) ? wanted : 'data';
   if (startView === 'data') history.replaceState({ view: 'data' }, '', location.href);
   if (startView !== 'data') {
     // keep "المعطيات" as the page under it, so the back button returns there

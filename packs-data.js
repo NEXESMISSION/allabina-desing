@@ -3,7 +3,7 @@
    and 20% off for a whole year; what a pack gives depends on the trade. The wording is new.
    Links point at this site's own pages: directory, catalogue, «اختار معماريك», models, «موّل دارك». */
 window.ALB_PACKS = (() => {
-  const SIGNUP = 'https://www.allabina.site/ar/fournisseur/inscription'; // the live company sign-up (not rebuilt yet)
+  const SIGNUP = 'inscription.html?as=pro'; // the demo's own company sign-up (inscription.html in company mode)
 
   const trades = [
     { k: 'fournisseur', n: 'مزوّد', long: 'مزوّد موادّ ولا قطع', ic: 'bricks' },

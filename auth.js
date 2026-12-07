@@ -17,6 +17,7 @@
   const touch = matchMedia('(hover: none)').matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? Math.min(ms, 300) : ms));
   const S = { flow: document.body.dataset.auth === 'signup' ? 'signup' : 'login', phone: '', name: '' };
+  const PRO = document.body.dataset.auth === 'signup' && new URLSearchParams(location.search).get('as') === 'pro'; // a company sign-up
   const trail = []; // the views we came from, for the back buttons
 
   /* ---------- numbers, phones, e-mails ---------- */
@@ -457,6 +458,35 @@
     };
   })();
 
+  /* ---------- the signed-in account, kept in this browser (front end only for now; API: a real session) ----------
+     localStorage 'alb-account'  = { first, last, phone, email, wilaya, at }: main.js shows it in every page's header
+                                   (avatar + first name instead of «دخول»), simulateur.html fills its send step from it.
+     localStorage 'alb-accounts' = the accounts made on this browser, so a later sign-in with the same phone or
+                                   e-mail finds the name again.
+     «خلّيني داخل في الجهاز هذا» unticked: the account goes to sessionStorage instead (this tab only, gone when it closes). */
+  const keep = {
+    get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: not kept */ } },
+  };
+  const known = (q) => (keep.get('alb-accounts') || []).find((a) => (q.phone && a.phone === q.phone)
+    || (q.email && a.email && a.email.toLowerCase() === q.email.toLowerCase()));
+  function signIn(who, remember = true) {
+    const given = Object.fromEntries(Object.entries(who).filter(([, v]) => v));
+    const acc = { ...(known(given) || {}), ...given, at: new Date().toISOString() };
+    try { localStorage.removeItem('alb-account'); sessionStorage.removeItem('alb-account'); } catch (e) { /* ignore */ }
+    if (remember) keep.set('alb-account', acc);
+    else try { sessionStorage.setItem('alb-account', JSON.stringify(acc)); } catch (e) { /* private mode */ }
+    if (acc.first && acc.phone) {
+      const { first, last = '', phone, email = '', wilaya = '' } = acc;
+      keep.set('alb-accounts', [{ first, last, phone, email, wilaya }, ...(keep.get('alb-accounts') || []).filter((a) => a.phone !== phone)].slice(0, 20));
+    }
+    if (acc.first) { // the welcome says your name
+      const h = $('#v-done-h');
+      if (h && S.flow !== 'signup') h.textContent = `حضيرتك شعلت، مرحبا بيك يا ${acc.first}!`;
+    }
+    return acc;
+  }
+
   /* ---------- the forms ---------- */
   const telMsg = (el) => { const d = local(el.value); return !d ? 'اكتب نمرة تليفونك.' : okTel(d) ? '' : 'النمرة فيها 8 أرقام، كيما 20 123 456.'; };
   const mailMsg = (el, optional) => { const v = el.value.trim(); return !v ? (optional ? '' : 'اكتب الإيميل متاعك.') : okMail(v) ? '' : 'الإيميل هذا موش صحيح، ثبّت فيه.'; };
@@ -473,7 +503,11 @@
         E.by && E.by.value === 'mail' ? [E.email, mailMsg(E.email)] : [E.phone, telMsg(E.phone)],
         [E.password, E.password.value ? '' : 'اكتب كلمة السرّ.'],
       ]),
-      next: () => { S.flow = 'login'; show('done'); }, // API: sign in with phone/e-mail + password
+      next: (E) => { // API: sign in with phone/e-mail + password
+        S.flow = 'login';
+        signIn(E.by && E.by.value === 'mail' ? { email: E.email.value.trim() } : { phone: local(E.phone.value) }, !E.remember || E.remember.checked);
+        show('done');
+      },
     },
     sms: {
       check: (E) => need([[E.phone, telMsg(E.phone)]]),
@@ -485,7 +519,11 @@
     },
     code: {
       check: () => need([[boxes.find((b) => !b.value) || boxes[0], code().length === 6 ? '' : 'كمّل الكود: 6 أرقام.']]),
-      next: () => show(S.flow === 'reset' ? 'new-pass' : 'done'), // API: check the code
+      next: () => { // API: check the code
+        if (S.flow === 'reset') { show('new-pass'); return; }
+        signIn(S.flow === 'signup' ? S.acct : { phone: S.phone });
+        show('done');
+      },
     },
     'new-pass': {
       check: (E) => need([
@@ -504,7 +542,13 @@
         [E.email, E.email.closest('[hidden]') ? '' : mailMsg(E.email, true)],
         [E.terms, E.terms.checked ? '' : 'وافق على الشروط باش تكمّل.'],
       ]),
-      next: (E) => { S.phone = local(E.phone.value); S.name = E.first.value.trim(); S.flow = 'signup'; toCode(); }, // API: create the account
+      next: (E) => { // API: create the account
+        S.phone = local(E.phone.value);
+        S.name = E.first.value.trim();
+        S.acct = { first: S.name, last: E.last.value.trim(), phone: S.phone, wilaya: E.wilaya.value, email: E.email.closest('[hidden]') ? '' : E.email.value.trim(), pro: PRO };
+        S.flow = 'signup';
+        toCode();
+      },
     },
   };
 
@@ -529,6 +573,33 @@
       step.next(form.elements);
     });
   });
+
+  /* ?as=pro: the same sign-up, for a company. Every «سجّل شركتك» on the site lands here (never on the live site);
+     the welcome then leads to the packs and to how the company page looks */
+  if (PRO) {
+    const h = $('#v-info-h');
+    if (h) {
+      h.textContent = 'سجّل شركتك';
+      const sub = h.nextElementSibling;
+      if (sub && sub.matches('.ax-sub')) sub.textContent = 'حساب لشركتك في دقيقة، وبعدها تختار الباك.';
+    }
+    const wil = $('#su-wilaya'); // picker.js (after this script) builds its list from these words
+    if (wil) { wil.dataset.pkTitle = 'وين شركتك؟'; if (wil.options[0] && !wil.options[0].value) wil.options[0].textContent = 'وين شركتك؟'; }
+    const card = (el, href, ic, t, s) => {
+      if (!el) return;
+      el.href = href;
+      const img = $('.ax-tile img', el);
+      if (img) { img.src = `icons/ai/${ic}.webp`; img.srcset = [64, 128, 192].map((w) => `icons/ai/${ic}-${w}.webp ${w}w`).concat(`icons/ai/${ic}.webp 256w`).join(', '); }
+      const b = $('.ax-card-t b', el); if (b) b.textContent = t;
+      const sm = $('.ax-card-t small', el); if (sm) sm.textContent = s;
+    };
+    const [main, other] = $$('.ax-done .ax-card');
+    card(main, 'packs.html', 'pricetag', 'اختار باكك', 'صفحة شركتك وكتالوجك على قدّ حاجتك');
+    card(other, 'pro.html', 'shop', 'كيفاش تظهر شركتك', 'صفحتك كيما يشوفوها الحرفاء');
+    const sw = $('.ax-pro');
+    if (sw) { sw.href = 'inscription.html'; sw.lastElementChild.textContent = 'حساب عادي'; sw.childNodes.forEach((n) => { if (n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = 'عندك مشروع تبنيه؟ '; }); }
+    document.title = document.title.replace(/^[^—]+/, 'سجّل شركتك ');
+  }
 
   /* ?next=page.html: after signing in, the main button goes back there, and the other auth page keeps it */
   const nx = new URLSearchParams(location.search).get('next');
