@@ -75,6 +75,29 @@
       "autoPort": false
     },
     {
+      "name": "allabina-main",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "../allabina-app/node_modules/next/dist/bin/next",
+        "dev",
+        "../allabina-app",
+        "-p",
+        "3300"
+      ],
+      "port": 3300,
+      "autoPort": false
+    },
+    {
+      "name": "afkar",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "5542"
+      ],
+      "port": 5542,
+      "autoPort": false
+    },
+    {
       "name": "admin-metrage",
       "runtimeExecutable": "python",
       "runtimeArgs": [
