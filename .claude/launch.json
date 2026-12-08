@@ -85,6 +85,18 @@
       "autoPort": false
     },
     {
+      "name": "allabina-fast",
+      "runtimeExecutable": "pwsh",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-File",
+        "..\\allabina-v4\\fast-preview.ps1",
+        "-Start"
+      ],
+      "port": 3302,
+      "autoPort": false
+    },
+    {
       "name": "afkar",
       "runtimeExecutable": "python",
       "runtimeArgs": [
