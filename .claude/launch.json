@@ -76,12 +76,10 @@
     },
     {
       "name": "allabina-main",
-      "runtimeExecutable": "npm",
+      "runtimeExecutable": "cmd",
       "runtimeArgs": [
-        "--prefix",
-        "../allabina-app",
-        "run",
-        "dev"
+        "/c",
+        "cd /d ..\\allabina-app && set NODE_OPTIONS=--max-http-header-size=65536 && npm run dev"
       ],
       "port": 3300,
       "autoPort": false
