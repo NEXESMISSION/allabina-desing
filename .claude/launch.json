@@ -76,13 +76,12 @@
     },
     {
       "name": "allabina-main",
-      "runtimeExecutable": "node",
+      "runtimeExecutable": "npm",
       "runtimeArgs": [
-        "../allabina-app/node_modules/next/dist/bin/next",
-        "dev",
+        "--prefix",
         "../allabina-app",
-        "-p",
-        "3300"
+        "run",
+        "dev"
       ],
       "port": 3300,
       "autoPort": false
